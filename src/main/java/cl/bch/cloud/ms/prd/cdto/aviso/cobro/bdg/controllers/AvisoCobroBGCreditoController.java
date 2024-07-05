@@ -1,0 +1,59 @@
+package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.controllers;
+
+import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.IngresoAvisoCobroBGRequestDTO;
+import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.IngresoAvisoCobroBGResponseDTO;
+import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.RequestHeaderDTO;
+import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.services.AvisoCobroBGCreditoService;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.*;
+
+import javax.xml.datatype.DatatypeConfigurationException;
+import java.text.ParseException;
+
+@RestController
+@RequestMapping("/productos/creditos")
+public class AvisoCobroBGCreditoController {
+
+    final private AvisoCobroBGCreditoService service;
+
+    public AvisoCobroBGCreditoController(AvisoCobroBGCreditoService service) {
+        this.service = service;
+    }
+
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "usuario", value = "Usuario", required = true, paramType = "header", dataTypeClass = String.class),
+            @ApiImplicitParam(name = "pathService", value = "Path del Servicio", required = true, paramType = "header", dataTypeClass = String.class),
+            @ApiImplicitParam(name = "idTransaccionNegocio", value = "ID de Transacción de Negocio", required = true, paramType = "header", dataTypeClass = String.class),
+            @ApiImplicitParam(name = "internalCode", value = "Código Interno", required = false, paramType = "header", dataTypeClass = String.class),
+            @ApiImplicitParam(name = "fechaHora", value = "Fecha y Hora", required = true, paramType = "header", dataTypeClass = String.class),
+            @ApiImplicitParam(name = "idCanal", value = "ID del Canal", required = true, paramType = "header", dataTypeClass = String.class),
+            @ApiImplicitParam(name = "numeroSucursal", value = "Número de Sucursal", required = false, paramType = "header", dataTypeClass = String.class),
+            @ApiImplicitParam(name = "prioridad", value = "Prioridad", required = false, paramType = "header", dataTypeClass = String.class)
+    })
+    @ApiOperation("Retorna la consulta de un aviso de transaccion")
+    @PostMapping
+    public IngresoAvisoCobroBGResponseDTO consultaAvisoCobroBGCredito(
+            @RequestHeader("usuario") String usuario,
+            @RequestHeader("pathService") String pathService,
+            @RequestHeader("idTransaccionNegocio") String idTransaccionNegocio,
+            @RequestHeader(value = "internalCode", required = false) String internalCode,
+            @RequestHeader("fechaHora") String fechaHora,
+            @RequestHeader("idCanal") String idCanal,
+            @RequestHeader(value = "numeroSucursal", required = false) String numeroSucursal,
+            @RequestHeader(value = "prioridad", required = false) String prioridad,
+            @RequestBody IngresoAvisoCobroBGRequestDTO request
+    ) throws DatatypeConfigurationException, ParseException {
+        RequestHeaderDTO formatHeaders = RequestHeaderDTO.builder().usuario(usuario)
+                .pathService(pathService)
+                .idTransaccionNegocio(idTransaccionNegocio)
+                .internalCode(internalCode)
+                .fechaHora(fechaHora)
+                .idCanal(idCanal)
+                .numeroSucursal(numeroSucursal)
+                .prioridad(prioridad)
+                .build();
+        return this.service.consultarAvisoCobroBGCredito(request, formatHeaders);
+    }
+}

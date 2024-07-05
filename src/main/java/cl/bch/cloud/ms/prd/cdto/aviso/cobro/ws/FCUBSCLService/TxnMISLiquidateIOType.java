@@ -1,0 +1,1635 @@
+
+package cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Clase Java para TxnMIS-Liquidate-IO-Type complex type.
+ * 
+ * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
+ * 
+ * <pre>{@code
+ * <complexType name="TxnMIS-Liquidate-IO-Type">
+ *   <complexContent>
+ *     <restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *       <sequence>
+ *         <element name="CONREFNO" type="{http://www.w3.org/2001/XMLSchema}string"/>
+ *         <element name="MISGRP" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="RELACC" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="RELETED_REFERENCE" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="MISHEAD" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="RATEFLG" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="POOLCD" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="REFINANCE_RATE" type="{http://www.w3.org/2001/XMLSchema}decimal" minOccurs="0"/>
+ *         <element name="REFRATETYP" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="CALCMETH1" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="REFXRATE" type="{http://www.w3.org/2001/XMLSchema}decimal" minOccurs="0"/>
+ *         <element name="REFSPREAD" type="{http://www.w3.org/2001/XMLSchema}decimal" minOccurs="0"/>
+ *         <element name="REFRATECD" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="COSTCD1" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="COSTCD2" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="COSTCD3" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="COSTCD4" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="COSTCD5" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="TXNMIS1" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="TXNMIS10" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="TXNMIS2" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="TXNMIS3" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="TXNMIS4" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="TXNMIS5" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="TXNMIS6" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="TXNMIS7" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="TXNMIS8" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="TXNMIS9" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="MISGRPCOMP" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="MISGRPTXN" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="COMPMIS1" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="COMPMIS10" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="COMPMIS2" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="COMPMIS3" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="COMPMIS4" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="COMPMIS5" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="COMPMIS6" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="COMPMIS7" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="COMPMIS8" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="COMPMIS9" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="FUNDMIS1" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="FUNDMIS10" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="FUNDMIS2" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="FUNDMIS3" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="FUNDMIS4" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="FUNDMIS5" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="FUNDMIS6" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="FUNDMIS7" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="FUNDMIS8" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="FUNDMIS9" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="Txnmisdetails" maxOccurs="unbounded">
+ *           <complexType>
+ *             <complexContent>
+ *               <restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *               </restriction>
+ *             </complexContent>
+ *           </complexType>
+ *         </element>
+ *         <element name="Compmisdetails" maxOccurs="unbounded">
+ *           <complexType>
+ *             <complexContent>
+ *               <restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *               </restriction>
+ *             </complexContent>
+ *           </complexType>
+ *         </element>
+ *         <element name="Fundmisdetails" maxOccurs="unbounded">
+ *           <complexType>
+ *             <complexContent>
+ *               <restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *               </restriction>
+ *             </complexContent>
+ *           </complexType>
+ *         </element>
+ *       </sequence>
+ *     </restriction>
+ *   </complexContent>
+ * </complexType>
+ * }</pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "TxnMIS-Liquidate-IO-Type", propOrder = {
+    "conrefno",
+    "misgrp",
+    "relacc",
+    "reletedreference",
+    "mishead",
+    "rateflg",
+    "poolcd",
+    "refinancerate",
+    "refratetyp",
+    "calcmeth1",
+    "refxrate",
+    "refspread",
+    "refratecd",
+    "costcd1",
+    "costcd2",
+    "costcd3",
+    "costcd4",
+    "costcd5",
+    "txnmis1",
+    "txnmis10",
+    "txnmis2",
+    "txnmis3",
+    "txnmis4",
+    "txnmis5",
+    "txnmis6",
+    "txnmis7",
+    "txnmis8",
+    "txnmis9",
+    "misgrpcomp",
+    "misgrptxn",
+    "compmis1",
+    "compmis10",
+    "compmis2",
+    "compmis3",
+    "compmis4",
+    "compmis5",
+    "compmis6",
+    "compmis7",
+    "compmis8",
+    "compmis9",
+    "fundmis1",
+    "fundmis10",
+    "fundmis2",
+    "fundmis3",
+    "fundmis4",
+    "fundmis5",
+    "fundmis6",
+    "fundmis7",
+    "fundmis8",
+    "fundmis9",
+    "txnmisdetails",
+    "compmisdetails",
+    "fundmisdetails"
+})
+public class TxnMISLiquidateIOType {
+
+    @XmlElement(name = "CONREFNO", required = true)
+    protected String conrefno;
+    @XmlElement(name = "MISGRP")
+    protected String misgrp;
+    @XmlElement(name = "RELACC")
+    protected String relacc;
+    @XmlElement(name = "RELETED_REFERENCE")
+    protected String reletedreference;
+    @XmlElement(name = "MISHEAD")
+    protected String mishead;
+    @XmlElement(name = "RATEFLG")
+    protected String rateflg;
+    @XmlElement(name = "POOLCD")
+    protected String poolcd;
+    @XmlElement(name = "REFINANCE_RATE")
+    protected BigDecimal refinancerate;
+    @XmlElement(name = "REFRATETYP")
+    protected String refratetyp;
+    @XmlElement(name = "CALCMETH1")
+    protected String calcmeth1;
+    @XmlElement(name = "REFXRATE")
+    protected BigDecimal refxrate;
+    @XmlElement(name = "REFSPREAD")
+    protected BigDecimal refspread;
+    @XmlElement(name = "REFRATECD")
+    protected String refratecd;
+    @XmlElement(name = "COSTCD1")
+    protected String costcd1;
+    @XmlElement(name = "COSTCD2")
+    protected String costcd2;
+    @XmlElement(name = "COSTCD3")
+    protected String costcd3;
+    @XmlElement(name = "COSTCD4")
+    protected String costcd4;
+    @XmlElement(name = "COSTCD5")
+    protected String costcd5;
+    @XmlElement(name = "TXNMIS1")
+    protected String txnmis1;
+    @XmlElement(name = "TXNMIS10")
+    protected String txnmis10;
+    @XmlElement(name = "TXNMIS2")
+    protected String txnmis2;
+    @XmlElement(name = "TXNMIS3")
+    protected String txnmis3;
+    @XmlElement(name = "TXNMIS4")
+    protected String txnmis4;
+    @XmlElement(name = "TXNMIS5")
+    protected String txnmis5;
+    @XmlElement(name = "TXNMIS6")
+    protected String txnmis6;
+    @XmlElement(name = "TXNMIS7")
+    protected String txnmis7;
+    @XmlElement(name = "TXNMIS8")
+    protected String txnmis8;
+    @XmlElement(name = "TXNMIS9")
+    protected String txnmis9;
+    @XmlElement(name = "MISGRPCOMP")
+    protected String misgrpcomp;
+    @XmlElement(name = "MISGRPTXN")
+    protected String misgrptxn;
+    @XmlElement(name = "COMPMIS1")
+    protected String compmis1;
+    @XmlElement(name = "COMPMIS10")
+    protected String compmis10;
+    @XmlElement(name = "COMPMIS2")
+    protected String compmis2;
+    @XmlElement(name = "COMPMIS3")
+    protected String compmis3;
+    @XmlElement(name = "COMPMIS4")
+    protected String compmis4;
+    @XmlElement(name = "COMPMIS5")
+    protected String compmis5;
+    @XmlElement(name = "COMPMIS6")
+    protected String compmis6;
+    @XmlElement(name = "COMPMIS7")
+    protected String compmis7;
+    @XmlElement(name = "COMPMIS8")
+    protected String compmis8;
+    @XmlElement(name = "COMPMIS9")
+    protected String compmis9;
+    @XmlElement(name = "FUNDMIS1")
+    protected String fundmis1;
+    @XmlElement(name = "FUNDMIS10")
+    protected String fundmis10;
+    @XmlElement(name = "FUNDMIS2")
+    protected String fundmis2;
+    @XmlElement(name = "FUNDMIS3")
+    protected String fundmis3;
+    @XmlElement(name = "FUNDMIS4")
+    protected String fundmis4;
+    @XmlElement(name = "FUNDMIS5")
+    protected String fundmis5;
+    @XmlElement(name = "FUNDMIS6")
+    protected String fundmis6;
+    @XmlElement(name = "FUNDMIS7")
+    protected String fundmis7;
+    @XmlElement(name = "FUNDMIS8")
+    protected String fundmis8;
+    @XmlElement(name = "FUNDMIS9")
+    protected String fundmis9;
+    @XmlElement(name = "Txnmisdetails", required = true)
+    protected List<TxnMISLiquidateIOType.Txnmisdetails> txnmisdetails;
+    @XmlElement(name = "Compmisdetails", required = true)
+    protected List<TxnMISLiquidateIOType.Compmisdetails> compmisdetails;
+    @XmlElement(name = "Fundmisdetails", required = true)
+    protected List<TxnMISLiquidateIOType.Fundmisdetails> fundmisdetails;
+
+    /**
+     * Obtiene el valor de la propiedad conrefno.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCONREFNO() {
+        return conrefno;
+    }
+
+    /**
+     * Define el valor de la propiedad conrefno.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCONREFNO(String value) {
+        this.conrefno = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad misgrp.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getMISGRP() {
+        return misgrp;
+    }
+
+    /**
+     * Define el valor de la propiedad misgrp.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setMISGRP(String value) {
+        this.misgrp = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad relacc.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getRELACC() {
+        return relacc;
+    }
+
+    /**
+     * Define el valor de la propiedad relacc.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setRELACC(String value) {
+        this.relacc = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad reletedreference.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getRELETEDREFERENCE() {
+        return reletedreference;
+    }
+
+    /**
+     * Define el valor de la propiedad reletedreference.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setRELETEDREFERENCE(String value) {
+        this.reletedreference = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad mishead.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getMISHEAD() {
+        return mishead;
+    }
+
+    /**
+     * Define el valor de la propiedad mishead.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setMISHEAD(String value) {
+        this.mishead = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad rateflg.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getRATEFLG() {
+        return rateflg;
+    }
+
+    /**
+     * Define el valor de la propiedad rateflg.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setRATEFLG(String value) {
+        this.rateflg = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad poolcd.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getPOOLCD() {
+        return poolcd;
+    }
+
+    /**
+     * Define el valor de la propiedad poolcd.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setPOOLCD(String value) {
+        this.poolcd = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad refinancerate.
+     * 
+     * @return
+     *     possible object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public BigDecimal getREFINANCERATE() {
+        return refinancerate;
+    }
+
+    /**
+     * Define el valor de la propiedad refinancerate.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public void setREFINANCERATE(BigDecimal value) {
+        this.refinancerate = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad refratetyp.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getREFRATETYP() {
+        return refratetyp;
+    }
+
+    /**
+     * Define el valor de la propiedad refratetyp.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setREFRATETYP(String value) {
+        this.refratetyp = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad calcmeth1.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCALCMETH1() {
+        return calcmeth1;
+    }
+
+    /**
+     * Define el valor de la propiedad calcmeth1.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCALCMETH1(String value) {
+        this.calcmeth1 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad refxrate.
+     * 
+     * @return
+     *     possible object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public BigDecimal getREFXRATE() {
+        return refxrate;
+    }
+
+    /**
+     * Define el valor de la propiedad refxrate.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public void setREFXRATE(BigDecimal value) {
+        this.refxrate = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad refspread.
+     * 
+     * @return
+     *     possible object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public BigDecimal getREFSPREAD() {
+        return refspread;
+    }
+
+    /**
+     * Define el valor de la propiedad refspread.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public void setREFSPREAD(BigDecimal value) {
+        this.refspread = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad refratecd.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getREFRATECD() {
+        return refratecd;
+    }
+
+    /**
+     * Define el valor de la propiedad refratecd.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setREFRATECD(String value) {
+        this.refratecd = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad costcd1.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCOSTCD1() {
+        return costcd1;
+    }
+
+    /**
+     * Define el valor de la propiedad costcd1.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCOSTCD1(String value) {
+        this.costcd1 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad costcd2.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCOSTCD2() {
+        return costcd2;
+    }
+
+    /**
+     * Define el valor de la propiedad costcd2.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCOSTCD2(String value) {
+        this.costcd2 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad costcd3.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCOSTCD3() {
+        return costcd3;
+    }
+
+    /**
+     * Define el valor de la propiedad costcd3.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCOSTCD3(String value) {
+        this.costcd3 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad costcd4.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCOSTCD4() {
+        return costcd4;
+    }
+
+    /**
+     * Define el valor de la propiedad costcd4.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCOSTCD4(String value) {
+        this.costcd4 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad costcd5.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCOSTCD5() {
+        return costcd5;
+    }
+
+    /**
+     * Define el valor de la propiedad costcd5.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCOSTCD5(String value) {
+        this.costcd5 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad txnmis1.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getTXNMIS1() {
+        return txnmis1;
+    }
+
+    /**
+     * Define el valor de la propiedad txnmis1.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setTXNMIS1(String value) {
+        this.txnmis1 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad txnmis10.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getTXNMIS10() {
+        return txnmis10;
+    }
+
+    /**
+     * Define el valor de la propiedad txnmis10.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setTXNMIS10(String value) {
+        this.txnmis10 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad txnmis2.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getTXNMIS2() {
+        return txnmis2;
+    }
+
+    /**
+     * Define el valor de la propiedad txnmis2.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setTXNMIS2(String value) {
+        this.txnmis2 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad txnmis3.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getTXNMIS3() {
+        return txnmis3;
+    }
+
+    /**
+     * Define el valor de la propiedad txnmis3.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setTXNMIS3(String value) {
+        this.txnmis3 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad txnmis4.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getTXNMIS4() {
+        return txnmis4;
+    }
+
+    /**
+     * Define el valor de la propiedad txnmis4.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setTXNMIS4(String value) {
+        this.txnmis4 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad txnmis5.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getTXNMIS5() {
+        return txnmis5;
+    }
+
+    /**
+     * Define el valor de la propiedad txnmis5.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setTXNMIS5(String value) {
+        this.txnmis5 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad txnmis6.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getTXNMIS6() {
+        return txnmis6;
+    }
+
+    /**
+     * Define el valor de la propiedad txnmis6.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setTXNMIS6(String value) {
+        this.txnmis6 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad txnmis7.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getTXNMIS7() {
+        return txnmis7;
+    }
+
+    /**
+     * Define el valor de la propiedad txnmis7.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setTXNMIS7(String value) {
+        this.txnmis7 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad txnmis8.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getTXNMIS8() {
+        return txnmis8;
+    }
+
+    /**
+     * Define el valor de la propiedad txnmis8.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setTXNMIS8(String value) {
+        this.txnmis8 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad txnmis9.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getTXNMIS9() {
+        return txnmis9;
+    }
+
+    /**
+     * Define el valor de la propiedad txnmis9.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setTXNMIS9(String value) {
+        this.txnmis9 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad misgrpcomp.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getMISGRPCOMP() {
+        return misgrpcomp;
+    }
+
+    /**
+     * Define el valor de la propiedad misgrpcomp.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setMISGRPCOMP(String value) {
+        this.misgrpcomp = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad misgrptxn.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getMISGRPTXN() {
+        return misgrptxn;
+    }
+
+    /**
+     * Define el valor de la propiedad misgrptxn.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setMISGRPTXN(String value) {
+        this.misgrptxn = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad compmis1.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCOMPMIS1() {
+        return compmis1;
+    }
+
+    /**
+     * Define el valor de la propiedad compmis1.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCOMPMIS1(String value) {
+        this.compmis1 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad compmis10.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCOMPMIS10() {
+        return compmis10;
+    }
+
+    /**
+     * Define el valor de la propiedad compmis10.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCOMPMIS10(String value) {
+        this.compmis10 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad compmis2.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCOMPMIS2() {
+        return compmis2;
+    }
+
+    /**
+     * Define el valor de la propiedad compmis2.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCOMPMIS2(String value) {
+        this.compmis2 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad compmis3.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCOMPMIS3() {
+        return compmis3;
+    }
+
+    /**
+     * Define el valor de la propiedad compmis3.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCOMPMIS3(String value) {
+        this.compmis3 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad compmis4.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCOMPMIS4() {
+        return compmis4;
+    }
+
+    /**
+     * Define el valor de la propiedad compmis4.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCOMPMIS4(String value) {
+        this.compmis4 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad compmis5.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCOMPMIS5() {
+        return compmis5;
+    }
+
+    /**
+     * Define el valor de la propiedad compmis5.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCOMPMIS5(String value) {
+        this.compmis5 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad compmis6.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCOMPMIS6() {
+        return compmis6;
+    }
+
+    /**
+     * Define el valor de la propiedad compmis6.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCOMPMIS6(String value) {
+        this.compmis6 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad compmis7.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCOMPMIS7() {
+        return compmis7;
+    }
+
+    /**
+     * Define el valor de la propiedad compmis7.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCOMPMIS7(String value) {
+        this.compmis7 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad compmis8.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCOMPMIS8() {
+        return compmis8;
+    }
+
+    /**
+     * Define el valor de la propiedad compmis8.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCOMPMIS8(String value) {
+        this.compmis8 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad compmis9.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCOMPMIS9() {
+        return compmis9;
+    }
+
+    /**
+     * Define el valor de la propiedad compmis9.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCOMPMIS9(String value) {
+        this.compmis9 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad fundmis1.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getFUNDMIS1() {
+        return fundmis1;
+    }
+
+    /**
+     * Define el valor de la propiedad fundmis1.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setFUNDMIS1(String value) {
+        this.fundmis1 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad fundmis10.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getFUNDMIS10() {
+        return fundmis10;
+    }
+
+    /**
+     * Define el valor de la propiedad fundmis10.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setFUNDMIS10(String value) {
+        this.fundmis10 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad fundmis2.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getFUNDMIS2() {
+        return fundmis2;
+    }
+
+    /**
+     * Define el valor de la propiedad fundmis2.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setFUNDMIS2(String value) {
+        this.fundmis2 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad fundmis3.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getFUNDMIS3() {
+        return fundmis3;
+    }
+
+    /**
+     * Define el valor de la propiedad fundmis3.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setFUNDMIS3(String value) {
+        this.fundmis3 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad fundmis4.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getFUNDMIS4() {
+        return fundmis4;
+    }
+
+    /**
+     * Define el valor de la propiedad fundmis4.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setFUNDMIS4(String value) {
+        this.fundmis4 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad fundmis5.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getFUNDMIS5() {
+        return fundmis5;
+    }
+
+    /**
+     * Define el valor de la propiedad fundmis5.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setFUNDMIS5(String value) {
+        this.fundmis5 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad fundmis6.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getFUNDMIS6() {
+        return fundmis6;
+    }
+
+    /**
+     * Define el valor de la propiedad fundmis6.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setFUNDMIS6(String value) {
+        this.fundmis6 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad fundmis7.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getFUNDMIS7() {
+        return fundmis7;
+    }
+
+    /**
+     * Define el valor de la propiedad fundmis7.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setFUNDMIS7(String value) {
+        this.fundmis7 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad fundmis8.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getFUNDMIS8() {
+        return fundmis8;
+    }
+
+    /**
+     * Define el valor de la propiedad fundmis8.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setFUNDMIS8(String value) {
+        this.fundmis8 = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad fundmis9.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getFUNDMIS9() {
+        return fundmis9;
+    }
+
+    /**
+     * Define el valor de la propiedad fundmis9.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setFUNDMIS9(String value) {
+        this.fundmis9 = value;
+    }
+
+    /**
+     * Gets the value of the txnmisdetails property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a {@code set} method for the txnmisdetails property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getTxnmisdetails().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link TxnMISLiquidateIOType.Txnmisdetails }
+     * 
+     * 
+     * @return
+     *     The value of the txnmisdetails property.
+     */
+    public List<TxnMISLiquidateIOType.Txnmisdetails> getTxnmisdetails() {
+        if (txnmisdetails == null) {
+            txnmisdetails = new ArrayList<>();
+        }
+        return this.txnmisdetails;
+    }
+
+    /**
+     * Gets the value of the compmisdetails property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a {@code set} method for the compmisdetails property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getCompmisdetails().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link TxnMISLiquidateIOType.Compmisdetails }
+     * 
+     * 
+     * @return
+     *     The value of the compmisdetails property.
+     */
+    public List<TxnMISLiquidateIOType.Compmisdetails> getCompmisdetails() {
+        if (compmisdetails == null) {
+            compmisdetails = new ArrayList<>();
+        }
+        return this.compmisdetails;
+    }
+
+    /**
+     * Gets the value of the fundmisdetails property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a {@code set} method for the fundmisdetails property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getFundmisdetails().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link TxnMISLiquidateIOType.Fundmisdetails }
+     * 
+     * 
+     * @return
+     *     The value of the fundmisdetails property.
+     */
+    public List<TxnMISLiquidateIOType.Fundmisdetails> getFundmisdetails() {
+        if (fundmisdetails == null) {
+            fundmisdetails = new ArrayList<>();
+        }
+        return this.fundmisdetails;
+    }
+
+
+    /**
+     * <p>Clase Java para anonymous complex type.
+     * 
+     * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
+     * 
+     * <pre>{@code
+     * <complexType>
+     *   <complexContent>
+     *     <restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+     *     </restriction>
+     *   </complexContent>
+     * </complexType>
+     * }</pre>
+     * 
+     * 
+     */
+    @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(name = "")
+    public static class Compmisdetails {
+
+
+    }
+
+
+    /**
+     * <p>Clase Java para anonymous complex type.
+     * 
+     * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
+     * 
+     * <pre>{@code
+     * <complexType>
+     *   <complexContent>
+     *     <restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+     *     </restriction>
+     *   </complexContent>
+     * </complexType>
+     * }</pre>
+     * 
+     * 
+     */
+    @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(name = "")
+    public static class Fundmisdetails {
+
+
+    }
+
+
+    /**
+     * <p>Clase Java para anonymous complex type.
+     * 
+     * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
+     * 
+     * <pre>{@code
+     * <complexType>
+     *   <complexContent>
+     *     <restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+     *     </restriction>
+     *   </complexContent>
+     * </complexType>
+     * }</pre>
+     * 
+     * 
+     */
+    @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(name = "")
+    public static class Txnmisdetails {
+
+
+    }
+
+}

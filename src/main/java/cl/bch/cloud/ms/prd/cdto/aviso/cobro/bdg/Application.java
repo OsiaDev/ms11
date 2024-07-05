@@ -30,7 +30,6 @@ import org.springframework.context.annotation.PropertySources;
 @PropertySources({
         @PropertySource("classpath:osb.properties"),
         @PropertySource("classpath:rest.properties"),
-        @PropertySource("classpath:bbdd.properties"),
         @PropertySource(value = "classpath:ms-prd-cdto-aviso-cobro-bdg.yaml", factory = YamlPropertySourceFactory.class)
 })
 public class Application {

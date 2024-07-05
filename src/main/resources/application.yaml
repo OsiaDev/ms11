@@ -37,6 +37,7 @@ springdoc:
   swagger-ui:
     enabled: true
     try-it-out-enabled: false
+    path: /swagger
 
 ######
 # Configuracion endpoints Actuator
@@ -44,10 +45,10 @@ springdoc:
 management:
   health:
     kubernetes:
-      enabled: true
+      enabled: false
   info:
     kubernetes:
-      enabled: true
+      enabled: false
   tracing:
     sampling:
       probability: 1.0
