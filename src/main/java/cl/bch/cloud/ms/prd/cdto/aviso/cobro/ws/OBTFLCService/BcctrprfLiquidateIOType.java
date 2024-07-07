@@ -1,0 +1,890 @@
+
+package cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import javax.xml.datatype.XMLGregorianCalendar;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlSchemaType;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Clase Java para Bcctrprf-Liquidate-IO-Type complex type.
+ * 
+ * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
+ * 
+ * <pre>{@code
+ * <complexType name="Bcctrprf-Liquidate-IO-Type">
+ *   <complexContent>
+ *     <restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *       <sequence>
+ *         <element name="CONREFNO" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="LATEVNSEQNO" type="{http://www.w3.org/2001/XMLSchema}decimal" minOccurs="0"/>
+ *         <element name="PRD" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="LOAN_CURRENCY" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="TENOR" type="{http://www.w3.org/2001/XMLSchema}decimal" minOccurs="0"/>
+ *         <element name="UNITS" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="EXCHRT" type="{http://www.w3.org/2001/XMLSchema}decimal" minOccurs="0"/>
+ *         <element name="REFRATETP" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="COLL_TO_BE_LIQD" type="{http://www.w3.org/2001/XMLSchema}decimal" minOccurs="0"/>
+ *         <element name="LIQDCHGLCCOM" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="MATDT" type="{http://www.w3.org/2001/XMLSchema}date" minOccurs="0"/>
+ *         <element name="MAXRATVAR" type="{http://www.w3.org/2001/XMLSchema}decimal" minOccurs="0"/>
+ *         <element name="MINRTVAR" type="{http://www.w3.org/2001/XMLSchema}decimal" minOccurs="0"/>
+ *         <element name="DRACCBRN" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="DRPRODAC" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="CRACCBRN" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="CRPRODAC" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *         <element name="LOANVALDATE" type="{http://www.w3.org/2001/XMLSchema}date" minOccurs="0"/>
+ *         <element name="Bcprefdet" maxOccurs="unbounded" minOccurs="0">
+ *           <complexType>
+ *             <complexContent>
+ *               <restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *                 <sequence>
+ *                   <element name="RATECODE" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *                   <element name="USAGE" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *                   <element name="INTRT" type="{http://www.w3.org/2001/XMLSchema}decimal" minOccurs="0"/>
+ *                 </sequence>
+ *               </restriction>
+ *             </complexContent>
+ *           </complexType>
+ *         </element>
+ *         <element name="Bcloanlimits" maxOccurs="unbounded" minOccurs="0">
+ *           <complexType>
+ *             <complexContent>
+ *               <restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *                 <sequence>
+ *                   <element name="LIMIT_AMOUNT" type="{http://www.w3.org/2001/XMLSchema}decimal" minOccurs="0"/>
+ *                   <element name="LINKAGE_PERCENTAGE" type="{http://www.w3.org/2001/XMLSchema}decimal" minOccurs="0"/>
+ *                   <element name="LINKAGE_SEQ_NO" type="{http://www.w3.org/2001/XMLSchema}decimal" minOccurs="0"/>
+ *                   <element name="LINKEDREFNUM" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+ *                 </sequence>
+ *               </restriction>
+ *             </complexContent>
+ *           </complexType>
+ *         </element>
+ *       </sequence>
+ *     </restriction>
+ *   </complexContent>
+ * </complexType>
+ * }</pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "Bcctrprf-Liquidate-IO-Type", propOrder = {
+    "conrefno",
+    "latevnseqno",
+    "prd",
+    "loancurrency",
+    "tenor",
+    "units",
+    "exchrt",
+    "refratetp",
+    "colltobeliqd",
+    "liqdchglccom",
+    "matdt",
+    "maxratvar",
+    "minrtvar",
+    "draccbrn",
+    "drprodac",
+    "craccbrn",
+    "crprodac",
+    "loanvaldate",
+    "bcprefdet",
+    "bcloanlimits"
+})
+public class BcctrprfLiquidateIOType {
+
+    @XmlElement(name = "CONREFNO")
+    protected String conrefno;
+    @XmlElement(name = "LATEVNSEQNO")
+    protected BigDecimal latevnseqno;
+    @XmlElement(name = "PRD")
+    protected String prd;
+    @XmlElement(name = "LOAN_CURRENCY")
+    protected String loancurrency;
+    @XmlElement(name = "TENOR")
+    protected BigDecimal tenor;
+    @XmlElement(name = "UNITS")
+    protected String units;
+    @XmlElement(name = "EXCHRT")
+    protected BigDecimal exchrt;
+    @XmlElement(name = "REFRATETP")
+    protected String refratetp;
+    @XmlElement(name = "COLL_TO_BE_LIQD")
+    protected BigDecimal colltobeliqd;
+    @XmlElement(name = "LIQDCHGLCCOM")
+    protected String liqdchglccom;
+    @XmlElement(name = "MATDT")
+    @XmlSchemaType(name = "date")
+    protected XMLGregorianCalendar matdt;
+    @XmlElement(name = "MAXRATVAR")
+    protected BigDecimal maxratvar;
+    @XmlElement(name = "MINRTVAR")
+    protected BigDecimal minrtvar;
+    @XmlElement(name = "DRACCBRN")
+    protected String draccbrn;
+    @XmlElement(name = "DRPRODAC")
+    protected String drprodac;
+    @XmlElement(name = "CRACCBRN")
+    protected String craccbrn;
+    @XmlElement(name = "CRPRODAC")
+    protected String crprodac;
+    @XmlElement(name = "LOANVALDATE")
+    @XmlSchemaType(name = "date")
+    protected XMLGregorianCalendar loanvaldate;
+    @XmlElement(name = "Bcprefdet")
+    protected List<BcctrprfLiquidateIOType.Bcprefdet> bcprefdet;
+    @XmlElement(name = "Bcloanlimits")
+    protected List<BcctrprfLiquidateIOType.Bcloanlimits> bcloanlimits;
+
+    /**
+     * Obtiene el valor de la propiedad conrefno.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCONREFNO() {
+        return conrefno;
+    }
+
+    /**
+     * Define el valor de la propiedad conrefno.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCONREFNO(String value) {
+        this.conrefno = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad latevnseqno.
+     * 
+     * @return
+     *     possible object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public BigDecimal getLATEVNSEQNO() {
+        return latevnseqno;
+    }
+
+    /**
+     * Define el valor de la propiedad latevnseqno.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public void setLATEVNSEQNO(BigDecimal value) {
+        this.latevnseqno = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad prd.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getPRD() {
+        return prd;
+    }
+
+    /**
+     * Define el valor de la propiedad prd.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setPRD(String value) {
+        this.prd = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad loancurrency.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getLOANCURRENCY() {
+        return loancurrency;
+    }
+
+    /**
+     * Define el valor de la propiedad loancurrency.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setLOANCURRENCY(String value) {
+        this.loancurrency = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad tenor.
+     * 
+     * @return
+     *     possible object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public BigDecimal getTENOR() {
+        return tenor;
+    }
+
+    /**
+     * Define el valor de la propiedad tenor.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public void setTENOR(BigDecimal value) {
+        this.tenor = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad units.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getUNITS() {
+        return units;
+    }
+
+    /**
+     * Define el valor de la propiedad units.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setUNITS(String value) {
+        this.units = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad exchrt.
+     * 
+     * @return
+     *     possible object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public BigDecimal getEXCHRT() {
+        return exchrt;
+    }
+
+    /**
+     * Define el valor de la propiedad exchrt.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public void setEXCHRT(BigDecimal value) {
+        this.exchrt = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad refratetp.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getREFRATETP() {
+        return refratetp;
+    }
+
+    /**
+     * Define el valor de la propiedad refratetp.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setREFRATETP(String value) {
+        this.refratetp = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad colltobeliqd.
+     * 
+     * @return
+     *     possible object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public BigDecimal getCOLLTOBELIQD() {
+        return colltobeliqd;
+    }
+
+    /**
+     * Define el valor de la propiedad colltobeliqd.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public void setCOLLTOBELIQD(BigDecimal value) {
+        this.colltobeliqd = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad liqdchglccom.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getLIQDCHGLCCOM() {
+        return liqdchglccom;
+    }
+
+    /**
+     * Define el valor de la propiedad liqdchglccom.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setLIQDCHGLCCOM(String value) {
+        this.liqdchglccom = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad matdt.
+     * 
+     * @return
+     *     possible object is
+     *     {@link XMLGregorianCalendar }
+     *     
+     */
+    public XMLGregorianCalendar getMATDT() {
+        return matdt;
+    }
+
+    /**
+     * Define el valor de la propiedad matdt.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link XMLGregorianCalendar }
+     *     
+     */
+    public void setMATDT(XMLGregorianCalendar value) {
+        this.matdt = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad maxratvar.
+     * 
+     * @return
+     *     possible object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public BigDecimal getMAXRATVAR() {
+        return maxratvar;
+    }
+
+    /**
+     * Define el valor de la propiedad maxratvar.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public void setMAXRATVAR(BigDecimal value) {
+        this.maxratvar = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad minrtvar.
+     * 
+     * @return
+     *     possible object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public BigDecimal getMINRTVAR() {
+        return minrtvar;
+    }
+
+    /**
+     * Define el valor de la propiedad minrtvar.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link BigDecimal }
+     *     
+     */
+    public void setMINRTVAR(BigDecimal value) {
+        this.minrtvar = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad draccbrn.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getDRACCBRN() {
+        return draccbrn;
+    }
+
+    /**
+     * Define el valor de la propiedad draccbrn.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setDRACCBRN(String value) {
+        this.draccbrn = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad drprodac.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getDRPRODAC() {
+        return drprodac;
+    }
+
+    /**
+     * Define el valor de la propiedad drprodac.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setDRPRODAC(String value) {
+        this.drprodac = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad craccbrn.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCRACCBRN() {
+        return craccbrn;
+    }
+
+    /**
+     * Define el valor de la propiedad craccbrn.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCRACCBRN(String value) {
+        this.craccbrn = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad crprodac.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCRPRODAC() {
+        return crprodac;
+    }
+
+    /**
+     * Define el valor de la propiedad crprodac.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCRPRODAC(String value) {
+        this.crprodac = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad loanvaldate.
+     * 
+     * @return
+     *     possible object is
+     *     {@link XMLGregorianCalendar }
+     *     
+     */
+    public XMLGregorianCalendar getLOANVALDATE() {
+        return loanvaldate;
+    }
+
+    /**
+     * Define el valor de la propiedad loanvaldate.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link XMLGregorianCalendar }
+     *     
+     */
+    public void setLOANVALDATE(XMLGregorianCalendar value) {
+        this.loanvaldate = value;
+    }
+
+    /**
+     * Gets the value of the bcprefdet property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a {@code set} method for the bcprefdet property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getBcprefdet().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link BcctrprfLiquidateIOType.Bcprefdet }
+     * 
+     * 
+     * @return
+     *     The value of the bcprefdet property.
+     */
+    public List<BcctrprfLiquidateIOType.Bcprefdet> getBcprefdet() {
+        if (bcprefdet == null) {
+            bcprefdet = new ArrayList<>();
+        }
+        return this.bcprefdet;
+    }
+
+    /**
+     * Gets the value of the bcloanlimits property.
+     * 
+     * <p>
+     * This accessor method returns a reference to the live list,
+     * not a snapshot. Therefore any modification you make to the
+     * returned list will be present inside the Jakarta XML Binding object.
+     * This is why there is not a {@code set} method for the bcloanlimits property.
+     * 
+     * <p>
+     * For example, to add a new item, do as follows:
+     * <pre>
+     *    getBcloanlimits().add(newItem);
+     * </pre>
+     * 
+     * 
+     * <p>
+     * Objects of the following type(s) are allowed in the list
+     * {@link BcctrprfLiquidateIOType.Bcloanlimits }
+     * 
+     * 
+     * @return
+     *     The value of the bcloanlimits property.
+     */
+    public List<BcctrprfLiquidateIOType.Bcloanlimits> getBcloanlimits() {
+        if (bcloanlimits == null) {
+            bcloanlimits = new ArrayList<>();
+        }
+        return this.bcloanlimits;
+    }
+
+
+    /**
+     * <p>Clase Java para anonymous complex type.
+     * 
+     * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
+     * 
+     * <pre>{@code
+     * <complexType>
+     *   <complexContent>
+     *     <restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+     *       <sequence>
+     *         <element name="LIMIT_AMOUNT" type="{http://www.w3.org/2001/XMLSchema}decimal" minOccurs="0"/>
+     *         <element name="LINKAGE_PERCENTAGE" type="{http://www.w3.org/2001/XMLSchema}decimal" minOccurs="0"/>
+     *         <element name="LINKAGE_SEQ_NO" type="{http://www.w3.org/2001/XMLSchema}decimal" minOccurs="0"/>
+     *         <element name="LINKEDREFNUM" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+     *       </sequence>
+     *     </restriction>
+     *   </complexContent>
+     * </complexType>
+     * }</pre>
+     * 
+     * 
+     */
+    @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(name = "", propOrder = {
+        "limitamount",
+        "linkagepercentage",
+        "linkageseqno",
+        "linkedrefnum"
+    })
+    public static class Bcloanlimits {
+
+        @XmlElement(name = "LIMIT_AMOUNT")
+        protected BigDecimal limitamount;
+        @XmlElement(name = "LINKAGE_PERCENTAGE")
+        protected BigDecimal linkagepercentage;
+        @XmlElement(name = "LINKAGE_SEQ_NO")
+        protected BigDecimal linkageseqno;
+        @XmlElement(name = "LINKEDREFNUM")
+        protected String linkedrefnum;
+
+        /**
+         * Obtiene el valor de la propiedad limitamount.
+         * 
+         * @return
+         *     possible object is
+         *     {@link BigDecimal }
+         *     
+         */
+        public BigDecimal getLIMITAMOUNT() {
+            return limitamount;
+        }
+
+        /**
+         * Define el valor de la propiedad limitamount.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link BigDecimal }
+         *     
+         */
+        public void setLIMITAMOUNT(BigDecimal value) {
+            this.limitamount = value;
+        }
+
+        /**
+         * Obtiene el valor de la propiedad linkagepercentage.
+         * 
+         * @return
+         *     possible object is
+         *     {@link BigDecimal }
+         *     
+         */
+        public BigDecimal getLINKAGEPERCENTAGE() {
+            return linkagepercentage;
+        }
+
+        /**
+         * Define el valor de la propiedad linkagepercentage.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link BigDecimal }
+         *     
+         */
+        public void setLINKAGEPERCENTAGE(BigDecimal value) {
+            this.linkagepercentage = value;
+        }
+
+        /**
+         * Obtiene el valor de la propiedad linkageseqno.
+         * 
+         * @return
+         *     possible object is
+         *     {@link BigDecimal }
+         *     
+         */
+        public BigDecimal getLINKAGESEQNO() {
+            return linkageseqno;
+        }
+
+        /**
+         * Define el valor de la propiedad linkageseqno.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link BigDecimal }
+         *     
+         */
+        public void setLINKAGESEQNO(BigDecimal value) {
+            this.linkageseqno = value;
+        }
+
+        /**
+         * Obtiene el valor de la propiedad linkedrefnum.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getLINKEDREFNUM() {
+            return linkedrefnum;
+        }
+
+        /**
+         * Define el valor de la propiedad linkedrefnum.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setLINKEDREFNUM(String value) {
+            this.linkedrefnum = value;
+        }
+
+    }
+
+
+    /**
+     * <p>Clase Java para anonymous complex type.
+     * 
+     * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
+     * 
+     * <pre>{@code
+     * <complexType>
+     *   <complexContent>
+     *     <restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+     *       <sequence>
+     *         <element name="RATECODE" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+     *         <element name="USAGE" type="{http://www.w3.org/2001/XMLSchema}string" minOccurs="0"/>
+     *         <element name="INTRT" type="{http://www.w3.org/2001/XMLSchema}decimal" minOccurs="0"/>
+     *       </sequence>
+     *     </restriction>
+     *   </complexContent>
+     * </complexType>
+     * }</pre>
+     * 
+     * 
+     */
+    @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(name = "", propOrder = {
+        "ratecode",
+        "usage",
+        "intrt"
+    })
+    public static class Bcprefdet {
+
+        @XmlElement(name = "RATECODE")
+        protected String ratecode;
+        @XmlElement(name = "USAGE")
+        protected String usage;
+        @XmlElement(name = "INTRT")
+        protected BigDecimal intrt;
+
+        /**
+         * Obtiene el valor de la propiedad ratecode.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getRATECODE() {
+            return ratecode;
+        }
+
+        /**
+         * Define el valor de la propiedad ratecode.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setRATECODE(String value) {
+            this.ratecode = value;
+        }
+
+        /**
+         * Obtiene el valor de la propiedad usage.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getUSAGE() {
+            return usage;
+        }
+
+        /**
+         * Define el valor de la propiedad usage.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setUSAGE(String value) {
+            this.usage = value;
+        }
+
+        /**
+         * Obtiene el valor de la propiedad intrt.
+         * 
+         * @return
+         *     possible object is
+         *     {@link BigDecimal }
+         *     
+         */
+        public BigDecimal getINTRT() {
+            return intrt;
+        }
+
+        /**
+         * Define el valor de la propiedad intrt.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link BigDecimal }
+         *     
+         */
+        public void setINTRT(BigDecimal value) {
+            this.intrt = value;
+        }
+
+    }
+
+}

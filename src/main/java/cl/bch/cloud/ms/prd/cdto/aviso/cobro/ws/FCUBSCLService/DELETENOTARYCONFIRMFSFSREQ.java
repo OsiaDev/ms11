@@ -1,0 +1,157 @@
+
+package cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService;
+
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Clase Java para anonymous complex type.
+ * 
+ * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
+ * 
+ * <pre>{@code
+ * <complexType>
+ *   <complexContent>
+ *     <restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *       <sequence>
+ *         <element name="FCUBS_HEADER" type="{http://fcubs.ofss.com/service/FCUBSCLService}FCUBS_HEADERType"/>
+ *         <element name="FCUBS_BODY">
+ *           <complexType>
+ *             <complexContent>
+ *               <restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *                 <sequence>
+ *                   <element name="Cltbs-Notary-Confirm-Full" type="{http://fcubs.ofss.com/service/FCUBSCLService}NotaryConfirm-Full-Type"/>
+ *                 </sequence>
+ *               </restriction>
+ *             </complexContent>
+ *           </complexType>
+ *         </element>
+ *       </sequence>
+ *     </restriction>
+ *   </complexContent>
+ * </complexType>
+ * }</pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "", propOrder = {
+    "fcubsheader",
+    "fcubsbody"
+})
+@XmlRootElement(name = "DELETENOTARYCONFIRM_FSFS_REQ")
+public class DELETENOTARYCONFIRMFSFSREQ {
+
+    @XmlElement(name = "FCUBS_HEADER", required = true)
+    protected FCUBSHEADERType fcubsheader;
+    @XmlElement(name = "FCUBS_BODY", required = true)
+    protected DELETENOTARYCONFIRMFSFSREQ.FCUBSBODY fcubsbody;
+
+    /**
+     * Obtiene el valor de la propiedad fcubsheader.
+     * 
+     * @return
+     *     possible object is
+     *     {@link FCUBSHEADERType }
+     *     
+     */
+    public FCUBSHEADERType getFCUBSHEADER() {
+        return fcubsheader;
+    }
+
+    /**
+     * Define el valor de la propiedad fcubsheader.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link FCUBSHEADERType }
+     *     
+     */
+    public void setFCUBSHEADER(FCUBSHEADERType value) {
+        this.fcubsheader = value;
+    }
+
+    /**
+     * Obtiene el valor de la propiedad fcubsbody.
+     * 
+     * @return
+     *     possible object is
+     *     {@link DELETENOTARYCONFIRMFSFSREQ.FCUBSBODY }
+     *     
+     */
+    public DELETENOTARYCONFIRMFSFSREQ.FCUBSBODY getFCUBSBODY() {
+        return fcubsbody;
+    }
+
+    /**
+     * Define el valor de la propiedad fcubsbody.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link DELETENOTARYCONFIRMFSFSREQ.FCUBSBODY }
+     *     
+     */
+    public void setFCUBSBODY(DELETENOTARYCONFIRMFSFSREQ.FCUBSBODY value) {
+        this.fcubsbody = value;
+    }
+
+
+    /**
+     * <p>Clase Java para anonymous complex type.
+     * 
+     * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
+     * 
+     * <pre>{@code
+     * <complexType>
+     *   <complexContent>
+     *     <restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+     *       <sequence>
+     *         <element name="Cltbs-Notary-Confirm-Full" type="{http://fcubs.ofss.com/service/FCUBSCLService}NotaryConfirm-Full-Type"/>
+     *       </sequence>
+     *     </restriction>
+     *   </complexContent>
+     * </complexType>
+     * }</pre>
+     * 
+     * 
+     */
+    @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(name = "", propOrder = {
+        "cltbsNotaryConfirmFull"
+    })
+    public static class FCUBSBODY {
+
+        @XmlElement(name = "Cltbs-Notary-Confirm-Full", required = true)
+        protected NotaryConfirmFullType cltbsNotaryConfirmFull;
+
+        /**
+         * Obtiene el valor de la propiedad cltbsNotaryConfirmFull.
+         * 
+         * @return
+         *     possible object is
+         *     {@link NotaryConfirmFullType }
+         *     
+         */
+        public NotaryConfirmFullType getCltbsNotaryConfirmFull() {
+            return cltbsNotaryConfirmFull;
+        }
+
+        /**
+         * Define el valor de la propiedad cltbsNotaryConfirmFull.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link NotaryConfirmFullType }
+         *     
+         */
+        public void setCltbsNotaryConfirmFull(NotaryConfirmFullType value) {
+            this.cltbsNotaryConfirmFull = value;
+        }
+
+    }
+
+}
