@@ -49,8 +49,8 @@ public class CreditoDTO {
     @XmlElement(name = "oficinaCuentaCorrienteML")
     private String oficinaCuentaCorrienteML;
 
-    @XmlElement(name = "cientaCorroenteML")
-    private String cientaCorroenteML;
+    @XmlElement(name = "cuentaCorrienteML")
+    private String cuentaCorrienteML;
 
     @XmlElement(name = "componenteCuotas")
     @NotNull
