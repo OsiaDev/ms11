@@ -4,7 +4,7 @@
 
 spring:
   application:
-    name: @project.artifactId@
+    name: ms-prd-cdto-aviso-cobro-bdg
   cloud:
     openfeign:
       micrometer:
@@ -24,9 +24,9 @@ startup:
 ######
 swagger:
   info:
-    name: @project.artifactId@
-    description: @project.description@
-    version: @project.version@
+    name: ms-prd-cdto-aviso-cobro-bdg
+    description: microservicio aviso cobro
+    version: 1
     contact:
       name: Lider Técnico
       mail: lidertecnico@bancochile.cl

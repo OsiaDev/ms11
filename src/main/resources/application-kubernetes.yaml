@@ -10,7 +10,7 @@ spring:
       config:
         enabled: true
         sources:
-          - name: @project.artifactId@
+          - name: ms-prd-cdto-aviso-cobro-bdg
           - name: bbdd
           - name: osb
           - name: rest
