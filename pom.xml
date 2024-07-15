@@ -53,7 +53,7 @@
         - Mobile
         - CDN
         -->
-        <!--<bch.fabrica></bch.fabrica>-->
+        <bch.fabrica>CDN</bch.fabrica>
 
         <!--
         Este proyecto excluye clases y packages solo para cumplir niveles de cobertura
