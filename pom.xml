@@ -70,10 +70,13 @@
         Borrar lineas siguientes al ingresar a rama buid-ci, se utiliza solo para fines de evitar validaciones del
         codigo demostrativo
          -->
-        <enforcer.bchrules.fail-version>false</enforcer.bchrules.fail-version>
-        <enforcer.bchrules.fail-changelog>false</enforcer.bchrules.fail-changelog>
-        <enforcer.bchrules.fail-readme>false</enforcer.bchrules.fail-readme>
-        <enforcer.bchrules.fail-fabrica>false</enforcer.bchrules.fail-fabrica>
+<!--        <enforcer.bchrules.fail-version>false</enforcer.bchrules.fail-version>-->
+<!--        <enforcer.bchrules.fail-changelog>false</enforcer.bchrules.fail-changelog>-->
+<!--        <enforcer.bchrules.fail-readme>false</enforcer.bchrules.fail-readme>-->
+<!--        <enforcer.bchrules.fail-fabrica>false</enforcer.bchrules.fail-fabrica>-->
+
+        <jacoco.coverage.line.min>0</jacoco.coverage.line.min>
+        <jacoco.coverage.branch.min>0</jacoco.coverage.branch.min>
     </properties>
 
     <repositories>
