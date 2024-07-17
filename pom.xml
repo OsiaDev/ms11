@@ -26,14 +26,14 @@
             </roles>
         </contributor>
         <contributor>
-            <name>Nombre líder Técnico</name>
+            <name>Juan Carlos Donoso Jara</name>
             <email>lidertecnico@bancochile.cl</email>
             <roles>
                 <role>tech-leader</role>
             </roles>
         </contributor>
         <contributor>
-            <name>Nombre product owner</name>
+            <name>Tatiana Cristina Moya Acevedo</name>
             <email>productowner@bancochile.cl</email>
             <roles>
                 <role>product-owner</role>
@@ -74,7 +74,6 @@
 <!--        <enforcer.bchrules.fail-changelog>false</enforcer.bchrules.fail-changelog>-->
 <!--        <enforcer.bchrules.fail-readme>false</enforcer.bchrules.fail-readme>-->
 <!--        <enforcer.bchrules.fail-fabrica>false</enforcer.bchrules.fail-fabrica>-->
-
         <jacoco.coverage.line.min>0</jacoco.coverage.line.min>
         <jacoco.coverage.branch.min>0</jacoco.coverage.branch.min>
     </properties>

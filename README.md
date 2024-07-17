@@ -5,7 +5,7 @@ Microservicio aviso cobro
 
 | Rol               |                                |
 |---                |--------------------------------|
-| Arquitecto        | John Doe                       |
+| Arquitecto        | Nombre arquitecto              |
 | Líder técnico     | Juan Carlos Donoso Jara        |
 | Product Owner     | Tatiana Cristina Moya Acevedo  |
 
