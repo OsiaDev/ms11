@@ -1,33 +1,51 @@
 # Proyecto
-[Documentar aquí la descripción del proyecto que hace uso del arquetipo.]
+Microservicio aviso cobro
 
 ## Ownership
 
-| Rol               |                                                         |
-|---                |---                                                      |
-| Arquitecto        |  [Indique aquí el nombre del arquitecto responsable.]   |
-| Líder técnico     |  [Indique aquí el nombre del líder técnico.]            |
-| Product Owner     |  [Indique aquí el nombre del product owner, si aplica.] |
+| Rol               |                                |
+|---                |--------------------------------|
+| Arquitecto        | John Doe                       |
+| Líder técnico     | Juan Carlos Donoso Jara        |
+| Product Owner     | Tatiana Cristina Moya Acevedo  |
 
 # Dependencias y requerimientos
 
-[Indique aquí las dependencias y requerimientos existentes para la ejecución del proyecto.]
+Requerimientos:
+* Version de jdk 17
 
-# Modo de uso
+Dependencias:
 
-[Indique aquí de forma detallada el modo de uso del presente desarrollo. Considere aspectos de instalación y ejecución/consumo. Incorpore imagenes de ser necesario.]
-
-# Configuración de Secretos con Catálogo
-
-Este artefacto permite la configuración de los recursos que utilizara a través de archivos .properties y para la configuración de secretos se deben configurar en el archivo "secrets.properties" que se encuentra en el path "src/main/resources".
-
-- Dentro del archivo se pueden configurar los secretos que configuran variables de entorno a través de una lista sobre la key "secrets-env-ids", por ejemplo para obtener los valores de dos bases de datos se configura la lista de la siguiente forma:
-```sh
-secrets-env-ids=bbdd-ellu,redis
-```
-Para mas detalles sobre los valores de la lista, dirigirse a: [Catalogo Secretos Enviroments - GIT](http://bitbucket.bch.bancodechile.cl:7990/projects/DSO/repos/catalogo-vault-os/browse/vault/catalogo_vault_mipago.md?at=refs%2Fheads%2Fdev).
-- Dentro del archivo se pueden configurar los secretos que configuran volúmenes a través de una lista sobre la key "secrets-volumen-ids", por ejemplo para obtener los valores de dos volúmenes para acceder a dos bases de datos se configura la lista de la siguiente forma:
-```sh
-secrets-volumen-ids=wallet-bbdd01,wallet-02
-```
-Para mas detalles sobre los valores de la lista, dirigirse a: [Catalogo Secretos Volúmenes - GIT](http://bitbucket.bch.bancodechile.cl:7990/projects/DSO/repos/catalogo-vault-os/browse/objectstorage/catalago_os_mipago.md?at=refs%2Fheads%2Fdev).
+*  org.projectlombok:lombok:1.18.30
+*  org.springframework.boot:spring-boot-starter:3.0.11
+*  org.springframework.boot:spring-boot-starter-web:3.0.11
+*  org.springframework.boot:spring-boot-starter-actuator:3.0.11
+*  org.springframework.boot:spring-boot-starter-aop:3.0.11
+*  org.springframework.cloud:spring-cloud-starter-kubernetes-client-config:3.0.4
+*  org.springframework.cloud:spring-cloud-starter-openfeign:4.0.4
+*  org.springframework.boot:spring-boot-starter-integration:3.0.11
+*  org.springframework.integration:spring-integration-http:6.0.7
+*  org.springframework.integration:spring-integration-xml:6.0.7
+*  org.springframework.integration:spring-integration-ws:6.0.7
+*  org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0
+*  org.springframework.boot:spring-boot-devtools:3.0.11
+*  com.fasterxml.jackson.core:jackson-core:2.14.3
+*  com.fasterxml.jackson.core:jackson-annotations:2.14.3
+*  com.fasterxml:classmate:1.7.0
+*  wsdl4j:wsdl4j:1.6.3
+*  org.apache.ws.xmlschema:xmlschema-core:2.3.1
+*  javax.xml.rpc:javax.xml.rpc-api:1.1.2
+*  com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.14.3
+*  com.fasterxml.jackson.core:jackson-databind:2.14.3
+*  org.glassfish.jaxb:jaxb-runtime:4.0.3
+*  org.springframework.ws:spring-ws-core:4.0.6
+*  jakarta.xml.bind:jakarta.xml.bind-api:4.0.1
+*  org.bitbucket.b_c:jose4j:0.9.4
+*  cl.bch.cloud:lib-ms-tracing:3.0.1
+*  cl.bch.cloud:lib-ms-rest-error-handler:3.0.1
+*  cl.bch.cloud.logging:lib-ms-log-estandar:2.0.0
+*  cl.bch.cloud.spring:lib-yaml-property-source:1.0.1
+*  cl.bch.cloud:lib-loans-utils:1.0.1-SNAPSHOT
+*  org.springframework.boot:spring-boot-starter-test:3.0.11
+*  com.github.tomakehurst:wiremock:2.26.3
+*  junit:junit:4.13.2
