@@ -1,9 +1,8 @@
-package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.mappers;
+package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.utils;
 
 import cl.bch.cloud.ms.core.creditos.utils.DateUtils;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.IngresoAvisoCobroBGRequestDTO;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.RequestHeaderDTO;
-import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.utils.Converters;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.*;
 import lombok.NoArgsConstructor;
 

@@ -1,4 +1,4 @@
-package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.soapclients;
+package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.services;
 
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.*;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.*;

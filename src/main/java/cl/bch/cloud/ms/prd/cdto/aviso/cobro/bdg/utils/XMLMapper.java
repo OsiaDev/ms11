@@ -1,4 +1,4 @@
-package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.mappers;
+package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.utils;
 
 import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBException;
