@@ -5,7 +5,7 @@
     <groupId>cl.bch.cloud</groupId>
     <artifactId>ms-prd-cdto-aviso-cobro-bdg</artifactId>
     <packaging>jar</packaging>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>1.0.0</version>
     <name>ms-prd-cdto-aviso-cobro-bdg</name>
     <description>Proyecto Spring ms-prd-cdto-aviso-cobro-bdg</description>
 
