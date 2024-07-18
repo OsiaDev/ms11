@@ -1,8 +1,7 @@
-package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.mappers;
+package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.utils;
 
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.*;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.services.impl.AvisoCobroBGCreditoServiceImpl;
-import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.utils.Converters;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.CREATEMANUALROLLOVERFSFSRES;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.ManualRolloverFullType;
 import lombok.NoArgsConstructor;
