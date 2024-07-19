@@ -70,15 +70,19 @@
         Borrar lineas siguientes al ingresar a rama buid-ci, se utiliza solo para fines de evitar validaciones del
         codigo demostrativo
          -->
-<!--        <enforcer.bchrules.fail-version>false</enforcer.bchrules.fail-version>-->
-<!--        <enforcer.bchrules.fail-changelog>false</enforcer.bchrules.fail-changelog>-->
-<!--        <enforcer.bchrules.fail-readme>false</enforcer.bchrules.fail-readme>-->
-<!--        <enforcer.bchrules.fail-fabrica>false</enforcer.bchrules.fail-fabrica>-->
+        <!-- <enforcer.bchrules.fail-version>false</enforcer.bchrules.fail-version>
+        <enforcer.bchrules.fail-changelog>false</enforcer.bchrules.fail-changelog>
+        <enforcer.bchrules.fail-readme>false</enforcer.bchrules.fail-readme>
+        <enforcer.bchrules.fail-fabrica>false</enforcer.bchrules.fail-fabrica> -->
         <jacoco.coverage.line.min>0</jacoco.coverage.line.min>
         <jacoco.coverage.branch.min>0</jacoco.coverage.branch.min>
     </properties>
 
     <repositories>
+        <repository>
+            <id>central</id>
+            <url>https://repo.maven.apache.org/maven2</url>
+        </repository>
         <repository>
             <id>bch-maven-releases</id>
             <url>http://nexus.bch.bancodechile.cl:8081/repository/bch-maven-releases/</url>
@@ -111,19 +115,19 @@
         </repository>
     </repositories>
 
-<!--    <parent>-->
-<!--        <groupId>org.springframework.boot</groupId>-->
-<!--        <artifactId>spring-boot-starter-parent</artifactId>-->
-<!--        <version>3.2.7</version>-->
-<!--        <relativePath/>-->
-<!--    </parent>-->
-
     <parent>
-        <groupId>cl.bch.cloud</groupId>
-        <artifactId>bch-ms-parent</artifactId>
-        <version>1.0.5</version>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.0.11</version>
         <relativePath/>
     </parent>
+
+<!--    <parent>-->
+<!--        <groupId>cl.bch.cloud</groupId>-->
+<!--        <artifactId>bch-ms-parent</artifactId>-->
+<!--        <version>1.0.5</version>-->
+<!--        <relativePath/>-->
+<!--    </parent>-->
 
     <dependencyManagement>
         <dependencies>
@@ -341,34 +345,34 @@
                     </execution>
                 </executions>
             </plugin>
-            <plugin>
-                <groupId>com.sun.xml.ws</groupId>
-                <artifactId>jaxws-maven-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>FCUBSCLService</id>
-                        <goals>
-                            <goal>wsimport</goal>
-                        </goals>
-                        <configuration>
-                            <wsdlDirectory>src/main/resources/FCUBSCLService/</wsdlDirectory>
-                            <packageName>cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService</packageName>
-                            <sourceDestDir>src/main/java</sourceDestDir>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>OBTFLCService</id>
-                        <goals>
-                            <goal>wsimport</goal>
-                        </goals>
-                        <configuration>
-                            <wsdlDirectory>src/main/resources/OBTFLCService/</wsdlDirectory>
-                            <packageName>cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService</packageName>
-                            <sourceDestDir>src/main/java</sourceDestDir>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
+<!--            <plugin>-->
+<!--                <groupId>com.sun.xml.ws</groupId>-->
+<!--                <artifactId>jaxws-maven-plugin</artifactId>-->
+<!--                <executions>-->
+<!--                    <execution>-->
+<!--                        <id>FCUBSCLService</id>-->
+<!--                        <goals>-->
+<!--                            <goal>wsimport</goal>-->
+<!--                        </goals>-->
+<!--                        <configuration>-->
+<!--                            <wsdlDirectory>src/main/resources/FCUBSCLService/</wsdlDirectory>-->
+<!--                            <packageName>cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService</packageName>-->
+<!--                            <sourceDestDir>src/main/java</sourceDestDir>-->
+<!--                        </configuration>-->
+<!--                    </execution>-->
+<!--                    <execution>-->
+<!--                        <id>OBTFLCService</id>-->
+<!--                        <goals>-->
+<!--                            <goal>wsimport</goal>-->
+<!--                        </goals>-->
+<!--                        <configuration>-->
+<!--                            <wsdlDirectory>src/main/resources/OBTFLCService/</wsdlDirectory>-->
+<!--                            <packageName>cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService</packageName>-->
+<!--                            <sourceDestDir>src/main/java</sourceDestDir>-->
+<!--                        </configuration>-->
+<!--                    </execution>-->
+<!--                </executions>-->
+<!--            </plugin>-->
 
 <!--            <plugin>-->
 <!--                <groupId>org.jacoco</groupId>-->
