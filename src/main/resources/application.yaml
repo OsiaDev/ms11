@@ -1,6 +1,8 @@
 ######
 # Configuracion Base de Spring
 ######
+timezone:
+  default: America/Santiago
 
 spring:
   application:
