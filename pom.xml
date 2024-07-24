@@ -65,6 +65,39 @@
         <version>1.0.8</version>
     </parent>
 
+    <repositories>
+        <repository>
+            <id>Internal Releases</id>
+            <url>http://nexus.bch.bancodechile.cl:8081/repository/bch-maven-releases/</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+        <repository>
+            <id>Internal Releases</id>
+            <url>http://nexus.bch.bancodechile.cl:8081/repository/maven-public/</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+        <repository>
+            <id>Internal Releases</id>
+            <url>http://nexus.bch.bancodechile.cl:8081/repository/bch-maven-snapshots/</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -144,7 +177,6 @@
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
-            <version>2.17.2</version>
         </dependency>
         <dependency>
             <groupId>com.fasterxml</groupId>
