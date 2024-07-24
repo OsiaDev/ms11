@@ -1,6 +1,5 @@
 package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg;
 
-import cl.bch.cloud.spring.properties.YamlPropertySourceFactory;
 import jakarta.annotation.PostConstruct;
 
 import java.text.SimpleDateFormat;
@@ -31,7 +30,7 @@ import org.springframework.context.support.PropertySourcesPlaceholderConfigurer;
 @PropertySources({
         @PropertySource("classpath:osb.properties"),
         @PropertySource("classpath:rest.properties"),
-        @PropertySource(value = "classpath:ms-prd-cdto-aviso-cobro-bdg.yaml", factory = YamlPropertySourceFactory.class)
+        @PropertySource("classpath:ms-prd-cdto-aviso-cobro-bdg.properties")
 })
 public class Application {
 

@@ -38,6 +38,7 @@ public class CreditoDTO {
     private String fechaPrimerVencimientoNueva;
 
     @XmlElement(name = "valorTasa")
+    @NotNull
     private String valorTasa;
 
     @XmlElement(name = "oficinaCuentaCorriente")

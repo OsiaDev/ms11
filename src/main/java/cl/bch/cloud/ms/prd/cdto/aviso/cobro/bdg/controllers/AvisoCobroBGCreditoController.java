@@ -33,7 +33,7 @@ public class AvisoCobroBGCreditoController {
             @ApiImplicitParam(name = "prioridad", value = "Prioridad", required = false, paramType = "header", dataTypeClass = String.class)
     })
     @ApiOperation("Retorna la consulta de un aviso de transaccion")
-    @PostMapping
+    @PostMapping("/aviso/cobro-bdg")
     public IngresoAvisoCobroBGResponseDTO consultaAvisoCobroBGCredito(
             @RequestHeader("usuario") String usuario,
             @RequestHeader("pathService") String pathService,

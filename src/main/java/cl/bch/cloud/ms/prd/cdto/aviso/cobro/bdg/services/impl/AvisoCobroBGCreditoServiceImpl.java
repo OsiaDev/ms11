@@ -62,7 +62,9 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
         HashMap<String, String> estados = new HashMap<>();
         estados.put("flujoCompleto", "NOOK");
         estados.put("IngresoAvisoCobroBG", "");
-        valiaderAvisoCobro(request, headers, alertas, errores);
+        validarAvisoCobro(request, headers, estados, alertas, errores);
+        logger.info("ESTADO resultadoCreateGuaranteeClaim ===> [{}]", estados.get("resultadoCreateGuaranteeClaim"));
+        logger.info("ESTADO resultadoQueryTransactionStat ===> [{}]", estados.get("resultadoQueryTransactionStat"));
         if ("OK".equals(estados.get("resultadoCreateGuaranteeClaim")) && "OK".equals(estados.get("resultadoQueryTransactionStat"))) {
             final String branchCode = this.getBranchByTransactionID(headers.getIdTransaccionNegocio());
             logger.info("Codigo id transaccion ==> {}", branchCode);
@@ -74,7 +76,7 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
                     user14 = env.getProperty("properties.core14.default.user");
                 }
                 headers.setUsuario(user14);
-                return responseAvisoCobroBG14(request, headers, branchCode, alertas, errores);
+                return responseAvisoCobroBG14(request, headers, estados, branchCode, alertas, errores);
             } else {
                 logger.info("Flujo 6.6");
                 // 66
@@ -93,14 +95,14 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
         }
     }
 
-    private void valiaderAvisoCobro(
+    private void validarAvisoCobro(
             IngresoAvisoCobroBGRequestDTO request,
             RequestHeaderDTO headers,
+            HashMap<String, String> estados,
             List<DescripcionAlertaDTO> alertas,
             List<DescripcionAlertaDTO> errores
     ) throws DatatypeConfigurationException, ParseException {
         logger.info("Llamada OBTFLCService");
-        HashMap<String, String> estados = new HashMap<>();
         estados.put("resultadoCreateGuaranteeClaim", "NOOK");
         estados.put("resultadoQueryTransactionStat", "NOOK");
         //1-. Se llama a servicio createGuaranteeClaim
@@ -151,11 +153,11 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
     private IngresoAvisoCobroBGResponseDTO responseAvisoCobroBG14(
             IngresoAvisoCobroBGRequestDTO request,
             RequestHeaderDTO headers,
+            HashMap<String, String> estados,
             String branchCode,
             List<DescripcionAlertaDTO> alertas,
             List<DescripcionAlertaDTO> errores
     ) throws DatatypeConfigurationException, ParseException {
-        HashMap<String, String> estados = new HashMap<>();
         estados.put("flujoCompleto", "NOOK");
         estados.put("IngresoAvisoCobroBG", "");
         estados.put("resultadoQueryOnlineCalc", "NOOK");

@@ -81,7 +81,7 @@ public class UploadCLRolloverMapper {
         udeVal1.setUDEVAL(new BigDecimal(request.getCredito().getValorTasa()));
         udeVal1.setRATECODE(EMPTY);
         udeVal1.setCODEUSAGE(EMPTY);
-        udeVal1.setRESOLVEDVAL(new BigDecimal(EMPTY));
+        udeVal1.setRESOLVEDVAL(new BigDecimal("0"));
         ManualRolloverFullType.EffecDate.UdeVals udeVal2 = new ManualRolloverFullType.EffecDate.UdeVals();
         udeVal2.setUDEID("MTO_NOTARIO");
         udeVal2.setUDEVAL(new BigDecimal("0"));
@@ -108,8 +108,8 @@ public class UploadCLRolloverMapper {
         udeVal6.setRESOLVEDVAL(new BigDecimal("0"));
         ManualRolloverFullType.EffecDate.UdeVals udeVal7 = new ManualRolloverFullType.EffecDate.UdeVals();
         udeVal7.setUDEID("TAX_RATE");
-        udeVal7.setUDEVAL(new BigDecimal(EMPTY));
-        udeVal7.setRESOLVEDVAL(new BigDecimal(EMPTY));
+        udeVal7.setUDEVAL(new BigDecimal("0"));
+        udeVal7.setRESOLVEDVAL(new BigDecimal("0"));
         List<ManualRolloverFullType.EffecDate.UdeVals> udeValsList =
                 Arrays.asList(udeVal1, udeVal2, udeVal3, udeVal4, udeVal5, udeVal6, udeVal7);
         effecDate.getUdeVals().addAll(udeValsList);
@@ -130,9 +130,9 @@ public class UploadCLRolloverMapper {
         compSch1.setFORMULANAME("FRM_1");
         compSch1.setSCHTYP("P");
         compSch1.setSCHFLG("N");
-        compSch1.setCOMPOUNDDAYS(new BigDecimal(EMPTY));
-        compSch1.setCOMPOUNDMONTHS(new BigDecimal(EMPTY));
-        compSch1.setCOMPOUNDYEARS(new BigDecimal(EMPTY));
+        compSch1.setCOMPOUNDDAYS(new BigDecimal("0"));
+        compSch1.setCOMPOUNDMONTHS(new BigDecimal("0"));
+        compSch1.setCOMPOUNDYEARS(new BigDecimal("0"));
         List<ManualRolloverFullType.Components.CompSch> compSches = Arrays.asList(compSch1);
         components1.getCompSch().addAll(compSches);
         typeBody.getComponents().add(components1);
@@ -164,10 +164,10 @@ public class UploadCLRolloverMapper {
         if (onlinecalcdet.isPresent()) {
             compSch3.setAMT(onlinecalcdet.get().getAMTDUE());
         }
-        compSch3.setEMIAMT(new BigDecimal(EMPTY));
-        compSch3.setCOMPOUNDDAYS(new BigDecimal(EMPTY));
-        compSch3.setCOMPOUNDMONTHS(new BigDecimal(EMPTY));
-        compSch3.setCOMPOUNDYEARS(new BigDecimal(EMPTY));
+        compSch3.setEMIAMT(new BigDecimal("0"));
+        compSch3.setCOMPOUNDDAYS(new BigDecimal("0"));
+        compSch3.setCOMPOUNDMONTHS(new BigDecimal("0"));
+        compSch3.setCOMPOUNDYEARS(new BigDecimal("0"));
 
         List<ManualRolloverFullType.Components.CompSch> compSches2 = Arrays.asList(compSch2, compSch3);
         components2.getCompSch().addAll(compSches2);
@@ -183,7 +183,7 @@ public class UploadCLRolloverMapper {
         chgComp.setCRPRODAC(request.getCredito().getCuentaCorriente());
         chgComp.setCOMPCHGCCY(EMPTY);
         ManualRolloverFullType.ChgComp.ChgSch chgSch = new ManualRolloverFullType.ChgComp.ChgSch();
-        chgSch.setGRACEDAYS(new BigDecimal(EMPTY));
+        chgSch.setGRACEDAYS(new BigDecimal("0"));
         chgSch.setCAPITALIZED(EMPTY);
         ManualRolloverFullType.ChgComp.ChgDtls chgDtls = new ManualRolloverFullType.ChgComp.ChgDtls();
         chgDtls.setCOMPNAME("NOTARIO");
@@ -206,13 +206,13 @@ public class UploadCLRolloverMapper {
             rollComponents1.setLIQDTNAMT(onlinecalcdet.get().getAMTDUE());
         }
         rollComponents1.setAMOUNTROLL(new BigDecimal("0"));
-        rollComponents1.setAMOUNTTOWAIVE(new BigDecimal(EMPTY));
+        rollComponents1.setAMOUNTTOWAIVE(new BigDecimal("0"));
         ManualRolloverFullType.AccountRoll.RollComponents rollComponents2 =
                 new ManualRolloverFullType.AccountRoll.RollComponents();
         rollComponents2.setCOMPONENTNAME(MAINT_INT);
         rollComponents2.setLIQDTNAMT(getLIQDTNAMT(getQUERYONLINECALCIO.getCLCOMPONLINECALC()));
         rollComponents2.setAMOUNTROLL(new BigDecimal("0"));
-        rollComponents2.setAMOUNTTOWAIVE(new BigDecimal(EMPTY));
+        rollComponents2.setAMOUNTTOWAIVE(new BigDecimal("0"));
         List<ManualRolloverFullType.AccountRoll.RollComponents> rollComponentsList =
                 Arrays.asList(rollComponents1, rollComponents2);
         accountRoll.getRollComponents().addAll(rollComponentsList);

@@ -67,7 +67,7 @@ public class OutputResponseMapper {
             detalleDTO.setFechaExpiracionCobro(Converters.XMLGregorianCalendarToString(dataRollover.getMATDT()));
             detalleDTO.setNumeroBG(dataRollover.getALTACCNO());
             detalleDTO.setEstadoContable(dataRollover.getAUTHSTATS());
-            detalleDTO.setFechaVencimientoExtendida(Converters.XMLGregorianCalendarToString(dataRollover.getEffecDate().get(1).getEFFDT()));
+            detalleDTO.setFechaVencimientoExtendida(Converters.XMLGregorianCalendarToString(dataRollover.getMATDT()));
             avisoCobroBG.setDetalle(detalleDTO);
 
             avisoCobroBG.setCredito(request.getCredito());
