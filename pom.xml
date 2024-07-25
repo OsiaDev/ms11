@@ -67,7 +67,7 @@
 
     <repositories>
         <repository>
-            <id>Internal Releases</id>
+            <id>bch-maven-releases</id>
             <url>http://nexus.bch.bancodechile.cl:8081/repository/bch-maven-releases/</url>
             <releases>
                 <enabled>true</enabled>
@@ -77,7 +77,7 @@
             </snapshots>
         </repository>
         <repository>
-            <id>Internal Releases</id>
+            <id>maven-public</id>
             <url>http://nexus.bch.bancodechile.cl:8081/repository/maven-public/</url>
             <releases>
                 <enabled>true</enabled>
@@ -87,7 +87,7 @@
             </snapshots>
         </repository>
         <repository>
-            <id>Internal Releases</id>
+            <id>bch-maven-snapshots</id>
             <url>http://nexus.bch.bancodechile.cl:8081/repository/bch-maven-snapshots/</url>
             <releases>
                 <enabled>true</enabled>
