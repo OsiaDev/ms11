@@ -1,18 +1,21 @@
 package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.utils;
 
 import cl.bch.cloud.ms.core.creditos.utils.DateUtils;
+import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.DefaultHeaderDTO;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.IngresoAvisoCobroBGRequestDTO;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.RequestHeaderDTO;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.*;
-import lombok.NoArgsConstructor;
 
 import javax.xml.datatype.DatatypeConfigurationException;
 import java.text.ParseException;
 
-@NoArgsConstructor
-public class QueryOnlineCallMapper {
+public final class QueryOnlineCallMapper {
     private static final String HEADER_OPERATION = "QueryOnlineCalc";
     private static final String PREPMNTFLG = "Y";
+
+    private QueryOnlineCallMapper() {
+        throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
+    }
 
     public static QUERYONLINECALCIOFSREQ output(
         IngresoAvisoCobroBGRequestDTO request,
@@ -49,12 +52,15 @@ public class QueryOnlineCallMapper {
             ObjectFactory objectFactory,
             String user) {
         FCUBSHEADERType headerCore = objectFactory.createFCUBSHEADERType();
+        DefaultHeaderDTO defaultHeaderDTO = new DefaultHeaderDTO();
+        defaultHeaderDTO.setIdCanal(header.getIdCanal());
+        defaultHeaderDTO.setIdTransaccion(header.getIdTransaccionNegocio());
+        defaultHeaderDTO.setUser(user);
+        defaultHeaderDTO.setOperacion(HEADER_OPERATION);
         FCUBDefaultHeaders.setDefaultHeaders(
                 headerCore,
-                header.getIdCanal(),
-                header.getIdTransaccionNegocio(),
-                HEADER_OPERATION,
-                user);
+                defaultHeaderDTO
+        );
         headerCore.setMSGID(header.getIdTransaccionNegocio()+"QuOnCl");
         return headerCore;
     }

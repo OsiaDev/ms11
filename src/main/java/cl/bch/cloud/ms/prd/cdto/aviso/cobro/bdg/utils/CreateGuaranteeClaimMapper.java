@@ -4,32 +4,30 @@ import cl.bch.cloud.ms.core.creditos.utils.DateUtils;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.IngresoAvisoCobroBGRequestDTO;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.RequestHeaderDTO;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.*;
-import lombok.NoArgsConstructor;
 
 import javax.xml.datatype.DatatypeConfigurationException;
 import javax.xml.datatype.XMLGregorianCalendar;
 import java.math.BigDecimal;
 import java.text.ParseException;
 
-@NoArgsConstructor
-public class CreateGuaranteeClaimMapper {
-    private static final String EMPTY = "";
+public final class CreateGuaranteeClaimMapper {
     private final static String HEADER_OPERATION = "CreateGuaranteeClaim";
+
+    private CreateGuaranteeClaimMapper() {
+        throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
+    }
 
     public static CREATEGUARANTEECLAIMFSFSREQ output(
             IngresoAvisoCobroBGRequestDTO request,
             RequestHeaderDTO headers
     ) throws DatatypeConfigurationException, ParseException {
         final CREATEGUARANTEECLAIMFSFSREQ output = new CREATEGUARANTEECLAIMFSFSREQ();
-        output.setFCUBSBODY(mapBody(request, headers));
+        output.setFCUBSBODY(mapBody(request));
         output.setFCUBSHEADER(mapHeader(headers));
         return output;
     }
 
-    private static CREATEGUARANTEECLAIMFSFSREQ.FCUBSBODY mapBody(
-            IngresoAvisoCobroBGRequestDTO request,
-            RequestHeaderDTO headers
-    ) {
+    private static CREATEGUARANTEECLAIMFSFSREQ.FCUBSBODY mapBody(IngresoAvisoCobroBGRequestDTO request) {
         final CREATEGUARANTEECLAIMFSFSREQ.FCUBSBODY body =
                 new CREATEGUARANTEECLAIMFSFSREQ.FCUBSBODY();
         final GuaranteeClaimFullType typeBody = new GuaranteeClaimFullType();

@@ -28,8 +28,12 @@ import java.net.URI;
 
 @Configuration
 public class CoreSoapClientConfiguration {
-    private static final Logger logger = LoggerFactory.getLogger(CoreSoapClientConfiguration.class);
+    private static final String MARSHALLER_CORE = "marshallerCore";
+    private static final Logger LOGGER = LoggerFactory.getLogger(CoreSoapClientConfiguration.class);
     private final Environment env;
+
+    @Value("${properties.flujo14.config.url}}")
+    private String urlFlujo14;
 
     @Value("${properties.soap.config.timeout}")
     private Integer timeout;
@@ -94,9 +98,16 @@ public class CoreSoapClientConfiguration {
                 HttpClientContext httpClientContext = HttpClientContext.adapt(context);
                 HttpHost targetHost = httpClientContext.getTargetHost();
                 URI urlFinal = URI.create(request.getRequestLine().getUri());
-                logger.info("URL: {}://{}{}{}",
-                        targetHost.getSchemeName(), targetHost.getHostName(),
-                        targetHost.getPort() != -1 ? ":" + targetHost.getPort() : "", urlFinal.getRawPath());
+                String target = "";
+                if (targetHost.getPort() != -1) {
+                    target = ":" + targetHost.getPort();
+                }
+                if (LOGGER.isInfoEnabled() || LOGGER.isDebugEnabled()) {
+                    LOGGER.info("URL: {}://{}{}{}",
+                            targetHost.getSchemeName(),
+                            targetHost.getHostName(),
+                            target, urlFinal.getRawPath());
+                }
             }
         });
         builder.addInterceptorLast(new HttpResponseInterceptor() {
@@ -113,20 +124,20 @@ public class CoreSoapClientConfiguration {
     @Bean(name = "webServiceOutboundGatewayQueryOnlineCalc")
     @ServiceActivator(inputChannel = "queryOnlineCalcChannel")
     public MarshallingWebServiceOutboundGateway webServiceOutboundGatewayQueryOnlineCalc(
-            @Qualifier("marshallerCore") Jaxb2Marshaller marshallerCore
+            @Qualifier(MARSHALLER_CORE) Jaxb2Marshaller marshallerCore
     ) {
         return new MarshallingWebServiceOutboundGateway(
-                env.getProperty("properties.flujo14.config.url"),
+                this.urlFlujo14,
                 marshallerCore);
     }
 
     @Bean(name = "webServiceOutboundGatewayUploadRollover")
     @ServiceActivator(inputChannel = "uploadClRolloverChannel")
     public MarshallingWebServiceOutboundGateway webServiceOutboundGatewayUploadRollover(
-            @Qualifier("marshallerCore") Jaxb2Marshaller marshaller
+            @Qualifier(MARSHALLER_CORE) Jaxb2Marshaller marshaller
     ) {
         return new MarshallingWebServiceOutboundGateway(
-                env.getProperty("properties.flujo14.config.url"),
+                this.urlFlujo14,
                 marshaller
         );
     }
@@ -134,10 +145,10 @@ public class CoreSoapClientConfiguration {
     @Bean(name = "webServiceOutboundGatewayQueryTxnStatus")
     @ServiceActivator(inputChannel = "queryTxnStatusChannel")
     public MarshallingWebServiceOutboundGateway webServiceOutboundGatewayQueryTxnStatus(
-            @Qualifier("marshallerCore") Jaxb2Marshaller marshaller
+            @Qualifier(MARSHALLER_CORE) Jaxb2Marshaller marshaller
     ) {
         return new MarshallingWebServiceOutboundGateway(
-                env.getProperty("properties.flujo14.config.url"),
+                this.urlFlujo14,
                 marshaller
         );
     }
@@ -145,10 +156,10 @@ public class CoreSoapClientConfiguration {
     @Bean(name = "webServiceOutboundGatewayReverse")
     @ServiceActivator(inputChannel = "CoreReverseChannel")
     public MarshallingWebServiceOutboundGateway webServiceOutboundGatewayReverse(
-            @Qualifier("marshallerCore") Jaxb2Marshaller marshaller
+            @Qualifier(MARSHALLER_CORE) Jaxb2Marshaller marshaller
     ) {
         return new MarshallingWebServiceOutboundGateway(
-                env.getProperty("properties.flujo14.config.url"),
+                this.urlFlujo14,
                 marshaller
         );
     }
@@ -156,7 +167,7 @@ public class CoreSoapClientConfiguration {
     @Bean(name = "webServiceOutboundGatewayCreateGuaranteeClaim")
     @ServiceActivator(inputChannel = "createGuaranteeClaimChannel")
     public MarshallingWebServiceOutboundGateway webServiceOutboundGatewayCreateGuaranteeClaim(
-            @Qualifier("marshallerCore") Jaxb2Marshaller marshaller
+            @Qualifier(MARSHALLER_CORE) Jaxb2Marshaller marshaller
     ) {
         return new MarshallingWebServiceOutboundGateway(
                 env.getProperty("properties.soap.service.OBTFL.url"),
@@ -167,7 +178,7 @@ public class CoreSoapClientConfiguration {
     @Bean(name = "webServiceOutboundGatewayQueryTransactionStat")
     @ServiceActivator(inputChannel = "queryTransactionStatChannel")
     public MarshallingWebServiceOutboundGateway webServiceOutboundGatewayQueryTransactionStat(
-            @Qualifier("marshallerCore") Jaxb2Marshaller marshaller
+            @Qualifier(MARSHALLER_CORE) Jaxb2Marshaller marshaller
     ) {
         return new MarshallingWebServiceOutboundGateway(
                 env.getProperty("properties.soap.service.OBTFL.url"),
@@ -178,7 +189,7 @@ public class CoreSoapClientConfiguration {
     @Bean(name = "webServiceOutboundGatewayReverseBGTransaction")
     @ServiceActivator(inputChannel = "reverseBgTransactionChannel")
     public MarshallingWebServiceOutboundGateway webServiceOutboundGatewayReverseBGTransaction(
-            @Qualifier("marshallerCore") Jaxb2Marshaller marshaller
+            @Qualifier(MARSHALLER_CORE) Jaxb2Marshaller marshaller
     ) {
         return new MarshallingWebServiceOutboundGateway(
                 env.getProperty("properties.soap.service.OBTFL.url"),

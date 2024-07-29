@@ -8,7 +8,11 @@ import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.WARNINGType;
 
 import java.util.List;
 
-public class Alerts {
+public final class Alerts {
+    private Alerts() {
+        throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
+    }
+
     public static List<DescripcionAlertaDTO> setAdvertenciasOBTFLC(
             List<DescripcionAlertaDTO>  listaAdvertencias,
             List<WARNINGType> warnings,

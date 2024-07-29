@@ -5,28 +5,29 @@ import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.RequestHeaderDTO;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.FCUBSHEADERType;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.QUERYTRANSACTIONSTATIOFSREQ;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.TransactionStatQueryIOType;
-import lombok.NoArgsConstructor;
 
 import javax.xml.datatype.DatatypeConfigurationException;
 import java.text.ParseException;
 
-@NoArgsConstructor
-public class QueryTransactionsStatMapper {
+public final class QueryTransactionsStatMapper {
     private static final String EMPTY = "";
     private final static String HEADER_OPERATION = "QueryTransactionStat";
+
+    private QueryTransactionsStatMapper() {
+        throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
+    }
 
     public static QUERYTRANSACTIONSTATIOFSREQ output(
             IngresoAvisoCobroBGRequestDTO request,
             RequestHeaderDTO headers
     ) throws DatatypeConfigurationException, ParseException {
         final QUERYTRANSACTIONSTATIOFSREQ output = new QUERYTRANSACTIONSTATIOFSREQ();
-        output.setFCUBSBODY(mapBody(request, headers));
+        output.setFCUBSBODY(mapBody(headers));
         output.setFCUBSHEADER(mapHeader(headers));
         return output;
     }
 
     private static QUERYTRANSACTIONSTATIOFSREQ.FCUBSBODY mapBody(
-            IngresoAvisoCobroBGRequestDTO request,
             RequestHeaderDTO headers
     ) {
         final QUERYTRANSACTIONSTATIOFSREQ.FCUBSBODY typeBody = new QUERYTRANSACTIONSTATIOFSREQ.FCUBSBODY();

@@ -27,15 +27,25 @@ import java.util.List;
 
 @Service
 public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoService {
-    private final String CREATE_GUARANTEE_CLAIM = "CREATEGUARANTEECLAIM";
-    private final String QUERY_TRANSACTIONS_STAT = "QUERYTRANSACTIONSSTAT";
-    private final String REVERSE_BG_TRANSACTION = "REVERSEBGTRANSACTION";
-    private final String QUERY_ONLINE_CALC = "QUERYONLINECALC";
-    private final String CREATE_MANUAL_ROLLOVER = "CREATEMANUALROLLOVER";
-    private final String QUERY_TXN_STATUS = "QUERYTXNSTATUS";
-    private final String REVERSE_ACCOUNT = "REVERSEACCOUNT";
+    private final static String CREATE_GUARANTEE_CLAIM = "CREATEGUARANTEECLAIM";
+    private final static String QUERY_TRANSACTIONS_STAT = "QUERYTRANSACTIONSSTAT";
+    private final static String REVERSE_BG_TRANSACTION = "REVERSEBGTRANSACTION";
+    private final static String QUERY_ONLINE_CALC = "QUERYONLINECALC";
+    private final static String CREATE_MANUAL_ROLLOVER = "CREATEMANUALROLLOVER";
+    private final static String QUERY_TXN_STATUS = "QUERYTXNSTATUS";
+    private final static String REVERSE_ACCOUNT = "REVERSEACCOUNT";
+    private final static String OK = "OK";
+    private final static String SUCCESS = "SUCCESS";
+    private final static String ESTADO_FLUJO_COMPLETO = "flujoCompleto";
+    private final static String ESTADO_CREATE_GUARANTEE_CLAIM = "resultadoCreateGuaranteeClaim";
+    private final static String ESTADO_QUERY_TRANSACTIONS_STAT = "resultadoQueryTransactionsStat";
+    private final static String ESTADO_QUERY_ONLINE_CALC = "resultadoQueryOnlineCalc";
+    private final static String ESTADO_UPLOAD_CL_ROLLOVER = "resultadoUploadClRollover";
+    private final static String ESTADO_CONSULTA_CORE = "resultadoConsultaEstadoCore";
+    private final static String RESULTADO_ESTADO_NO_OK = "NOOK";
+    private final static String RESULTADO_ESTADO_ERROR = "ERROR";
 
-    private static final Logger logger = LoggerFactory.getLogger(AvisoCobroBGCreditoServiceImpl.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(AvisoCobroBGCreditoServiceImpl.class);
     private final Environment env;
     private final IFlujoVentaPostVentaFeignClient msFlujoTrxID;
     private final InternalIntegrationGatewayService gateway;
@@ -56,20 +66,24 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
             IngresoAvisoCobroBGRequestDTO request,
             RequestHeaderDTO headers
     ) throws DatatypeConfigurationException, ParseException {
-        logger.info("Inicio consultarAvisoCobroBGCredito services");
+        LOGGER.info("Inicio consultarAvisoCobroBGCredito services");
         List<DescripcionAlertaDTO> alertas = new ArrayList<>();
         List<DescripcionAlertaDTO> errores = new ArrayList<>();
         HashMap<String, String> estados = new HashMap<>();
-        estados.put("flujoCompleto", "NOOK");
+        estados.put(ESTADO_FLUJO_COMPLETO, RESULTADO_ESTADO_NO_OK);
         estados.put("IngresoAvisoCobroBG", "");
         validarAvisoCobro(request, headers, estados, alertas, errores);
-        logger.info("ESTADO resultadoCreateGuaranteeClaim ===> [{}]", estados.get("resultadoCreateGuaranteeClaim"));
-        logger.info("ESTADO resultadoQueryTransactionStat ===> [{}]", estados.get("resultadoQueryTransactionStat"));
-        if ("OK".equals(estados.get("resultadoCreateGuaranteeClaim")) && "OK".equals(estados.get("resultadoQueryTransactionStat"))) {
+        if (LOGGER.isInfoEnabled() || LOGGER.isDebugEnabled()) {
+            LOGGER.info("ESTADO resultadoCreateGuaranteeClaim ===> [{}]", estados.get(ESTADO_CREATE_GUARANTEE_CLAIM));
+        }
+        if (LOGGER.isInfoEnabled() || LOGGER.isDebugEnabled()) {
+            LOGGER.info("ESTADO resultadoQueryTransactionStat ===> [{}]", estados.get(ESTADO_QUERY_TRANSACTIONS_STAT));
+        }
+        if (OK.equals(estados.get(ESTADO_CREATE_GUARANTEE_CLAIM)) && OK.equals(estados.get(ESTADO_QUERY_TRANSACTIONS_STAT))) {
             final String branchCode = this.getBranchByTransactionID(headers.getIdTransaccionNegocio());
-            logger.info("Codigo id transaccion ==> {}", branchCode);
+            LOGGER.info("Codigo id transaccion ==> {}", branchCode);
             if (branchCode != null) {
-                logger.info("Flujo 14.7");
+                LOGGER.info("Flujo 14.7");
                 // 14
                 String user14 = env.getProperty("properties.core14." + headers.getIdCanal() + ".user");
                 if(user14 == null){
@@ -78,17 +92,16 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
                 headers.setUsuario(user14);
                 return responseAvisoCobroBG14(request, headers, estados, branchCode, alertas, errores);
             } else {
-                logger.info("Flujo 6.6");
+                LOGGER.info("Flujo 6.6");
                 // 66
                 return responseAvisoCobroBG66(request, headers);
             }
         } else {
-            callReverseBgTransaction(request, headers, estados, alertas, errores);
+            callReverseBgTransaction(headers, estados, alertas, errores);
             return OutputResponseMapper.output(
-                    "ERROR",
+                    RESULTADO_ESTADO_ERROR,
                     null,
                     request,
-                    headers,
                     alertas,
                     errores
             );
@@ -102,50 +115,54 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
             List<DescripcionAlertaDTO> alertas,
             List<DescripcionAlertaDTO> errores
     ) throws DatatypeConfigurationException, ParseException {
-        logger.info("Llamada OBTFLCService");
-        estados.put("resultadoCreateGuaranteeClaim", "NOOK");
-        estados.put("resultadoQueryTransactionStat", "NOOK");
+        LOGGER.info("Llamada OBTFLCService");
+        estados.put(ESTADO_CREATE_GUARANTEE_CLAIM, RESULTADO_ESTADO_NO_OK);
+        estados.put(ESTADO_QUERY_TRANSACTIONS_STAT, RESULTADO_ESTADO_NO_OK);
         //1-. Se llama a servicio createGuaranteeClaim
         CREATEGUARANTEECLAIMFSFSREQ createGuaranteeClaimRequest =
                 CreateGuaranteeClaimMapper.output(request, headers);
         CREATEGUARANTEECLAIMFSFSRES createGuaranteeClaimResponse =
                 this.gateway.createGuaranteeClaimMessage(createGuaranteeClaimRequest);
 
-        alertas = Alerts.setAdvertenciasOBTFLC(alertas, createGuaranteeClaimResponse.getFCUBSBODY().getFCUBSWARNINGRESP(), CREATE_GUARANTEE_CLAIM);
-        errores = Alerts.setErroresOBTFLC(errores, createGuaranteeClaimResponse.getFCUBSBODY().getFCUBSERRORRESP(), CREATE_GUARANTEE_CLAIM);
+        Alerts.setAdvertenciasOBTFLC(alertas, createGuaranteeClaimResponse.getFCUBSBODY().getFCUBSWARNINGRESP(), CREATE_GUARANTEE_CLAIM);
+        Alerts.setErroresOBTFLC(errores, createGuaranteeClaimResponse.getFCUBSBODY().getFCUBSERRORRESP(), CREATE_GUARANTEE_CLAIM);
 
         cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.ERRORDETAILSType createGuaranteeClaimError
                 = hasErrorOBTLFC(createGuaranteeClaimResponse.getFCUBSBODY().getFCUBSERRORRESP());
         if (createGuaranteeClaimError != null)
         {
-            logger.info("createGuaranteeClaim ERROR");
-            estados.put("resultadoCreateGuaranteeClaim", "ERROR");
+            LOGGER.info("createGuaranteeClaim ERROR");
+            estados.put(ESTADO_CREATE_GUARANTEE_CLAIM, RESULTADO_ESTADO_ERROR);
         } else
         {
-            logger.info("createGuaranteeClaim OK");
-            estados.put("resultadoCreateGuaranteeClaim", "OK");
+            if (LOGGER.isDebugEnabled() || LOGGER.isInfoEnabled()) {
+                LOGGER.info("createGuaranteeClaim OK");
+            }
+            estados.put(ESTADO_CREATE_GUARANTEE_CLAIM, OK);
         }
         QUERYTRANSACTIONSTATIOFSRES queryTransactionStatResponse = null;
-        logger.info("resultadoCreateGuaranteeClaim estado [{}]", estados.get("resultadoCreateGuaranteeClaim"));
-        if ("OK".equals(estados.get("resultadoCreateGuaranteeClaim"))) {
+        if (LOGGER.isDebugEnabled() || LOGGER.isInfoEnabled()) {
+            LOGGER.info("resultadoCreateGuaranteeClaim estado [{}]", estados.get(ESTADO_CREATE_GUARANTEE_CLAIM));
+        }
+        if (OK.equals(estados.get(ESTADO_CREATE_GUARANTEE_CLAIM))) {
             //2-. Se llama a servicio queryTransactionStat
             QUERYTRANSACTIONSTATIOFSREQ queryTransactionStatRequest =
                     QueryTransactionsStatMapper.output(request, headers);
             queryTransactionStatResponse =
                     this.gateway.queryTransactionStatMessage(queryTransactionStatRequest);
 
-            alertas = Alerts.setAdvertenciasOBTFLC(alertas, queryTransactionStatResponse.getFCUBSBODY().getFCUBSWARNINGRESP(), QUERY_TRANSACTIONS_STAT);
-            errores = Alerts.setErroresOBTFLC(errores, queryTransactionStatResponse.getFCUBSBODY().getFCUBSERRORRESP(), QUERY_TRANSACTIONS_STAT);
+            Alerts.setAdvertenciasOBTFLC(alertas, queryTransactionStatResponse.getFCUBSBODY().getFCUBSWARNINGRESP(), QUERY_TRANSACTIONS_STAT);
+            Alerts.setErroresOBTFLC(errores, queryTransactionStatResponse.getFCUBSBODY().getFCUBSERRORRESP(), QUERY_TRANSACTIONS_STAT);
 
             cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.ERRORDETAILSType queryTransactionStatError
                     = hasErrorOBTLFC(queryTransactionStatResponse.getFCUBSBODY().getFCUBSERRORRESP());
-            logger.info("queryTransactionStatResponse ==> {}", queryTransactionStatResponse);
+            LOGGER.info("queryTransactionStatResponse ==> {}", queryTransactionStatResponse);
             if (queryTransactionStatError != null)
             {
-                estados.put("resultadoQueryTransactionStat", "ERROR");
+                estados.put(ESTADO_QUERY_TRANSACTIONS_STAT, RESULTADO_ESTADO_ERROR);
             } else
             {
-                estados.put("resultadoQueryTransactionStat", "OK");
+                estados.put(ESTADO_QUERY_TRANSACTIONS_STAT, OK);
             }
         }
     }
@@ -158,10 +175,10 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
             List<DescripcionAlertaDTO> alertas,
             List<DescripcionAlertaDTO> errores
     ) throws DatatypeConfigurationException, ParseException {
-        estados.put("flujoCompleto", "NOOK");
+        estados.put(ESTADO_FLUJO_COMPLETO, RESULTADO_ESTADO_NO_OK);
         estados.put("IngresoAvisoCobroBG", "");
-        estados.put("resultadoQueryOnlineCalc", "NOOK");
-        estados.put("resultadoUploadClRollover", "NOOK");
+        estados.put(ESTADO_QUERY_ONLINE_CALC, RESULTADO_ESTADO_NO_OK);
+        estados.put(ESTADO_UPLOAD_CL_ROLLOVER, RESULTADO_ESTADO_NO_OK);
         //1-. Se llama a servicio queryOnlineCalc
         QUERYONLINECALCIOFSREQ requestCore = QueryOnlineCallMapper.output(
                 request,
@@ -170,20 +187,20 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
         );
         QUERYONLINECALCIOFSRES queryonlinecalciofsres = this.gateway.queryOnlineCalcMessage(requestCore);
 
-        alertas = Alerts.setAdvertenciasFCUBSCL(alertas, queryonlinecalciofsres.getFCUBSBODY().getFCUBSWARNINGRESP(), QUERY_ONLINE_CALC);
-        errores = Alerts.setErroresFCUBSCL(errores, queryonlinecalciofsres.getFCUBSBODY().getFCUBSERRORRESP(), QUERY_ONLINE_CALC);
+        Alerts.setAdvertenciasFCUBSCL(alertas, queryonlinecalciofsres.getFCUBSBODY().getFCUBSWARNINGRESP(), QUERY_ONLINE_CALC);
+        Alerts.setErroresFCUBSCL(errores, queryonlinecalciofsres.getFCUBSBODY().getFCUBSERRORRESP(), QUERY_ONLINE_CALC);
 
         ERRORDETAILSType queryOnlineCalcError = hasError(queryonlinecalciofsres
                 .getFCUBSBODY().getFCUBSERRORRESP());
         if (queryOnlineCalcError != null)
         {
-            estados.put("resultadoQueryOnlineCalc", "ERROR");
+            estados.put(ESTADO_QUERY_ONLINE_CALC, RESULTADO_ESTADO_ERROR);
         } else
         {
-            estados.put("resultadoQueryOnlineCalc", "OK");
+            estados.put(ESTADO_QUERY_ONLINE_CALC, OK);
         }
         CREATEMANUALROLLOVERFSFSRES createManualRolloverFSFSRes = null;
-        if ("OK".equals(estados.get("resultadoQueryOnlineCalc"))) {
+        if (OK.equals(estados.get(ESTADO_QUERY_ONLINE_CALC))) {
             try
             {
                 //2-. llamada a uploadClRolloverChannel
@@ -192,15 +209,15 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
                 createManualRolloverFSFSRes =
                         this.gateway.uploadClRolloverMessage(createManualRolloverFSFSReq);
 
-                alertas = Alerts.setAdvertenciasFCUBSCL(alertas, createManualRolloverFSFSRes.getFCUBSBODY().getFCUBSWARNINGRESP(), CREATE_MANUAL_ROLLOVER);
-                errores = Alerts.setErroresFCUBSCL(errores, createManualRolloverFSFSRes.getFCUBSBODY().getFCUBSERRORRESP(), CREATE_MANUAL_ROLLOVER);
+                Alerts.setAdvertenciasFCUBSCL(alertas, createManualRolloverFSFSRes.getFCUBSBODY().getFCUBSWARNINGRESP(), CREATE_MANUAL_ROLLOVER);
+                Alerts.setErroresFCUBSCL(errores, createManualRolloverFSFSRes.getFCUBSBODY().getFCUBSERRORRESP(), CREATE_MANUAL_ROLLOVER);
 
-                estados.put("resultadoUploadClRollover", "OK");
+                estados.put(ESTADO_UPLOAD_CL_ROLLOVER, OK);
                 ERRORDETAILSType uploadRolloverError = hasError(createManualRolloverFSFSRes
                         .getFCUBSBODY().getFCUBSERRORRESP());
                 if (uploadRolloverError != null)
                 {
-                    estados.put("resultadoUploadClRollover", "ERROR");
+                    estados.put(ESTADO_UPLOAD_CL_ROLLOVER, RESULTADO_ESTADO_ERROR);
                     DescripcionAlertaDTO error = new DescripcionAlertaDTO();
                     error.setCodigo(uploadRolloverError.getECODE());
                     error.setDescripcion(uploadRolloverError.getEDESC());
@@ -208,30 +225,29 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
             }
             catch (WebServiceIOException we)
             {
-                logger.error("caida de servicio UploadCLRollover", we);
-                estados.put("resultadoUploadClRollover", "ERROR");
+                LOGGER.error("caida de servicio UploadCLRollover", we);
+                estados.put(ESTADO_UPLOAD_CL_ROLLOVER, RESULTADO_ESTADO_ERROR);
                 if (we.getCause() instanceof SocketTimeoutException)
                 {
-                    estados.put("resultadoUploadClRollover", "TIMEOUT");
+                    estados.put(ESTADO_UPLOAD_CL_ROLLOVER, "TIMEOUT");
                     revisarEstadoCore(request, headers, alertas, errores, estados, branchCode);
                 }
             }
         }
-        if ("OK".equals(estados.get("resultadoUploadClRollover")) || "OK".equals(
-                estados.get("resultadoConsultaEstadoCore")))
+        if (OK.equals(estados.get(ESTADO_UPLOAD_CL_ROLLOVER)) || OK.equals(
+                estados.get(ESTADO_CONSULTA_CORE)))
         {
-            estados.put("flujoCompleto", "OK");
+            estados.put(ESTADO_FLUJO_COMPLETO, OK);
         } else
         {
-            estados.put("flujoCompleto", "ERROR");
-            callReverseBgTransaction(request, headers, estados, alertas, errores);
+            estados.put(ESTADO_FLUJO_COMPLETO, RESULTADO_ESTADO_ERROR);
+            callReverseBgTransaction(headers, estados, alertas, errores);
         }
         //Prepara respuesta final OK
         return OutputResponseMapper.output(
-                estados.get("flujoCompleto"),
+                estados.get(ESTADO_FLUJO_COMPLETO),
                 createManualRolloverFSFSRes,
                 request,
-                headers,
                 alertas,
                 errores
         );
@@ -242,6 +258,7 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
             RequestHeaderDTO headers
     )
     {
+        LOGGER.info("ESTADO resultadoCreateGuaranteeClaim ===> [{}] [{}]", request, headers);
         // Llamar bus
         throw new NotImplementedException("Error Flujo 6.6, NOT IMPLEMENTED EXCEPTION");
     }
@@ -270,27 +287,26 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
             QUERYTXNSTATUSIOFSRES querytxnstatusiofsres =
                     this.gateway.queryTxnStatusMessage(queryTxnStatusIOFSReq);
 
-            alertas = Alerts.setAdvertenciasFCUBSCL(alertas, querytxnstatusiofsres.getFCUBSBODY().getFCUBSWARNINGRESP(), QUERY_TXN_STATUS);
-            errores = Alerts.setErroresFCUBSCL(errores, querytxnstatusiofsres.getFCUBSBODY().getFCUBSERRORRESP(), QUERY_TXN_STATUS);
+            Alerts.setAdvertenciasFCUBSCL(alertas, querytxnstatusiofsres.getFCUBSBODY().getFCUBSWARNINGRESP(), QUERY_TXN_STATUS);
+            Alerts.setErroresFCUBSCL(errores, querytxnstatusiofsres.getFCUBSBODY().getFCUBSERRORRESP(), QUERY_TXN_STATUS);
 
-            if ("SUCCESS".equals(querytxnstatusiofsres.getFCUBSHEADER().getMSGSTAT().value()))
+            if (SUCCESS.equals(querytxnstatusiofsres.getFCUBSHEADER().getMSGSTAT().value()))
             {
-                estados.put("resultadoConsultaEstadoCore", "OK");
+                estados.put(ESTADO_CONSULTA_CORE, OK);
             }
         } catch (WebServiceIOException we)
         {
-            logger.error("caida de servicio consulta estado core", we);
-            estados.put("resultadoConsultaEstadoCore", "ERROR");
+            LOGGER.error("caida de servicio consulta estado core", we);
+            estados.put(ESTADO_CONSULTA_CORE, RESULTADO_ESTADO_ERROR);
             if (we.getCause() instanceof SocketTimeoutException)
             {
-                estados.put("resultadoConsultaEstadoCore", "TIMEOUT");
-                reversarCore(request, headers, alertas, errores, estados, branchCode);
+                estados.put(ESTADO_CONSULTA_CORE, "TIMEOUT");
+                reversarCore(headers, alertas, errores, estados, branchCode);
             }
         }
     }
 
     private void reversarCore(
-            IngresoAvisoCobroBGRequestDTO request,
             RequestHeaderDTO headers,
             List<DescripcionAlertaDTO> alertas,
             List<DescripcionAlertaDTO> errores,
@@ -298,16 +314,16 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
             String branchCode
     ) throws DatatypeConfigurationException, ParseException {
         REVERSEACCOUNTFSFSREQ reverseAccountFSFSReq =
-                RequestReverseAccountCoreMapper.output(request, headers, branchCode);
+                RequestReverseAccountCoreMapper.output(headers, branchCode);
         REVERSEACCOUNTFSFSRES responseReversarCore = this.gateway.reverseAccountMessage(reverseAccountFSFSReq);
 
-        alertas = Alerts.setAdvertenciasFCUBSCL(alertas, responseReversarCore.getFCUBSBODY().getFCUBSWARNINGRESP(), REVERSE_ACCOUNT);
-        errores = Alerts.setErroresFCUBSCL(errores, responseReversarCore.getFCUBSBODY().getFCUBSERRORRESP(), REVERSE_ACCOUNT);
+        Alerts.setAdvertenciasFCUBSCL(alertas, responseReversarCore.getFCUBSBODY().getFCUBSWARNINGRESP(), REVERSE_ACCOUNT);
+        Alerts.setErroresFCUBSCL(errores, responseReversarCore.getFCUBSBODY().getFCUBSERRORRESP(), REVERSE_ACCOUNT);
 
         ERRORDETAILSType reversePaymentError = hasError(responseReversarCore.getFCUBSBODY().getFCUBSERRORRESP());
-        estados.put("resultadoUploadClReverse", "OK");
+        estados.put("resultadoUploadClReverse", OK);
         if (reversePaymentError != null) {
-            estados.put("resultadoUploadClReverse", "ERROR");
+            estados.put("resultadoUploadClReverse", RESULTADO_ESTADO_ERROR);
             DescripcionAlertaDTO error = new DescripcionAlertaDTO();
             error.setCodigo(reversePaymentError.getECODE());
             error.setDescripcion(reversePaymentError.getEDESC());
@@ -316,29 +332,28 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
     }
 
     private void callReverseBgTransaction(
-            IngresoAvisoCobroBGRequestDTO request,
             RequestHeaderDTO headers,
             HashMap<String, String> estados,
             List<DescripcionAlertaDTO> alertas,
             List<DescripcionAlertaDTO> errores
     ) {
-        REVERSEBGTRANSACTIONFSFSREQ reverseBGTransactionReq = ReverseBGTransactionMapper.output(request, headers);
+        REVERSEBGTRANSACTIONFSFSREQ reverseBGTransactionReq = ReverseBGTransactionMapper.output(headers);
         REVERSEBGTRANSACTIONFSFSRES reverseBGTransactionRes =
                 this.gateway.reverseBGTransactionMessage(reverseBGTransactionReq);
 
-        alertas = Alerts.setAdvertenciasOBTFLC(alertas, reverseBGTransactionRes.getFCUBSBODY().getFCUBSWARNINGRESP(), REVERSE_BG_TRANSACTION);
-        errores = Alerts.setErroresOBTFLC(errores, reverseBGTransactionRes.getFCUBSBODY().getFCUBSERRORRESP(), REVERSE_BG_TRANSACTION);
+        Alerts.setAdvertenciasOBTFLC(alertas, reverseBGTransactionRes.getFCUBSBODY().getFCUBSWARNINGRESP(), REVERSE_BG_TRANSACTION);
+        Alerts.setErroresOBTFLC(errores, reverseBGTransactionRes.getFCUBSBODY().getFCUBSERRORRESP(), REVERSE_BG_TRANSACTION);
 
         cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.ERRORDETAILSType reverseBGTransactionError
                 = hasErrorOBTLFC(reverseBGTransactionRes.getFCUBSBODY().getFCUBSERRORRESP());
         if (reverseBGTransactionError != null)
         {
-            logger.info("createGuaranteeClaim ERROR");
-            estados.put("resultadoCreateGuaranteeClaim", "ERROR");
+            LOGGER.info("reverseBGTRansaction ERROR");
+            estados.put(ESTADO_CREATE_GUARANTEE_CLAIM, RESULTADO_ESTADO_ERROR);
         } else
         {
-            logger.info("createGuaranteeClaim OK");
-            estados.put("resultadoCreateGuaranteeClaim", "OK");
+            LOGGER.info("reverseBGTRansaction OK");
+            estados.put(ESTADO_CREATE_GUARANTEE_CLAIM, OK);
         }
     }
 

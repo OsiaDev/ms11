@@ -15,6 +15,7 @@ import java.text.ParseException;
 @RestController
 @RequestMapping("/productos/creditos")
 public class AvisoCobroBGCreditoController {
+    private final static String HEADER = "header";
 
     final private AvisoCobroBGCreditoService service;
 
@@ -23,37 +24,21 @@ public class AvisoCobroBGCreditoController {
     }
 
     @ApiImplicitParams({
-            @ApiImplicitParam(name = "usuario", value = "Usuario", required = true, paramType = "header", dataTypeClass = String.class),
-            @ApiImplicitParam(name = "pathService", value = "Path del Servicio", required = true, paramType = "header", dataTypeClass = String.class),
-            @ApiImplicitParam(name = "idTransaccionNegocio", value = "ID de Transacción de Negocio", required = true, paramType = "header", dataTypeClass = String.class),
-            @ApiImplicitParam(name = "internalCode", value = "Código Interno", required = false, paramType = "header", dataTypeClass = String.class),
-            @ApiImplicitParam(name = "fechaHora", value = "Fecha y Hora", required = true, paramType = "header", dataTypeClass = String.class),
-            @ApiImplicitParam(name = "idCanal", value = "ID del Canal", required = true, paramType = "header", dataTypeClass = String.class),
-            @ApiImplicitParam(name = "numeroSucursal", value = "Número de Sucursal", required = false, paramType = "header", dataTypeClass = String.class),
-            @ApiImplicitParam(name = "prioridad", value = "Prioridad", required = false, paramType = "header", dataTypeClass = String.class)
+            @ApiImplicitParam(name = "usuario", value = "Usuario", required = true, paramType = HEADER, dataTypeClass = String.class),
+            @ApiImplicitParam(name = "pathService", value = "Path del Servicio", required = true, paramType = HEADER, dataTypeClass = String.class),
+            @ApiImplicitParam(name = "idTransaccionNegocio", value = "ID de Transacción de Negocio", required = true, paramType = HEADER, dataTypeClass = String.class),
+            @ApiImplicitParam(name = "internalCode", value = "Código Interno", required = false, paramType = HEADER, dataTypeClass = String.class),
+            @ApiImplicitParam(name = "fechaHora", value = "Fecha y Hora", required = true, paramType = HEADER, dataTypeClass = String.class),
+            @ApiImplicitParam(name = "idCanal", value = "ID del Canal", required = true, paramType = HEADER, dataTypeClass = String.class),
+            @ApiImplicitParam(name = "numeroSucursal", value = "Número de Sucursal", required = false, paramType = HEADER, dataTypeClass = String.class),
+            @ApiImplicitParam(name = "prioridad", value = "Prioridad", required = false, paramType = HEADER, dataTypeClass = String.class)
     })
     @ApiOperation("Retorna la consulta de un aviso de transaccion")
     @PostMapping("/aviso/cobro-bdg")
     public IngresoAvisoCobroBGResponseDTO consultaAvisoCobroBGCredito(
-            @RequestHeader("usuario") String usuario,
-            @RequestHeader("pathService") String pathService,
-            @RequestHeader("idTransaccionNegocio") String idTransaccionNegocio,
-            @RequestHeader(value = "internalCode", required = false) String internalCode,
-            @RequestHeader("fechaHora") String fechaHora,
-            @RequestHeader("idCanal") String idCanal,
-            @RequestHeader(value = "numeroSucursal", required = false) String numeroSucursal,
-            @RequestHeader(value = "prioridad", required = false) String prioridad,
+            RequestHeaderDTO headers,
             @RequestBody IngresoAvisoCobroBGRequestDTO request
     ) throws DatatypeConfigurationException, ParseException {
-        RequestHeaderDTO formatHeaders = RequestHeaderDTO.builder().usuario(usuario)
-                .pathService(pathService)
-                .idTransaccionNegocio(idTransaccionNegocio)
-                .internalCode(internalCode)
-                .fechaHora(fechaHora)
-                .idCanal(idCanal)
-                .numeroSucursal(numeroSucursal)
-                .prioridad(prioridad)
-                .build();
-        return this.service.consultarAvisoCobroBGCredito(request, formatHeaders);
+        return this.service.consultarAvisoCobroBGCredito(request, headers);
     }
 }
