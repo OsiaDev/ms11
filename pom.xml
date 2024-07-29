@@ -50,6 +50,10 @@
             **/Application.*, **/config/*.*, **/exceptions/*.*, **/enums/*.*, **/dtos/*.*,
             **/entities/*.*, **/ws/**, **/interceptors/**
         </sonar.coverage.exclusions>
+        <sonar.exclusions>
+            **/Application.*, **/config/*.*, **/exceptions/*.*, **/enums/*.*, **/dtos/*.*,
+            **/entities/*.*, **/ws/**, **/interceptors/**
+        </sonar.exclusions>
     </properties>
 
 <!--    <parent>-->
