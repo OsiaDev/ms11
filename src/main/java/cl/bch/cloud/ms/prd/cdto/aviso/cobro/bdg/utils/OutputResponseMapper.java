@@ -36,13 +36,12 @@ public final class OutputResponseMapper {
             List<DescripcionAlertaDTO> errores
     ) {
         IngresarAvisoCobroBGRqDTO avisoCobroBG = new IngresarAvisoCobroBGRqDTO();
-
         RetornoDTO retornoDTO = new RetornoDTO();
         if (OK.equals(estadoFlujo)) {
-            retornoDTO.setCodigoRespuesta("01");
+            retornoDTO.setCodigoRespuesta("00");
             retornoDTO.setGlosaRespuesta("Transaccion Exitosa");
         } else {
-            retornoDTO.setCodigoRespuesta("00");
+            retornoDTO.setCodigoRespuesta("01");
             retornoDTO.setGlosaRespuesta("ERROR");
         }
         avisoCobroBG.setRetorno(retornoDTO);
