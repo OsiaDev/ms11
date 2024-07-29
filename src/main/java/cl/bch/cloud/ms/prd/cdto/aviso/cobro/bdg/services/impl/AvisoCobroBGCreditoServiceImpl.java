@@ -38,6 +38,7 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
     private final static String SUCCESS = "SUCCESS";
     private final static String ESTADO_FLUJO_COMPLETO = "flujoCompleto";
     private final static String ESTADO_CREATE_GUARANTEE_CLAIM = "resultadoCreateGuaranteeClaim";
+    private final static String ESTADO_REVERSE_BG_BOLETA = "resultadoReverseBGTRansaction";
     private final static String ESTADO_QUERY_TRANSACTIONS_STAT = "resultadoQueryTransactionsStat";
     private final static String ESTADO_QUERY_ONLINE_CALC = "resultadoQueryOnlineCalc";
     private final static String ESTADO_UPLOAD_CL_ROLLOVER = "resultadoUploadClRollover";
@@ -349,11 +350,11 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
         if (reverseBGTransactionError != null)
         {
             LOGGER.info("reverseBGTRansaction ERROR");
-            estados.put(ESTADO_CREATE_GUARANTEE_CLAIM, RESULTADO_ESTADO_ERROR);
+            estados.put(ESTADO_REVERSE_BG_BOLETA, RESULTADO_ESTADO_ERROR);
         } else
         {
             LOGGER.info("reverseBGTRansaction OK");
-            estados.put(ESTADO_CREATE_GUARANTEE_CLAIM, OK);
+            estados.put(ESTADO_REVERSE_BG_BOLETA, OK);
         }
     }
 

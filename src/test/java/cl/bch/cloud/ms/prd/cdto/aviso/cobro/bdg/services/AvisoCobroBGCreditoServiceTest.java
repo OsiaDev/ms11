@@ -16,6 +16,7 @@ import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.MsgStatType;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.UBSCOMPType;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.WARNINGDETAILSType;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.WARNINGType;
+import org.apache.commons.lang3.NotImplementedException;
 import org.junit.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -42,7 +43,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.GregorianCalendar;
 
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
@@ -67,10 +68,10 @@ public class AvisoCobroBGCreditoServiceTest {
 	@InjectMocks
 	private AvisoCobroBGCreditoServiceImpl avisoCobroBGCreditoService;
 
-    @Test
+	@Test
 	public void testConsultarAvisoCobroBGCreditoOK() throws DatatypeConfigurationException, ParseException {
-        IngresoAvisoCobroBGRequestDTO request = new IngresoAvisoCobroBGRequestDTO();
-        RequestHeaderDTO headers = new RequestHeaderDTO();
+		IngresoAvisoCobroBGRequestDTO request = new IngresoAvisoCobroBGRequestDTO();
+		RequestHeaderDTO headers = new RequestHeaderDTO();
 
 		// Inicializar header
 		headers.setUsuario("mdw");
@@ -119,6 +120,60 @@ public class AvisoCobroBGCreditoServiceTest {
 
 		IngresoAvisoCobroBGResponseDTO response = avisoCobroBGCreditoService.consultarAvisoCobroBGCredito(request, headers);
 		assertNotNull(response);
+	}
+
+    @Test
+	public void testConsultarAvisoCobroBGCreditoERROR66() throws DatatypeConfigurationException, ParseException {
+        IngresoAvisoCobroBGRequestDTO request = new IngresoAvisoCobroBGRequestDTO();
+        RequestHeaderDTO headers = new RequestHeaderDTO();
+
+		// Inicializar header
+		headers.setUsuario("mdw");
+		headers.setPathService("mdw");
+		headers.setIdTransaccionNegocio("mdw_1258_m1113154213");
+		headers.setIdCanal("testCanal");
+		headers.setInternalCode("MIDDLEWARE");
+		headers.setFechaHora("2020-10-02T21:40:00.516-03:00");
+		headers.setIdCanal("PCOMERCIAL");
+		headers.setNumeroSucursal("004");
+		headers.setPrioridad("0");
+
+		// Inicializar request
+		BoletaDTO boleta = new BoletaDTO();
+		boleta.setDescripcionSolicitud("Cliente instruye por carta proceder al cobro de la BDG N504415-6 uf.5104,52 con abono a cta.cte.000-18400-04");
+		boleta.setNumeroBG("00038201985044156");
+		boleta.setFechaAvisoCobro("2023-05-12");
+		boleta.setMontoSolicitudCobro("5104.52");
+		request.setBoleta(boleta);
+
+		CreditoDTO credito = new CreditoDTO();
+		credito.setNumeroCredito("000001");
+		credito.setFechaOperacion("2023-05-12");
+		credito.setSucursalOperacion("001");
+		credito.setFechaVencimientoOriginal("2023-05-12");
+		credito.setFechaVencimientoNueva("2023-05-12");
+		credito.setFechaPrimerVencimientoNueva("2023-05-12");
+		credito.setValorTasa("1000");
+		ComponenteCuotasDTO componenteCuotas = new ComponenteCuotasDTO();
+		componenteCuotas.setNumeroCuotas("1");
+		componenteCuotas.setFrecuencia("1");
+		componenteCuotas.setPeriodicidad("M");
+		credito.setComponenteCuotas(componenteCuotas);
+		request.setCredito(credito);
+
+		// llamada webservice createGuaranteeClaim
+		when(gateway.createGuaranteeClaimMessage(any())).thenReturn(this.createGuaranteeClaimFsFsResOK());
+		// llamada webservice queryTransactionStat
+		when(gateway.queryTransactionStatMessage(any())).thenReturn(this.queryTransactionStatioFsResOK());
+		// Llamada flujo 14 post venta
+		when(msFlujoTrxID.getIsFlujoPostventa(any())).thenReturn(this.flowAccount66Response());
+
+		NotImplementedException thrown = assertThrows(
+				NotImplementedException.class,
+				() -> avisoCobroBGCreditoService.consultarAvisoCobroBGCredito(request, headers),
+				"Expected responseAvisoCobroBG66() to throw, but it didn't"
+		);
+		assertEquals("Error Flujo 6.6, NOT IMPLEMENTED EXCEPTION", thrown.getMessage());
 	}
 
 	@Test
@@ -398,6 +453,183 @@ public class AvisoCobroBGCreditoServiceTest {
 		assertNotNull(response);
 	}
 
+	@Test
+	public void testConsultarAvisoCobroBGCreditoERRORQueryOnlineCalcErrorReverseOK()
+			throws DatatypeConfigurationException, ParseException {
+		IngresoAvisoCobroBGRequestDTO request = new IngresoAvisoCobroBGRequestDTO();
+		RequestHeaderDTO headers = new RequestHeaderDTO();
+
+		// Inicializar header
+		headers.setUsuario("mdw");
+		headers.setPathService("mdw");
+		headers.setIdTransaccionNegocio("mdw_1258_m1113154213");
+		headers.setIdCanal("testCanal");
+		headers.setInternalCode("MIDDLEWARE");
+		headers.setFechaHora("2020-10-02T21:40:00.516-03:00");
+		headers.setIdCanal("PCOMERCIAL");
+		headers.setNumeroSucursal("004");
+		headers.setPrioridad("0");
+
+		// Inicializar request
+		BoletaDTO boleta = new BoletaDTO();
+		boleta.setDescripcionSolicitud("Cliente instruye por carta proceder al cobro de la BDG N504415-6 uf.5104,52 con abono a cta.cte.000-18400-04");
+		boleta.setNumeroBG("00038201985044156");
+		boleta.setFechaAvisoCobro("2023-05-12");
+		boleta.setMontoSolicitudCobro("5104.52");
+		request.setBoleta(boleta);
+
+		CreditoDTO credito = new CreditoDTO();
+		credito.setNumeroCredito("000001");
+		credito.setFechaOperacion("2023-05-12");
+		credito.setSucursalOperacion("001");
+		credito.setFechaVencimientoOriginal("2023-05-12");
+		credito.setFechaVencimientoNueva("2023-05-12");
+		credito.setFechaPrimerVencimientoNueva("2023-05-12");
+		credito.setValorTasa("1000");
+		ComponenteCuotasDTO componenteCuotas = new ComponenteCuotasDTO();
+		componenteCuotas.setNumeroCuotas("1");
+		componenteCuotas.setFrecuencia("1");
+		componenteCuotas.setPeriodicidad("M");
+		credito.setComponenteCuotas(componenteCuotas);
+		request.setCredito(credito);
+
+		// llamada webservice createGuaranteeClaim Error
+		when(gateway.createGuaranteeClaimMessage(any())).thenReturn(this.createGuaranteeClaimFsFsResOK());
+		// llamada webservice createGuaranteeClaim Error
+		when(gateway.queryTransactionStatMessage(any())).thenReturn(this.queryTransactionStatioFsResOK());
+		// Llamada flujo 14 post venta
+		when(msFlujoTrxID.getIsFlujoPostventa(any())).thenReturn(this.flowAccount14Response());
+		// llamada webservice queryOnlineCall
+		when(gateway.queryOnlineCalcMessage(any())).thenReturn(this.queryonlinecalciofsresERROR());
+		// llamada webservice ReverseTransaction OK
+		when(gateway.reverseBGTransactionMessage(any())).thenReturn(this.reverseBgTransactionFsFsResOK());
+
+		IngresoAvisoCobroBGResponseDTO response = avisoCobroBGCreditoService.consultarAvisoCobroBGCredito(request, headers);
+		assertNotNull(response);
+	}
+
+	@Test
+	public void testConsultarAvisoCobroBGCreditoTIMEOUTRolloverAndQueryTxnStatusTIMEOUTAndReverseCoreERROR()
+			throws DatatypeConfigurationException, ParseException {
+		IngresoAvisoCobroBGRequestDTO request = new IngresoAvisoCobroBGRequestDTO();
+		RequestHeaderDTO headers = new RequestHeaderDTO();
+
+		// Inicializar header
+		headers.setUsuario("mdw");
+		headers.setPathService("mdw");
+		headers.setIdTransaccionNegocio("mdw_1258_m1113154213");
+		headers.setIdCanal("testCanal");
+		headers.setInternalCode("MIDDLEWARE");
+		headers.setFechaHora("2020-10-02T21:40:00.516-03:00");
+		headers.setIdCanal("PCOMERCIAL");
+		headers.setNumeroSucursal("004");
+		headers.setPrioridad("0");
+
+		// Inicializar request
+		BoletaDTO boleta = new BoletaDTO();
+		boleta.setDescripcionSolicitud("Cliente instruye por carta proceder al cobro de la BDG N504415-6 uf.5104,52 con abono a cta.cte.000-18400-04");
+		boleta.setNumeroBG("00038201985044156");
+		boleta.setFechaAvisoCobro("2023-05-12");
+		boleta.setMontoSolicitudCobro("5104.52");
+		request.setBoleta(boleta);
+
+		CreditoDTO credito = new CreditoDTO();
+		credito.setNumeroCredito("000001");
+		credito.setFechaOperacion("2023-05-12");
+		credito.setSucursalOperacion("001");
+		credito.setFechaVencimientoOriginal("2023-05-12");
+		credito.setFechaVencimientoNueva("2023-05-12");
+		credito.setFechaPrimerVencimientoNueva("2023-05-12");
+		credito.setValorTasa("1000");
+		ComponenteCuotasDTO componenteCuotas = new ComponenteCuotasDTO();
+		componenteCuotas.setNumeroCuotas("1");
+		componenteCuotas.setFrecuencia("1");
+		componenteCuotas.setPeriodicidad("M");
+		credito.setComponenteCuotas(componenteCuotas);
+		request.setCredito(credito);
+
+		// llamada webservice createGuaranteeClaim Error
+		when(gateway.createGuaranteeClaimMessage(any())).thenReturn(this.createGuaranteeClaimFsFsResOK());
+		// llamada webservice createGuaranteeClaim Error
+		when(gateway.queryTransactionStatMessage(any())).thenReturn(this.queryTransactionStatioFsResOK());
+		// Llamada flujo 14 post venta
+		when(msFlujoTrxID.getIsFlujoPostventa(any())).thenReturn(this.flowAccount14Response());
+		// llamada webservice queryOnlineCall
+		when(gateway.queryOnlineCalcMessage(any())).thenReturn(this.queryonlinecalciofsresOK());
+		// llamada webservoce createManualRollover TIMEOUT
+		doThrow(new WebServiceIOException("Timeout", new SocketTimeoutException("Timeout"))).when(gateway).uploadClRolloverMessage(any());
+		// llamada webservice queryTxnStatus TIMEOUT
+		doThrow(new WebServiceIOException("Timeout", new SocketTimeoutException("Timeout"))).when(gateway).queryTxnStatusMessage(any());
+		// llamada webservice reverseAcoount
+		when(gateway.reverseAccountMessage(any())).thenReturn(this.reverseAccountresOK());
+		// llamada webservice ReverseTransaction OK
+		when(gateway.reverseBGTransactionMessage(any())).thenReturn(this.reverseBgTransactionFsFsResOK());
+
+		IngresoAvisoCobroBGResponseDTO response = avisoCobroBGCreditoService.consultarAvisoCobroBGCredito(request, headers);
+		assertNotNull(response);
+	}
+
+	@Test
+	public void testConsultarAvisoCobroBGCreditoTIMEOUTRolloverAndQueryTxnStatusTIMEOUTAndAllReverseERROR()
+			throws DatatypeConfigurationException, ParseException {
+		IngresoAvisoCobroBGRequestDTO request = new IngresoAvisoCobroBGRequestDTO();
+		RequestHeaderDTO headers = new RequestHeaderDTO();
+
+		// Inicializar header
+		headers.setUsuario("mdw");
+		headers.setPathService("mdw");
+		headers.setIdTransaccionNegocio("mdw_1258_m1113154213");
+		headers.setIdCanal("testCanal");
+		headers.setInternalCode("MIDDLEWARE");
+		headers.setFechaHora("2020-10-02T21:40:00.516-03:00");
+		headers.setIdCanal("PCOMERCIAL");
+		headers.setNumeroSucursal("004");
+		headers.setPrioridad("0");
+
+		// Inicializar request
+		BoletaDTO boleta = new BoletaDTO();
+		boleta.setDescripcionSolicitud("Cliente instruye por carta proceder al cobro de la BDG N504415-6 uf.5104,52 con abono a cta.cte.000-18400-04");
+		boleta.setNumeroBG("00038201985044156");
+		boleta.setFechaAvisoCobro("2023-05-12");
+		boleta.setMontoSolicitudCobro("5104.52");
+		request.setBoleta(boleta);
+
+		CreditoDTO credito = new CreditoDTO();
+		credito.setNumeroCredito("000001");
+		credito.setFechaOperacion("2023-05-12");
+		credito.setSucursalOperacion("001");
+		credito.setFechaVencimientoOriginal("2023-05-12");
+		credito.setFechaVencimientoNueva("2023-05-12");
+		credito.setFechaPrimerVencimientoNueva("2023-05-12");
+		credito.setValorTasa("1000");
+		ComponenteCuotasDTO componenteCuotas = new ComponenteCuotasDTO();
+		componenteCuotas.setNumeroCuotas("1");
+		componenteCuotas.setFrecuencia("1");
+		componenteCuotas.setPeriodicidad("M");
+		credito.setComponenteCuotas(componenteCuotas);
+		request.setCredito(credito);
+
+		// llamada webservice createGuaranteeClaim Error
+		when(gateway.createGuaranteeClaimMessage(any())).thenReturn(this.createGuaranteeClaimFsFsResOK());
+		// llamada webservice createGuaranteeClaim Error
+		when(gateway.queryTransactionStatMessage(any())).thenReturn(this.queryTransactionStatioFsResOK());
+		// Llamada flujo 14 post venta
+		when(msFlujoTrxID.getIsFlujoPostventa(any())).thenReturn(this.flowAccount14Response());
+		// llamada webservice queryOnlineCall
+		when(gateway.queryOnlineCalcMessage(any())).thenReturn(this.queryonlinecalciofsresOK());
+		// llamada webservoce createManualRollover TIMEOUT
+		doThrow(new WebServiceIOException("Timeout", new SocketTimeoutException("Timeout"))).when(gateway).uploadClRolloverMessage(any());
+		// llamada webservice queryTxnStatus TIMEOUT
+		doThrow(new WebServiceIOException("Timeout", new SocketTimeoutException("Timeout"))).when(gateway).queryTxnStatusMessage(any());
+		// llamada webservice reverseAcoount
+		when(gateway.reverseAccountMessage(any())).thenReturn(this.reverseAccountresERROR());
+		// llamada webservice ReverseTransaction OK
+		when(gateway.reverseBGTransactionMessage(any())).thenReturn(this.reverseBgTransactionFsFsResERROR());
+
+		IngresoAvisoCobroBGResponseDTO response = avisoCobroBGCreditoService.consultarAvisoCobroBGCredito(request, headers);
+		assertNotNull(response);
+	}
+
 	private REVERSEACCOUNTFSFSRES reverseAccountresOK() {
 		REVERSEACCOUNTFSFSRES reverseaccountfsfsres = new REVERSEACCOUNTFSFSRES();
 		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType fcubsHeaderType =
@@ -435,6 +667,54 @@ public class AvisoCobroBGCreditoServiceTest {
 		warningdetailsType2.setWDESC("Successfully Retrieved");
 		warningType2.getWARNING().add(warningdetailsType2);
 		reverseaccountfsfsres.getFCUBSBODY().getFCUBSWARNINGRESP().add(warningType2);
+		return reverseaccountfsfsres;
+	}
+
+	private REVERSEACCOUNTFSFSRES reverseAccountresERROR() {
+		REVERSEACCOUNTFSFSRES reverseaccountfsfsres = new REVERSEACCOUNTFSFSRES();
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType fcubsHeaderType =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType();
+		fcubsHeaderType.setSOURCE("PCOMERCIAL");
+		fcubsHeaderType.setUBSCOMP(cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.UBSCOMPType.FCUBS);
+		fcubsHeaderType.setMSGID("BTA202305120756166150668109729");
+		fcubsHeaderType.setCORRELID("BTA202305120756166150668109729");
+		fcubsHeaderType.setUSERID("ONLTHANOS");
+		fcubsHeaderType.setENTITY("null");
+		fcubsHeaderType.setBRANCH("290");
+		fcubsHeaderType.setMODULEID("LC");
+		fcubsHeaderType.setSERVICE("OBTFLCService");
+		fcubsHeaderType.setOPERATION("CreateGuaranteeClaim");
+		fcubsHeaderType.setDESTINATION("PCOMERCIAL");
+		fcubsHeaderType.setFUNCTIONID("LCDGCLM");
+		fcubsHeaderType.setACTION("ACTION");
+		fcubsHeaderType.setMSGSTAT(cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.MsgStatType.SUCCESS);
+		reverseaccountfsfsres.setFCUBSHEADER(fcubsHeaderType);
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType.ADDL addl =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType.ADDL();
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType.ADDL.PARAM param =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType.ADDL.PARAM();
+		param.setNAME("SMS_ID");
+		param.setVALUE("tguerrerom");
+		fcubsHeaderType.setADDL(addl);
+		fcubsHeaderType.getADDL().getPARAM().add(param);
+		REVERSEACCOUNTFSFSRES.FCUBSBODY fcubsbody = new  REVERSEACCOUNTFSFSRES.FCUBSBODY();
+		reverseaccountfsfsres.setFCUBSBODY(fcubsbody);
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.WARNINGType warningType2 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.WARNINGType();
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.WARNINGDETAILSType warningdetailsType2 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.WARNINGDETAILSType();
+		warningdetailsType2.setWCODE("ST-SAVE-073");
+		warningdetailsType2.setWDESC("ERROR Retrieved");
+		warningType2.getWARNING().add(warningdetailsType2);
+		reverseaccountfsfsres.getFCUBSBODY().getFCUBSWARNINGRESP().add(warningType2);
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.ERRORType errordetailsType =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.ERRORType();
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.ERRORDETAILSType errordetailsType1 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.ERRORDETAILSType();
+		errordetailsType1.setECODE("ST-ERROR-052");
+		errordetailsType1.setEDESC("ERROR Saved and NOT Authorized");
+		errordetailsType.getERROR().add(errordetailsType1);
+		reverseaccountfsfsres.getFCUBSBODY().getFCUBSERRORRESP().add(errordetailsType);
 		return reverseaccountfsfsres;
 	}
 
@@ -509,6 +789,88 @@ public class AvisoCobroBGCreditoServiceTest {
 		warningdetailsType1.setWDESC("<![CDATA[Successfully Saved and Authorized]]>");
 		warningType1.getWARNING().add(warningdetailsType1);
 		reversebgtransactionfsfsres.getFCUBSBODY().getFCUBSWARNINGRESP().add(warningType1);
+		return reversebgtransactionfsfsres;
+	}
+
+	private REVERSEBGTRANSACTIONFSFSRES reverseBgTransactionFsFsResERROR() throws DatatypeConfigurationException, ParseException {
+		REVERSEBGTRANSACTIONFSFSRES reversebgtransactionfsfsres =  new REVERSEBGTRANSACTIONFSFSRES();
+		FCUBSHEADERType fcubsHeaderType = new FCUBSHEADERType();
+		fcubsHeaderType.setSOURCE("PCOMERCIAL");
+		fcubsHeaderType.setUBSCOMP(UBSCOMPType.FCUBS);
+		fcubsHeaderType.setMSGID("BTA202305120756166150668109729");
+		fcubsHeaderType.setCORRELID("BTA202305120756166150668109729");
+		fcubsHeaderType.setUSERID("ONLTHANOS");
+		fcubsHeaderType.setENTITY("null");
+		fcubsHeaderType.setBRANCH("290");
+		fcubsHeaderType.setMODULEID("LC");
+		fcubsHeaderType.setSERVICE("OBTFLCService");
+		fcubsHeaderType.setOPERATION("CreateGuaranteeClaim");
+		fcubsHeaderType.setDESTINATION("PCOMERCIAL");
+		fcubsHeaderType.setFUNCTIONID("LCDGCLM");
+		fcubsHeaderType.setACTION("ACTION");
+		fcubsHeaderType.setMSGSTAT(MsgStatType.SUCCESS);
+		reversebgtransactionfsfsres.setFCUBSHEADER(fcubsHeaderType);
+		FCUBSHEADERType.ADDL addl = new FCUBSHEADERType.ADDL();
+		FCUBSHEADERType.ADDL.PARAM param = new FCUBSHEADERType.ADDL.PARAM();
+		param.setNAME("SMS_ID");
+		param.setVALUE("tguerrerom");
+		fcubsHeaderType.setADDL(addl);
+		fcubsHeaderType.getADDL().getPARAM().add(param);
+		REVERSEBGTRANSACTIONFSFSRES.FCUBSBODY fcubsbody = new REVERSEBGTRANSACTIONFSFSRES.FCUBSBODY();
+		BGTransactionFullType fullType = new BGTransactionFullType();
+		fullType.setUSERREFNO("00045123128020098");
+		fullType.setISSUEDATE(this.stringToGregorianCalendar("2023-05-08"));
+		fullType.setEFFECTIVEDATE(this.stringToGregorianCalendar("2023-05-05"));
+		fullType.setCONTRACTAMT(new BigDecimal("135"));
+		fullType.setCONTRACTCCY("CLF");
+		fullType.setCONTRACTSTATUS("NORM");
+		fullType.setTENOR("1277D");
+		fullType.setEXPIRYDATE(this.stringToGregorianCalendar("2026-11-02"));
+		fullType.setBACKEDBYLOAN("Y");
+		fullType.setEVENTCODE("BISS");
+		fullType.setSOURCE("PCOMERCIAL");
+		fullType.setREISSUE("N");
+		fullType.setEVENTSEQNO(BigDecimal.ONE);
+		fullType.setCONTRACTREFNO("000451G231280006");
+		BGTransactionFullType.Parties parties = new BGTransactionFullType.Parties();
+		parties.setCONTRACTREFNO("000451G231280006");
+		parties.setLANGCD("ESP");
+		parties.setPARTYCIFID("76115873");
+		parties.setPARTYTYPE("APP");
+		parties.setCUSTNAME("VALOR AMBIENTAL, SERVICIOS DE GESTION AMBIENTAL SP");
+		parties.setCUSTADDLIN1("Arturo Prat 205");
+		parties.setCOUNTRYCD("997");
+		parties.setISSBANK("N");
+		parties.setESN(BigDecimal.ONE);
+		parties.setALTPARTYID("76115873-2");
+		fullType.getParties().add(parties);
+		BGTransactionFullType.Parties parties1 = new BGTransactionFullType.Parties();
+		parties1.setCONTRACTREFNO("000451G231280006");
+		parties1.setLANGCD("ESP");
+		parties1.setPARTYCIFID("85272800");
+		parties1.setPARTYTYPE("BEN");
+		parties1.setCUSTNAME("COMPANIA CONTRACTUAL MINERA CANDELARIA");
+		parties1.setCUSTADDLIN1("Avenida El Bosque Norte 500 Of 1102");
+		parties1.setCOUNTRYCD("997");
+		parties1.setESN(BigDecimal.ONE);
+		parties1.setALTPARTYID("76115873-2");
+		fullType.getParties().add(parties1);
+		fcubsbody.setContractFull(fullType);
+		reversebgtransactionfsfsres.setFCUBSBODY(fcubsbody);
+		WARNINGType warningType1 = new WARNINGType();
+		WARNINGDETAILSType warningdetailsType1 = new WARNINGDETAILSType();
+		warningdetailsType1.setWCODE("ST-SAVE-052");
+		warningdetailsType1.setWDESC("<![CDATA[ERROR Saved and NOT Authorized]]>");
+		warningType1.getWARNING().add(warningdetailsType1);
+		reversebgtransactionfsfsres.getFCUBSBODY().getFCUBSWARNINGRESP().add(warningType1);
+		ERRORType errordetailsType =
+				new ERRORType();
+		ERRORDETAILSType errordetailsType1 =
+				new ERRORDETAILSType();
+		errordetailsType1.setECODE("ST-ERROR-052");
+		errordetailsType1.setEDESC("ERROR Saved and NOT Authorized");
+		errordetailsType.getERROR().add(errordetailsType1);
+		reversebgtransactionfsfsres.getFCUBSBODY().getFCUBSERRORRESP().add(errordetailsType);
 		return reversebgtransactionfsfsres;
 	}
 
@@ -801,6 +1163,16 @@ public class AvisoCobroBGCreditoServiceTest {
 		return flowAccountResponseDTO;
 	}
 
+	private FlowAccountResponseDTO flowAccount66Response() {
+		// respuesta core 14
+		FlowAccountResponseDTO flowAccountResponseDTO = new FlowAccountResponseDTO();
+		flowAccountResponseDTO.setExists(false);
+		flowAccountResponseDTO.setBranchCode("");
+		flowAccountResponseDTO.setAccountNumber("");
+		flowAccountResponseDTO.setProductCode(0);
+		return flowAccountResponseDTO;
+	}
+
 	private QUERYONLINECALCIOFSRES queryonlinecalciofsresOK () throws DatatypeConfigurationException, ParseException {
 		QUERYONLINECALCIOFSRES queryonlinecalciofsres = new QUERYONLINECALCIOFSRES();
 		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType fcubsHeaderType2 =
@@ -894,6 +1266,110 @@ public class AvisoCobroBGCreditoServiceTest {
 		warningdetailsType2.setWDESC("Successfully Retrieved");
 		warningType2.getWARNING().add(warningdetailsType2);
 		queryonlinecalciofsres.getFCUBSBODY().getFCUBSWARNINGRESP().add(warningType2);
+		return queryonlinecalciofsres;
+	}
+
+	private QUERYONLINECALCIOFSRES queryonlinecalciofsresERROR () throws DatatypeConfigurationException, ParseException {
+		QUERYONLINECALCIOFSRES queryonlinecalciofsres = new QUERYONLINECALCIOFSRES();
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType fcubsHeaderType2 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType();
+		fcubsHeaderType2.setSOURCE("PCOMERCIAL");
+		fcubsHeaderType2.setUBSCOMP(cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.UBSCOMPType.FCUBS);
+		fcubsHeaderType2.setMSGID("BTA202305120756166150668109729");
+		fcubsHeaderType2.setCORRELID("BTA202305120756166150668109729");
+		fcubsHeaderType2.setUSERID("ONLTHANOS");
+		fcubsHeaderType2.setENTITY("null");
+		fcubsHeaderType2.setBRANCH("290");
+		fcubsHeaderType2.setMODULEID("LC");
+		fcubsHeaderType2.setSERVICE("FCUBSCLService");
+		fcubsHeaderType2.setOPERATION("QueryOnlineCalc");
+		fcubsHeaderType2.setDESTINATION("PCOMERCIAL");
+		fcubsHeaderType2.setFUNCTIONID("CSDTRNST");
+		fcubsHeaderType2.setACTION("EXECUTEQUERY");
+		fcubsHeaderType2.setMSGSTAT(cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.MsgStatType.SUCCESS);
+		queryonlinecalciofsres.setFCUBSHEADER(fcubsHeaderType2);
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType.ADDL addl2 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType.ADDL();
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType.ADDL.PARAM param2 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType.ADDL.PARAM();
+		param2.setNAME("SMS_ID");
+		param2.setVALUE("tguerrerom");
+		fcubsHeaderType2.setADDL(addl2);
+		fcubsHeaderType2.getADDL().getPARAM().add(param2);
+		queryonlinecalciofsres.setFCUBSHEADER(fcubsHeaderType2);
+		QUERYONLINECALCIOFSRES.FCUBSBODY fcubsbody = new QUERYONLINECALCIOFSRES.FCUBSBODY();
+		OnlineCalcFullType queryonlinecalcfulltype = new OnlineCalcFullType();
+		queryonlinecalcfulltype.setACCNO("00492502172200217581");
+		queryonlinecalcfulltype.setBRN("004");
+		queryonlinecalcfulltype.setALTACCNO("00492502172200217581");
+		OnlineCalcFullType.ONLINECALCDET onlineCalcFullType = new OnlineCalcFullType.ONLINECALCDET();
+		onlineCalcFullType.setCUSTID("10000007");
+		onlineCalcFullType.setCUSTNAME("Valenzuela Marin Sofia Alicia");
+		onlineCalcFullType.setPRD("9250");
+		onlineCalcFullType.setCCY("CLP");
+		onlineCalcFullType.setVALDT(this.stringToGregorianCalendar("2022-07-06"));
+		onlineCalcFullType.setLIMITDT(this.stringToGregorianCalendar("2022-11-07"));
+		OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC clcomponlinecalc =
+				new OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC();
+		clcomponlinecalc.setCOMPNAME("MAIN_INT");
+		clcomponlinecalc.setCOMPTYPE("I");
+		clcomponlinecalc.setCCY("CLP");
+		clcomponlinecalc.setAMTDUE(BigDecimal.ZERO);
+		clcomponlinecalc.setAMTLCY(BigDecimal.ZERO);
+		clcomponlinecalc.setAMTOVDUE(BigDecimal.ZERO);
+		clcomponlinecalc.setADJDUE(BigDecimal.ZERO);
+		clcomponlinecalc.setAMTNOTDUE(BigDecimal.ZERO);
+		clcomponlinecalc.setAMTREADJUSTED(BigDecimal.ZERO);
+		clcomponlinecalc.setAMTOVDUELCY(BigDecimal.ZERO);
+		clcomponlinecalc.setADJDUELCY(BigDecimal.ZERO);
+		onlineCalcFullType.getCLCOMPONLINECALC().add(clcomponlinecalc);
+		OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC clcomponlinecalc1 =
+				new OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC();
+		clcomponlinecalc1.setCOMPNAME("PRINCIPAL");
+		clcomponlinecalc1.setCOMPTYPE("L");
+		clcomponlinecalc1.setCCY("CLP");
+		clcomponlinecalc1.setAMTDUE(BigDecimal.ZERO);
+		clcomponlinecalc1.setAMTLCY(BigDecimal.ZERO);
+		clcomponlinecalc1.setAMTOVDUE(BigDecimal.ZERO);
+		clcomponlinecalc1.setADJDUE(BigDecimal.ZERO);
+		clcomponlinecalc1.setAMTNOTDUE(BigDecimal.ZERO);
+		clcomponlinecalc1.setAMTREADJUSTED(BigDecimal.ZERO);
+		clcomponlinecalc1.setAMTOVDUELCY(BigDecimal.ZERO);
+		clcomponlinecalc1.setADJDUELCY(BigDecimal.ZERO);
+		onlineCalcFullType.getCLCOMPONLINECALC().add(clcomponlinecalc1);
+		OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC clcomponlinecalc2 =
+				new OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC();
+		clcomponlinecalc2.setCOMPNAME("INT_PENAL");
+		clcomponlinecalc2.setCOMPTYPE("H");
+		clcomponlinecalc2.setCCY("CLP");
+		clcomponlinecalc2.setAMTDUE(BigDecimal.ZERO);
+		clcomponlinecalc2.setAMTLCY(BigDecimal.ZERO);
+		clcomponlinecalc2.setAMTOVDUE(BigDecimal.ZERO);
+		clcomponlinecalc2.setADJDUE(BigDecimal.ZERO);
+		clcomponlinecalc2.setAMTNOTDUE(BigDecimal.ZERO);
+		clcomponlinecalc2.setAMTREADJUSTED(BigDecimal.ZERO);
+		clcomponlinecalc2.setAMTOVDUELCY(BigDecimal.ZERO);
+		clcomponlinecalc2.setADJDUELCY(BigDecimal.ZERO);
+		onlineCalcFullType.getCLCOMPONLINECALC().add(clcomponlinecalc2);
+		queryonlinecalcfulltype.setONLINECALCDET(onlineCalcFullType);
+		fcubsbody.setQUERYONLINECALCFull(queryonlinecalcfulltype);
+		queryonlinecalciofsres.setFCUBSBODY(fcubsbody);
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.WARNINGType warningType2 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.WARNINGType();
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.WARNINGDETAILSType warningdetailsType2 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.WARNINGDETAILSType();
+		warningdetailsType2.setWCODE("ST-SAVE-073");
+		warningdetailsType2.setWDESC("ERROR Retrieved");
+		warningType2.getWARNING().add(warningdetailsType2);
+		queryonlinecalciofsres.getFCUBSBODY().getFCUBSWARNINGRESP().add(warningType2);
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.ERRORType errordetailsType =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.ERRORType();
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.ERRORDETAILSType errordetailsType1 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.ERRORDETAILSType();
+		errordetailsType1.setECODE("ST-ERROR-052");
+		errordetailsType1.setEDESC("ERROR Saved and NOT Authorized");
+		errordetailsType.getERROR().add(errordetailsType1);
+		queryonlinecalciofsres.getFCUBSBODY().getFCUBSERRORRESP().add(errordetailsType);
 		return queryonlinecalciofsres;
 	}
 
@@ -1242,6 +1718,16 @@ public class AvisoCobroBGCreditoServiceTest {
 		drollSettlements.setSTTLBRN("022");
 		drollSettlements.setSTTLACC("2110C0232");
 		accountRoll.getDrollSettlements().add(drollSettlements);
+		ManualRolloverFullType.AccountRoll.DrollSettlements drollSettlements1 =
+				new ManualRolloverFullType.AccountRoll.DrollSettlements();
+		drollSettlements1.setPAYMENTMODE("ACC");
+		drollSettlements1.setSTTLCCY("USD");
+		drollSettlements1.setAMTSETTL(BigDecimal.ZERO);
+		drollSettlements1.setEXCHANGERATE(BigDecimal.ONE);
+		drollSettlements1.setLOANCCYEQV(BigDecimal.ZERO);
+		drollSettlements1.setSTTLBRN("022");
+		drollSettlements1.setSTTLACC("2110C0232");
+		accountRoll.getDrollSettlements().add(drollSettlements1);
 		manualRolloverFullType.setAccountRoll(accountRoll);
 		ManualRolloverFullType.HolPref holPref = new ManualRolloverFullType.HolPref();
 		holPref.setBRANCHCODE("022");
