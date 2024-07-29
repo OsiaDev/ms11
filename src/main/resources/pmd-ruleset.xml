@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Custom PMD Ruleset"
+         xmlns="https://pmd.github.io/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://pmd.github.io/ruleset/2.0.0 https://pmd.github.io/ruleset_2_0_0.xsd"
+         xsi:noNamespaceSchemaLocation="https://pmd.github.io/ruleset_2_0_0.xsd">
+
+    <description>
+        Custom ruleset to exclude specific directories from PMD analysis.
+    </description>
+
+    <!-- Exclude specific directories -->
+    <exclude-pattern>.*/cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws/*</exclude-pattern>
+    <exclude-pattern>.*/test/*</exclude-pattern>
+
+    <!-- Example of including a specific rule and configuring it -->
+<!--    <rule ref="category/java/bestpractices.xml/AvoidDuplicateLiterals">-->
+<!--        <exclude-pattern>**/generated/**</exclude-pattern>-->
+<!--    </rule>-->
+</ruleset>

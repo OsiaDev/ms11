@@ -1,6 +1,5 @@
 package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg;
 
-import cl.bch.cloud.spring.properties.YamlPropertySourceFactory;
 import jakarta.annotation.PostConstruct;
 
 import java.text.SimpleDateFormat;
@@ -29,9 +28,7 @@ import org.springframework.context.support.PropertySourcesPlaceholderConfigurer;
 @ServletComponentScan
 @ConfigurationProperties
 @PropertySources({
-        @PropertySource("classpath:osb.properties"),
-        @PropertySource("classpath:rest.properties"),
-        @PropertySource(value = "classpath:ms-prd-cdto-aviso-cobro-bdg.yaml", factory = YamlPropertySourceFactory.class)
+        @PropertySource("classpath:ms-prd-cdto-aviso-cobro-bdg.properties")
 })
 public class Application {
 
@@ -55,22 +52,29 @@ public class Application {
   public CommandLineRunner commandLineRunner(ApplicationContext ctx) {
     return args -> {
       SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.getDefault());
-      LOGGER.info(String.format("Context started up at: %s", format.format(ctx.getStartupDate())));
+      if (LOGGER.isInfoEnabled() || LOGGER.isDebugEnabled()) {
+        LOGGER.info(String.format("Context started up at: %s", format.format(ctx.getStartupDate())));
+      }
 
       if (inspectBeansAtStartup) {
-        LOGGER.info(String.format("Property 'startup.beans.inspect' is set as %s. " + 
-                                  "Let's inspect the beans provided by Spring Boot:", 
-          inspectBeansAtStartup));
-
+        if (LOGGER.isInfoEnabled() || LOGGER.isDebugEnabled()) {
+          LOGGER.info(String.format("Property 'startup.beans.inspect' is set as %s. " +
+                          "Let's inspect the beans provided by Spring Boot:",
+                  inspectBeansAtStartup));
+        }
         String[] beanNames = ctx.getBeanDefinitionNames();
         Arrays.sort(beanNames);
 
         for (String beanName : beanNames) {
-          LOGGER.info("  " + beanName);
+          if (LOGGER.isInfoEnabled() || LOGGER.isDebugEnabled()) {
+            LOGGER.info("  " + beanName);
+          }
         }
       } else {
-        LOGGER.info(String.format("Property 'startup.beans.inspect' is set as %s. Let's jump the beans inspection.", 
-          inspectBeansAtStartup));
+        if (LOGGER.isInfoEnabled() || LOGGER.isDebugEnabled()) {
+          LOGGER.info(String.format("Property 'startup.beans.inspect' is set as %s. Let's jump the beans inspection.",
+                  inspectBeansAtStartup));
+        }
       }
     };
   }

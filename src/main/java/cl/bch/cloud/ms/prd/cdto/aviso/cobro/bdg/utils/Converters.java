@@ -9,21 +9,28 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.GregorianCalendar;
+import java.util.Locale;
 
-public class Converters {
-    public static XMLGregorianCalendar StringToXMLGregorianCalendar(String dateString)
+public final class Converters {
+    private Converters() {
+        throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
+    }
+
+    public static XMLGregorianCalendar stringToXMLGregorianCalendar(String dateString)
             throws DatatypeConfigurationException, ParseException {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd", new Locale("es", "CL"));
         Date date = dateFormat.parse(dateString);
         GregorianCalendar calendar = new GregorianCalendar();
         calendar.setTime(date);
         return DatatypeFactory.newInstance().newXMLGregorianCalendar(calendar);
     }
 
-    public static String XMLGregorianCalendarToString(XMLGregorianCalendar xmlGregorianCalendar) {
+    public static String xMLGregorianCalendarToString(XMLGregorianCalendar xmlGregorianCalendar) {
+        if (xmlGregorianCalendar == null) {
+            return null;
+        }
         LocalDate localDate = xmlGregorianCalendar.toGregorianCalendar().toZonedDateTime().toLocalDate();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         return localDate.format(formatter);
     }
-
 }

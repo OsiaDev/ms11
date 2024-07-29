@@ -1,32 +1,30 @@
 package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.utils;
 
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.*;
-import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.services.impl.AvisoCobroBGCreditoServiceImpl;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.CREATEMANUALROLLOVERFSFSRES;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.ManualRolloverFullType;
-import lombok.NoArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-@NoArgsConstructor
-public class OutputResponseMapper {
-    private static final Logger logger = LoggerFactory.getLogger(AvisoCobroBGCreditoServiceImpl.class);
+public final class OutputResponseMapper {
+    private static final String OK = "OK";
+
+    private OutputResponseMapper() {
+        throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
+    }
 
     public static IngresoAvisoCobroBGResponseDTO output(
             String estadoFlujo,
             CREATEMANUALROLLOVERFSFSRES rolloverResponse,
             IngresoAvisoCobroBGRequestDTO request,
-            RequestHeaderDTO headers,
             List<DescripcionAlertaDTO> alertas,
             List<DescripcionAlertaDTO> errores
     ) {
         IngresoAvisoCobroBGResponseDTO response = new IngresoAvisoCobroBGResponseDTO();
-        response.setIngresarAvisoCobroBGRq(mapResponse(estadoFlujo, rolloverResponse, request, headers, alertas, errores));
+        response.setIngresarAvisoCobroBGRq(mapResponse(estadoFlujo, rolloverResponse, request, alertas, errores));
         return response;
     }
 
@@ -34,14 +32,13 @@ public class OutputResponseMapper {
             String estadoFlujo,
             CREATEMANUALROLLOVERFSFSRES rolloverResponse,
             IngresoAvisoCobroBGRequestDTO request,
-            RequestHeaderDTO headers,
             List<DescripcionAlertaDTO> alertas,
             List<DescripcionAlertaDTO> errores
     ) {
         IngresarAvisoCobroBGRqDTO avisoCobroBG = new IngresarAvisoCobroBGRqDTO();
 
         RetornoDTO retornoDTO = new RetornoDTO();
-        if ("OK".equals(estadoFlujo)) {
+        if (OK.equals(estadoFlujo)) {
             retornoDTO.setCodigoRespuesta("01");
             retornoDTO.setGlosaRespuesta("Transaccion Exitosa");
         } else {
@@ -50,7 +47,7 @@ public class OutputResponseMapper {
         }
         avisoCobroBG.setRetorno(retornoDTO);
 
-        if ("OK".equals(estadoFlujo) && rolloverResponse != null) {
+        if (OK.equals(estadoFlujo) && rolloverResponse != null) {
             ManualRolloverFullType dataRollover = rolloverResponse.getFCUBSBODY().getAccountMasterFull();
 
             DetalleDTO detalleDTO = new DetalleDTO();
@@ -58,16 +55,16 @@ public class OutputResponseMapper {
             detalleDTO.setMontoSolicitudCobro(request.getBoleta().getMontoSolicitudCobro());
             detalleDTO.setDescripcionSolicitud(request.getBoleta().getDescripcionSolicitud());
             detalleDTO.setFechaContable(obtenerDiaHabil(LocalDate.now()));
-            detalleDTO.setFechaVencimientoBG(Converters.XMLGregorianCalendarToString(dataRollover.getEXPECTEDCLOSUREDATE()));
+            detalleDTO.setFechaVencimientoBG(Converters.xMLGregorianCalendarToString(dataRollover.getEXPECTEDCLOSUREDATE()));
             detalleDTO.setNombreBeneficiario(dataRollover.getCUSTNAME());
             detalleDTO.setEstadoAutorizacion(dataRollover.getPROD());
             detalleDTO.setSucursalEmision(dataRollover.getBRN());
             detalleDTO.setEstadoSolicitudCobro("P");
-            detalleDTO.setFechaInicioCobro(Converters.XMLGregorianCalendarToString(dataRollover.getVALDT()));
-            detalleDTO.setFechaExpiracionCobro(Converters.XMLGregorianCalendarToString(dataRollover.getMATDT()));
+            detalleDTO.setFechaInicioCobro(Converters.xMLGregorianCalendarToString(dataRollover.getVALDT()));
+            detalleDTO.setFechaExpiracionCobro(Converters.xMLGregorianCalendarToString(dataRollover.getMATDT()));
             detalleDTO.setNumeroBG(dataRollover.getALTACCNO());
             detalleDTO.setEstadoContable(dataRollover.getAUTHSTATS());
-            detalleDTO.setFechaVencimientoExtendida(Converters.XMLGregorianCalendarToString(dataRollover.getEffecDate().get(1).getEFFDT()));
+            detalleDTO.setFechaVencimientoExtendida(Converters.xMLGregorianCalendarToString(dataRollover.getMATDT()));
             avisoCobroBG.setDetalle(detalleDTO);
 
             avisoCobroBG.setCredito(request.getCredito());

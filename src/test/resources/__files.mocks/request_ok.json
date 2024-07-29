@@ -1,0 +1,21 @@
+{
+    "boleta": {
+        "fechaAvisoCobro": "2023-05-12",
+        "montoSolicitudCobro": "5104.52",
+        "descripcionSolicitud": "Cliente instruye por carta proceder al cobro de la BDG N504415-6 uf.5104,52 con abono a cta.cte.000-18400-04",
+        "numeroBG": "00038201985044156"
+    },
+    "credito": {
+        "numeroCredito": "000001",
+        "fechaOperacion": "2023-05-12",
+        "sucursalOperacion": "001",
+        "fechaVencimientoOriginal": "2023-05-12",
+        "fechaVencimientoNueva": "2023-05-12",
+        "fechaPrimerVencimientoNueva": "2023-05-12",
+        "componenteCuotas": {
+            "numeroCuotas": "1",
+            "frecuencia": "1",
+            "periodicidad": "M"
+        }
+    }
+}

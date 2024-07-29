@@ -1,30 +1,28 @@
 package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.utils;
 
-import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.IngresoAvisoCobroBGRequestDTO;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.RequestHeaderDTO;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.BGTransactionFullType;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.FCUBSHEADERType;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.MsgStatType;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.REVERSEBGTRANSACTIONFSFSREQ;
-import lombok.NoArgsConstructor;
 
-@NoArgsConstructor
-public class ReverseBGTransactionMapper {
-    private static final String EMPTY = "";
+public final class ReverseBGTransactionMapper {
     private final static String HEADER_OPERATION = "ReverseBGTransaction";
 
+    private ReverseBGTransactionMapper() {
+        throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
+    }
+
     public static REVERSEBGTRANSACTIONFSFSREQ output(
-            IngresoAvisoCobroBGRequestDTO request,
             RequestHeaderDTO headers
     ) {
         final REVERSEBGTRANSACTIONFSFSREQ output = new REVERSEBGTRANSACTIONFSFSREQ();
-        output.setFCUBSBODY(mapBody(request, headers));
+        output.setFCUBSBODY(mapBody(headers));
         output.setFCUBSHEADER(mapHeader(headers));
         return output;
     }
 
     private static REVERSEBGTRANSACTIONFSFSREQ.FCUBSBODY mapBody(
-            IngresoAvisoCobroBGRequestDTO request,
             RequestHeaderDTO headers
     ) {
         final REVERSEBGTRANSACTIONFSFSREQ.FCUBSBODY typeBody = new REVERSEBGTRANSACTIONFSFSREQ.FCUBSBODY();

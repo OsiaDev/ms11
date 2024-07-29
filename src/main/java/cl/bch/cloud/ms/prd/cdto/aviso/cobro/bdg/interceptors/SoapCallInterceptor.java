@@ -17,10 +17,6 @@ import org.w3c.dom.NodeList;
 import javax.xml.transform.Source;
 
 public class SoapCallInterceptor implements ClientInterceptor {
-
-	static final Logger logger = LoggerFactory.getLogger(SoapCallInterceptor.class);
-	
-	
 	@Override
 	public boolean handleRequest(MessageContext messageContext) throws WebServiceClientException {
 
@@ -33,6 +29,7 @@ public class SoapCallInterceptor implements ClientInterceptor {
 		return true;
 	}
 
+	@SuppressWarnings("PMD.AvoidThrowingRawExceptionTypes")
 	@Override
 	public boolean handleFault(MessageContext messageContext) throws WebServiceClientException {
 		WebServiceMessage message = messageContext.getResponse();
