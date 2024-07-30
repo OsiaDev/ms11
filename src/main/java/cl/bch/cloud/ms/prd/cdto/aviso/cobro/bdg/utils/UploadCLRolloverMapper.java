@@ -202,7 +202,7 @@ public final class UploadCLRolloverMapper {
         ManualRolloverFullType.AccountRoll.RollComponents rollComponents2 =
                 new ManualRolloverFullType.AccountRoll.RollComponents();
         rollComponents2.setCOMPONENTNAME(MAINT_INT);
-        rollComponents2.setLIQDTNAMT(getLIQDTNAMT(getQUERYONLINECALCIO.getCLCOMPONLINECALC()));
+        rollComponents2.setLIQDTNAMT(getLIQDTNAMT());
         rollComponents2.setAMOUNTROLL(BigDecimal.ZERO);
         rollComponents2.setAMOUNTTOWAIVE(BigDecimal.ZERO);
         List<ManualRolloverFullType.AccountRoll.RollComponents> rollComponentsList =
