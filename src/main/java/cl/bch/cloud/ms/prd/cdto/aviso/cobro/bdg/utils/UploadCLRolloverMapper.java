@@ -227,7 +227,7 @@ public final class UploadCLRolloverMapper {
         return body;
     }
 
-    private static BigDecimal getLIQDTNAMT(List<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> list) {
+    private static BigDecimal getLIQDTNAMT() {
         BigDecimal result;
         BigDecimal matAmtdue = BigDecimal.ZERO;
         BigDecimal matAmtvodue = BigDecimal.ZERO;
