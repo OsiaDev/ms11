@@ -11,7 +11,6 @@ import java.math.BigDecimal;
 import java.text.ParseException;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
 public final class UploadCLRolloverMapper {
     private static final String HEADER_OPERATION = "CreateManualRollover";
@@ -215,9 +214,6 @@ public final class UploadCLRolloverMapper {
                 new ManualRolloverFullType.AccountRoll.DrollSettlements();
         drollSettlements.setPAYMENTMODE(PAYMTMODE);
         drollSettlements.setSTTLCCY(STTLCCY);
-        if (STTLCCY.equalsIgnoreCase(getQUERYONLINECALCIO.getCCY())) {
-            drollSettlements.setAMTSETTL(getAMTSETTLCLF(getQUERYONLINECALCIO.getCLCOMPONLINECALC()));
-        }
         drollSettlements.setEXCHANGERATE(BigDecimal.ONE);
         drollSettlements.setSTTLBRN(request.getCredito().getOficinaCuentaCorriente());
         drollSettlements.setSTTLACC(request.getCredito().getCuentaCorriente());
@@ -232,22 +228,6 @@ public final class UploadCLRolloverMapper {
         BigDecimal matAmtdue = BigDecimal.ZERO;
         BigDecimal matAmtvodue = BigDecimal.ZERO;
         List<BigDecimal> values = Arrays.asList(matAmtdue, matAmtvodue);
-        result = values.stream().reduce(BigDecimal.ZERO, BigDecimal::add);
-        return result;
-    }
-
-    private static BigDecimal getAMTSETTLCLF(List<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> list) {
-        BigDecimal result;
-        BigDecimal intAmtdue = BigDecimal.ZERO;
-        BigDecimal matAmtdue = BigDecimal.ZERO;
-        BigDecimal matAmtvodue = BigDecimal.ZERO;
-        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> clcomponlinecalc2 = list.stream()
-                .filter(p -> MAINT_INT.equalsIgnoreCase(p.getCOMPNAME())).findFirst();
-        if (clcomponlinecalc2.isPresent()) {
-            matAmtdue = clcomponlinecalc2.get().getAMTDUE();
-            matAmtvodue = clcomponlinecalc2.get().getAMTOVDUE();
-        }
-        List<BigDecimal> values = Arrays.asList(intAmtdue, matAmtdue, matAmtvodue);
         result = values.stream().reduce(BigDecimal.ZERO, BigDecimal::add);
         return result;
     }
