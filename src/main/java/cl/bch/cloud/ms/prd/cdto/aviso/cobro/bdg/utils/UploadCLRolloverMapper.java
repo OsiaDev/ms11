@@ -161,11 +161,6 @@ public final class UploadCLRolloverMapper {
         compSch3.setSCHTYP("P");
         compSch3.setSCHFLG("N");
 
-        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> onlinecalcdet =
-                getClcomponlinecalc(queryOnlineCalcResponse.getFCUBSBODY().getQUERYONLINECALCFull());
-        if (onlinecalcdet.isPresent()) {
-            compSch3.setAMT(onlinecalcdet.get().getAMTDUE());
-        }
         compSch3.setEMIAMT(BigDecimal.ZERO);
         compSch3.setCOMPOUNDDAYS(BigDecimal.ZERO);
         compSch3.setCOMPOUNDMONTHS(BigDecimal.ZERO);
@@ -202,11 +197,6 @@ public final class UploadCLRolloverMapper {
         ManualRolloverFullType.AccountRoll.RollComponents rollComponents1 =
                 new ManualRolloverFullType.AccountRoll.RollComponents();
         rollComponents1.setCOMPONENTNAME(INT_PENAL);
-        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> onlinecalcdet2 =
-                getClcomponlinecalc(queryOnlineCalcResponse.getFCUBSBODY().getQUERYONLINECALCFull());
-        if (onlinecalcdet2.isPresent()) {
-            rollComponents1.setLIQDTNAMT(onlinecalcdet.get().getAMTDUE());
-        }
         rollComponents1.setAMOUNTROLL(BigDecimal.ZERO);
         rollComponents1.setAMOUNTTOWAIVE(BigDecimal.ZERO);
         ManualRolloverFullType.AccountRoll.RollComponents rollComponents2 =
@@ -237,30 +227,10 @@ public final class UploadCLRolloverMapper {
         return body;
     }
 
-    private static Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> getClcomponlinecalc(
-            OnlineCalcFullType response) {
-        return response.getONLINECALCDET()
-                .getCLCOMPONLINECALC()
-                .stream()
-                .filter(p -> "PRINCIPAL".equalsIgnoreCase(p.getCOMPNAME())).findFirst();
-    }
-
     private static BigDecimal getLIQDTNAMT(List<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> list) {
         BigDecimal result;
         BigDecimal matAmtdue = BigDecimal.ZERO;
         BigDecimal matAmtvodue = BigDecimal.ZERO;
-        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> clcomponlinecalc = list.stream()
-                .filter(p -> MAINT_INT.equalsIgnoreCase(p.getCOMPNAME())).findFirst();
-        if (clcomponlinecalc.isPresent()) {
-            matAmtdue = clcomponlinecalc.get().getAMTDUE();
-        }
-
-        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> clcomponlinecalc2 = list.stream()
-                .filter(p -> MAINT_INT.equalsIgnoreCase(p.getCOMPNAME())).findFirst();
-        if (clcomponlinecalc2.isPresent()) {
-            matAmtvodue = clcomponlinecalc2.get().getAMTOVDUE();
-        }
-
         List<BigDecimal> values = Arrays.asList(matAmtdue, matAmtvodue);
         result = values.stream().reduce(BigDecimal.ZERO, BigDecimal::add);
         return result;
@@ -271,11 +241,6 @@ public final class UploadCLRolloverMapper {
         BigDecimal intAmtdue = BigDecimal.ZERO;
         BigDecimal matAmtdue = BigDecimal.ZERO;
         BigDecimal matAmtvodue = BigDecimal.ZERO;
-        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> clcomponlinecalc = list.stream()
-                .filter(p -> INT_PENAL.equalsIgnoreCase(p.getCOMPNAME())).findFirst();
-        if (clcomponlinecalc.isPresent()) {
-            intAmtdue = clcomponlinecalc.get().getAMTLCY();
-        }
         Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> clcomponlinecalc2 = list.stream()
                 .filter(p -> MAINT_INT.equalsIgnoreCase(p.getCOMPNAME())).findFirst();
         if (clcomponlinecalc2.isPresent()) {
