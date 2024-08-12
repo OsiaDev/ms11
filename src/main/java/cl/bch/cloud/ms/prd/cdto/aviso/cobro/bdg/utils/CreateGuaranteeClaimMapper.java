@@ -31,12 +31,12 @@ public final class CreateGuaranteeClaimMapper {
         final CREATEGUARANTEECLAIMFSFSREQ.FCUBSBODY body =
                 new CREATEGUARANTEECLAIMFSFSREQ.FCUBSBODY();
         final GuaranteeClaimFullType typeBody = new GuaranteeClaimFullType();
-        final XMLGregorianCalendar calendar = DateUtils.parseToXMLDate(request.getBoleta().getFechaAvisoCobro(),
+        final XMLGregorianCalendar calendar = DateUtils.parseToXMLDate(request.getIngresarAvisoCobroBGRq().getBoleta().getFechaAvisoCobro(),
                 DateUtils.FORMAT_YEAR_MONTH_DAY_DASH);
         typeBody.setCLAIMDT(calendar);
-        typeBody.setCLAIMAMT(new BigDecimal(request.getBoleta().getMontoSolicitudCobro()));
-        typeBody.setREMRKS(request.getBoleta().getDescripcionSolicitud());
-        typeBody.setUSEREFNO(request.getBoleta().getNumeroBG());
+        typeBody.setCLAIMAMT(new BigDecimal(request.getIngresarAvisoCobroBGRq().getBoleta().getMontoSolicitudCobro()));
+        typeBody.setREMRKS(request.getIngresarAvisoCobroBGRq().getBoleta().getDescripcionSolicitud());
+        typeBody.setUSEREFNO(request.getIngresarAvisoCobroBGRq().getBoleta().getNumeroBG());
         body.setGuaranteeClaimFull(typeBody);
         return body;
     }

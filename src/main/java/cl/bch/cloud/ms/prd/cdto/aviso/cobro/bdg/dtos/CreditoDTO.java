@@ -14,31 +14,31 @@ import lombok.*;
 @XmlAccessorType(XmlAccessType.FIELD)
 public class CreditoDTO {
     @XmlElement(name = "numeroCredito")
-    @NotNull
+    @NotNull(message = "el parametro numeroCredito no puede ser nulo")
     private String numeroCredito;
 
     @XmlElement(name = "fechaOperacion")
-    @NotNull
+    @NotNull(message = "el parametro fechaOperacion no puede ser nulo")
     private String fechaOperacion;
 
     @XmlElement(name = "sucursalOperacion")
-    @NotNull
+    @NotNull(message = "el parametro sucursalOperacion no puede ser nulo")
     private String sucursalOperacion;
 
     @XmlElement(name = "fechaVencimientoOriginal")
-    @NotNull
+    @NotNull(message = "el parametro fechaVencimientoOriginal no puede ser nulo")
     private String fechaVencimientoOriginal;
 
     @XmlElement(name = "fechaVencimientoNueva")
-    @NotNull
+    @NotNull(message = "el parametro fechaVencimientoNueva no puede ser nulo")
     private String fechaVencimientoNueva;
 
     @XmlElement(name = "fechaPrimerVencimientoNueva")
-    @NotNull
+    @NotNull(message = "el parametro fechaPrimerVencimientoNueva no puede ser nulo")
     private String fechaPrimerVencimientoNueva;
 
     @XmlElement(name = "valorTasa")
-    @NotNull
+    @NotNull(message = "el parametro valorTasa no puede ser nulo")
     private String valorTasa;
 
     @XmlElement(name = "oficinaCuentaCorriente")
@@ -54,6 +54,6 @@ public class CreditoDTO {
     private String cuentaCorrienteML;
 
     @XmlElement(name = "componenteCuotas")
-    @NotNull
+    @NotNull(message = "el parametro componenteCuotas no puede ser nulo")
     private ComponenteCuotasDTO componenteCuotas;
 }

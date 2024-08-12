@@ -45,11 +45,11 @@ public final class UploadCLRolloverMapper {
 
         // Converter Dates to XMLGregorianCalendar
         XMLGregorianCalendar calendarFechaOperacion =
-                Converters.stringToXMLGregorianCalendar(request.getCredito().getFechaOperacion());
+                Converters.stringToXMLGregorianCalendar(request.getIngresarAvisoCobroBGRq().getCredito().getFechaOperacion());
         XMLGregorianCalendar calendarFechaVencimientoNueva =
-                Converters.stringToXMLGregorianCalendar(request.getCredito().getFechaVencimientoNueva());
+                Converters.stringToXMLGregorianCalendar(request.getIngresarAvisoCobroBGRq().getCredito().getFechaVencimientoNueva());
         XMLGregorianCalendar calendarFechaPrimerVencimientoNueva =
-                Converters.stringToXMLGregorianCalendar(request.getCredito().getFechaPrimerVencimientoNueva());
+                Converters.stringToXMLGregorianCalendar(request.getIngresarAvisoCobroBGRq().getCredito().getFechaPrimerVencimientoNueva());
 
         // Get response data OnlineCalcQueryIOType
         OnlineCalcFullType.ONLINECALCDET getQUERYONLINECALCIO =
@@ -57,7 +57,7 @@ public final class UploadCLRolloverMapper {
 
         typeBody.setBRN(getQUERYONLINECALCIO.getBRN());
         typeBody.setPROD(getQUERYONLINECALCIO.getPRD());
-        typeBody.setALTACCNO(request.getCredito().getNumeroCredito());
+        typeBody.setALTACCNO(request.getIngresarAvisoCobroBGRq().getCredito().getNumeroCredito());
         typeBody.setCUSTID(getQUERYONLINECALCIO.getCUSTID());
         typeBody.setBOOKDT(calendarFechaOperacion);
         typeBody.setVALDT(getQUERYONLINECALCIO.getVALDT());
@@ -69,17 +69,17 @@ public final class UploadCLRolloverMapper {
         typeBody.setDRPAYMODE(PAYMTMODE);
         typeBody.setCRPAYMODE(PAYMTMODE);
         typeBody.setEXECUTIONDT(calendarFechaOperacion);
-        typeBody.setCRPRODAC(request.getCredito().getCuentaCorriente());
-        typeBody.setDRPRODAC(request.getCredito().getCuentaCorriente());
-        typeBody.setDRACCBRN(request.getCredito().getOficinaCuentaCorriente());
-        typeBody.setCRACCBRN(request.getCredito().getOficinaCuentaCorriente());
+        typeBody.setCRPRODAC(request.getIngresarAvisoCobroBGRq().getCredito().getCuentaCorriente());
+        typeBody.setDRPRODAC(request.getIngresarAvisoCobroBGRq().getCredito().getCuentaCorriente());
+        typeBody.setDRACCBRN(request.getIngresarAvisoCobroBGRq().getCredito().getOficinaCuentaCorriente());
+        typeBody.setCRACCBRN(request.getIngresarAvisoCobroBGRq().getCredito().getOficinaCuentaCorriente());
 
         //Effect-Date
         ManualRolloverFullType.EffecDate effecDate = new ManualRolloverFullType.EffecDate();
         effecDate.setEFFDT(calendarFechaOperacion);
         ManualRolloverFullType.EffecDate.UdeVals udeVal1 = new ManualRolloverFullType.EffecDate.UdeVals();
         udeVal1.setUDEID(INTEREST_RATE);
-        udeVal1.setUDEVAL(new BigDecimal(request.getCredito().getValorTasa()));
+        udeVal1.setUDEVAL(new BigDecimal(request.getIngresarAvisoCobroBGRq().getCredito().getValorTasa()));
         udeVal1.setRATECODE(EMPTY);
         udeVal1.setCODEUSAGE(EMPTY);
         udeVal1.setRESOLVEDVAL(BigDecimal.ZERO);
@@ -124,10 +124,10 @@ public final class UploadCLRolloverMapper {
 
         //compSch1
         ManualRolloverFullType.Components.CompSch compSch1 = new ManualRolloverFullType.Components.CompSch();
-        compSch1.setUNIT(request.getCredito().getComponenteCuotas().getPeriodicidad());
+        compSch1.setUNIT(request.getIngresarAvisoCobroBGRq().getCredito().getComponenteCuotas().getPeriodicidad());
         compSch1.setAMT(BigDecimal.ZERO);
         compSch1.setFIRSTDUEDT(calendarFechaPrimerVencimientoNueva);
-        compSch1.setFREQ(new BigDecimal(request.getCredito().getComponenteCuotas().getFrecuencia()));
+        compSch1.setFREQ(new BigDecimal(request.getIngresarAvisoCobroBGRq().getCredito().getComponenteCuotas().getFrecuencia()));
         compSch1.setFORMULANAME("FRM_1");
         compSch1.setSCHTYP("P");
         compSch1.setSCHFLG("N");
@@ -173,10 +173,10 @@ public final class UploadCLRolloverMapper {
         ManualRolloverFullType.ChgComp chgComp = new ManualRolloverFullType.ChgComp();
         chgComp.setDRPAYMODE(PAYMTMODE);
         chgComp.setCRPAYMODE(PAYMTMODE);
-        chgComp.setDRACCBRN(request.getCredito().getOficinaCuentaCorriente());
-        chgComp.setCRACCBRN(request.getCredito().getOficinaCuentaCorriente());
-        chgComp.setDRPRODAC(request.getCredito().getCuentaCorriente());
-        chgComp.setCRPRODAC(request.getCredito().getCuentaCorriente());
+        chgComp.setDRACCBRN(request.getIngresarAvisoCobroBGRq().getCredito().getOficinaCuentaCorriente());
+        chgComp.setCRACCBRN(request.getIngresarAvisoCobroBGRq().getCredito().getOficinaCuentaCorriente());
+        chgComp.setDRPRODAC(request.getIngresarAvisoCobroBGRq().getCredito().getCuentaCorriente());
+        chgComp.setCRPRODAC(request.getIngresarAvisoCobroBGRq().getCredito().getCuentaCorriente());
         chgComp.setCOMPCHGCCY(EMPTY);
         ManualRolloverFullType.ChgComp.ChgSch chgSch = new ManualRolloverFullType.ChgComp.ChgSch();
         chgSch.setGRACEDAYS(BigDecimal.ZERO);
@@ -215,8 +215,8 @@ public final class UploadCLRolloverMapper {
         drollSettlements.setPAYMENTMODE(PAYMTMODE);
         drollSettlements.setSTTLCCY(STTLCCY);
         drollSettlements.setEXCHANGERATE(BigDecimal.ONE);
-        drollSettlements.setSTTLBRN(request.getCredito().getOficinaCuentaCorriente());
-        drollSettlements.setSTTLACC(request.getCredito().getCuentaCorriente());
+        drollSettlements.setSTTLBRN(request.getIngresarAvisoCobroBGRq().getCredito().getOficinaCuentaCorriente());
+        drollSettlements.setSTTLACC(request.getIngresarAvisoCobroBGRq().getCredito().getCuentaCorriente());
         typeBody.getAccountRoll().getDrollSettlements().add(drollSettlements);
 
         body.setAccountMasterFull(typeBody);
