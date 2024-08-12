@@ -8,6 +8,9 @@ spring:
   cloud:
     kubernetes:
       config:
+        reload:
+          enabled: false
+          monitoring-config-maps: true
         enabled: true
         sources:
           - name: ms-prd-cdto-aviso-cobro-bdg
