@@ -13,6 +13,7 @@ spring:
         enabled: true
         sources:
           - name: ms-prd-cdto-aviso-cobro-bdg-1.0
+          - name: context-shared
 
 management:
   endpoint:
