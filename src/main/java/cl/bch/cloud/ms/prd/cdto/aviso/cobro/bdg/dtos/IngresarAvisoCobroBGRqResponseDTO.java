@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
-public class IngresarAvisoCobroBGRqDTO {
+public class IngresarAvisoCobroBGRqResponseDTO {
     private RetornoDTO retorno;
     private DetalleDTO detalle;
     private CreditoDTO credito;

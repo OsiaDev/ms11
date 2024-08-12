@@ -28,14 +28,14 @@ public final class OutputResponseMapper {
         return response;
     }
 
-    private static IngresarAvisoCobroBGRqDTO mapResponse(
+    private static IngresarAvisoCobroBGRqResponseDTO mapResponse(
             String estadoFlujo,
             CREATEMANUALROLLOVERFSFSRES rolloverResponse,
             IngresoAvisoCobroBGRequestDTO request,
             List<DescripcionAlertaDTO> alertas,
             List<DescripcionAlertaDTO> errores
     ) {
-        IngresarAvisoCobroBGRqDTO avisoCobroBG = new IngresarAvisoCobroBGRqDTO();
+        IngresarAvisoCobroBGRqResponseDTO avisoCobroBG = new IngresarAvisoCobroBGRqResponseDTO();
         RetornoDTO retornoDTO = new RetornoDTO();
         if (OK.equals(estadoFlujo)) {
             retornoDTO.setCodigoRespuesta("00");
@@ -50,9 +50,9 @@ public final class OutputResponseMapper {
             ManualRolloverFullType dataRollover = rolloverResponse.getFCUBSBODY().getAccountMasterFull();
 
             DetalleDTO detalleDTO = new DetalleDTO();
-            detalleDTO.setFechaAvisoCobro(request.getBoleta().getFechaAvisoCobro());
-            detalleDTO.setMontoSolicitudCobro(request.getBoleta().getMontoSolicitudCobro());
-            detalleDTO.setDescripcionSolicitud(request.getBoleta().getDescripcionSolicitud());
+            detalleDTO.setFechaAvisoCobro(request.getIngresarAvisoCobroBGRq().getBoleta().getFechaAvisoCobro());
+            detalleDTO.setMontoSolicitudCobro(request.getIngresarAvisoCobroBGRq().getBoleta().getMontoSolicitudCobro());
+            detalleDTO.setDescripcionSolicitud(request.getIngresarAvisoCobroBGRq().getBoleta().getDescripcionSolicitud());
             detalleDTO.setFechaContable(obtenerDiaHabil(LocalDate.now()));
             detalleDTO.setFechaVencimientoBG(Converters.xMLGregorianCalendarToString(dataRollover.getEXPECTEDCLOSUREDATE()));
             detalleDTO.setNombreBeneficiario(dataRollover.getCUSTNAME());
@@ -66,8 +66,8 @@ public final class OutputResponseMapper {
             detalleDTO.setFechaVencimientoExtendida(Converters.xMLGregorianCalendarToString(dataRollover.getMATDT()));
             avisoCobroBG.setDetalle(detalleDTO);
 
-            avisoCobroBG.setCredito(request.getCredito());
-            avisoCobroBG.setComponenteCuotas(request.getCredito().getComponenteCuotas());
+            avisoCobroBG.setCredito(request.getIngresarAvisoCobroBGRq().getCredito());
+            avisoCobroBG.setComponenteCuotas(request.getIngresarAvisoCobroBGRq().getCredito().getComponenteCuotas());
         }
 
         ListaAdvertenciasDTO listaAdvertenciasDTO = new ListaAdvertenciasDTO();

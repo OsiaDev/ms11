@@ -32,7 +32,7 @@ public class CoreSoapClientConfiguration {
     private static final Logger LOGGER = LoggerFactory.getLogger(CoreSoapClientConfiguration.class);
     private final Environment env;
 
-    @Value("${properties.flujo14.config.url}}")
+    @Value("${properties.flujo14.config.url}")
     private String urlFlujo14;
 
     @Value("${properties.soap.config.timeout}")

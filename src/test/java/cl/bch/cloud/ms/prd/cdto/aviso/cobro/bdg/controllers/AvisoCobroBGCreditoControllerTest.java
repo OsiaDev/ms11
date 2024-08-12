@@ -24,7 +24,6 @@ import javax.xml.datatype.DatatypeConfigurationException;
 import java.text.ParseException;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 @RunWith(SpringJUnit4ClassRunner.class)
@@ -60,13 +59,16 @@ public class AvisoCobroBGCreditoControllerTest {
         headers.setNumeroSucursal("004");
         headers.setPrioridad("0");
 
+        IngresarAvisoCobroBGRqRequestDTO ingresarAvisoCobroBGRqRequestDTO = new IngresarAvisoCobroBGRqRequestDTO();
+        request.setIngresarAvisoCobroBGRq(ingresarAvisoCobroBGRqRequestDTO);
+
         // Inicializar request
         BoletaDTO boleta = new BoletaDTO();
         boleta.setDescripcionSolicitud("Cliente instruye por carta proceder al cobro de la BDG N504415-6 uf.5104,52 con abono a cta.cte.000-18400-04");
         boleta.setNumeroBG("00038201985044156");
         boleta.setFechaAvisoCobro("2023-05-12");
         boleta.setMontoSolicitudCobro("5104.52");
-        request.setBoleta(boleta);
+        request.getIngresarAvisoCobroBGRq().setBoleta(boleta);
 
         CreditoDTO credito = new CreditoDTO();
         credito.setNumeroCredito("000001");
@@ -81,7 +83,7 @@ public class AvisoCobroBGCreditoControllerTest {
         componenteCuotas.setFrecuencia("1");
         componenteCuotas.setPeriodicidad("M");
         credito.setComponenteCuotas(componenteCuotas);
-        request.setCredito(credito);
+        request.getIngresarAvisoCobroBGRq().setCredito(credito);
 
         // llamada webservice createGuaranteeClaim
         when(service.consultarAvisoCobroBGCredito(request, headers)).thenReturn(this.consultarAvisoCobroBGCreditoResOK());
@@ -92,7 +94,7 @@ public class AvisoCobroBGCreditoControllerTest {
 
     private IngresoAvisoCobroBGResponseDTO consultarAvisoCobroBGCreditoResOK() {
         IngresoAvisoCobroBGResponseDTO response = new IngresoAvisoCobroBGResponseDTO();
-        IngresarAvisoCobroBGRqDTO ingresarAvisoCobroBGRqDTO = new IngresarAvisoCobroBGRqDTO();
+        IngresarAvisoCobroBGRqResponseDTO ingresarAvisoCobroBGRqDTO = new IngresarAvisoCobroBGRqResponseDTO();
         RetornoDTO retorno = new RetornoDTO();
         retorno.setCodigoRespuesta("01");
         retorno.setGlosaRespuesta("EXITO");

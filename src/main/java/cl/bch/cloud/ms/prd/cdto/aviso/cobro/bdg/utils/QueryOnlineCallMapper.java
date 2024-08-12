@@ -38,10 +38,10 @@ public final class QueryOnlineCallMapper {
                 factory.createQUERYONLINECALCIOFSREQFCUBSBODY();
         final OnlineCalcQueryIOType queryType = factory.createOnlineCalcQueryIOType();
         bodyCore.setQUERYONLINECALCIO(queryType);
-        queryType.setALTACCNO(request.getCredito().getNumeroCredito());
-        queryType.setVALDT(DateUtils.parseToXMLDate(request.getCredito().getFechaOperacion(),
+        queryType.setALTACCNO(request.getIngresarAvisoCobroBGRq().getCredito().getNumeroCredito());
+        queryType.setVALDT(DateUtils.parseToXMLDate(request.getIngresarAvisoCobroBGRq().getCredito().getFechaOperacion(),
                 DateUtils.FORMAT_YEAR_MONTH_DAY_DASH));
-        queryType.setLIMITDT(DateUtils.parseToXMLDate(request.getCredito().getFechaVencimientoOriginal(),
+        queryType.setLIMITDT(DateUtils.parseToXMLDate(request.getIngresarAvisoCobroBGRq().getCredito().getFechaVencimientoOriginal(),
                 DateUtils.FORMAT_YEAR_MONTH_DAY_DASH));
         queryType.setPREPMNTFLG(PREPMNTFLG);
         return bodyCore;

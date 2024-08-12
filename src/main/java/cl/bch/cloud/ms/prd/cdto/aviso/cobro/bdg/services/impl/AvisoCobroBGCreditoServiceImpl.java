@@ -116,12 +116,13 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
             List<DescripcionAlertaDTO> alertas,
             List<DescripcionAlertaDTO> errores
     ) throws DatatypeConfigurationException, ParseException {
-        LOGGER.info("Llamada OBTFLCService");
+        LOGGER.info("Init validarAvisoCobro");
         estados.put(ESTADO_CREATE_GUARANTEE_CLAIM, RESULTADO_ESTADO_NO_OK);
         estados.put(ESTADO_QUERY_TRANSACTIONS_STAT, RESULTADO_ESTADO_NO_OK);
         //1-. Se llama a servicio createGuaranteeClaim
         CREATEGUARANTEECLAIMFSFSREQ createGuaranteeClaimRequest =
                 CreateGuaranteeClaimMapper.output(request, headers);
+        LOGGER.info("Llamada OBTFLCService metodo createGuaranteeClaim");
         CREATEGUARANTEECLAIMFSFSRES createGuaranteeClaimResponse =
                 this.gateway.createGuaranteeClaimMessage(createGuaranteeClaimRequest);
 
@@ -147,6 +148,7 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
         }
         if (OK.equals(estados.get(ESTADO_CREATE_GUARANTEE_CLAIM))) {
             //2-. Se llama a servicio queryTransactionStat
+            LOGGER.info("Llamada OBTFLCService metodo queryTransactionStat");
             QUERYTRANSACTIONSTATIOFSREQ queryTransactionStatRequest =
                     QueryTransactionsStatMapper.output(request, headers);
             queryTransactionStatResponse =
@@ -160,9 +162,11 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
             LOGGER.info("queryTransactionStatResponse ==> {}", queryTransactionStatResponse);
             if (queryTransactionStatError != null)
             {
+                LOGGER.info("queryTransactionStat ERROR");
                 estados.put(ESTADO_QUERY_TRANSACTIONS_STAT, RESULTADO_ESTADO_ERROR);
             } else
             {
+                LOGGER.info("queryTransactionStat OK");
                 estados.put(ESTADO_QUERY_TRANSACTIONS_STAT, OK);
             }
         }
@@ -186,6 +190,7 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
                 headers,
                 headers.getUsuario()
         );
+        LOGGER.info("Llamada FCUBSCLService metodo queryOnlineCalc");
         QUERYONLINECALCIOFSRES queryonlinecalciofsres = this.gateway.queryOnlineCalcMessage(requestCore);
 
         Alerts.setAdvertenciasFCUBSCL(alertas, queryonlinecalciofsres.getFCUBSBODY().getFCUBSWARNINGRESP(), QUERY_ONLINE_CALC);
@@ -195,9 +200,11 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
                 .getFCUBSBODY().getFCUBSERRORRESP());
         if (queryOnlineCalcError != null)
         {
+            LOGGER.info("queryOnlineCalc ERROR");
             estados.put(ESTADO_QUERY_ONLINE_CALC, RESULTADO_ESTADO_ERROR);
         } else
         {
+            LOGGER.info("queryOnlineCalc OK");
             estados.put(ESTADO_QUERY_ONLINE_CALC, OK);
         }
         CREATEMANUALROLLOVERFSFSRES createManualRolloverFSFSRes = null;
@@ -205,6 +212,7 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
             try
             {
                 //2-. llamada a uploadClRolloverChannel
+                LOGGER.info("Llamada FCUBSCLService metodo createManualRollover");
                 CREATEMANUALROLLOVERFSFSREQ  createManualRolloverFSFSReq =
                         UploadCLRolloverMapper.output(queryonlinecalciofsres, request, headers);
                 createManualRolloverFSFSRes =
@@ -213,11 +221,12 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
                 Alerts.setAdvertenciasFCUBSCL(alertas, createManualRolloverFSFSRes.getFCUBSBODY().getFCUBSWARNINGRESP(), CREATE_MANUAL_ROLLOVER);
                 Alerts.setErroresFCUBSCL(errores, createManualRolloverFSFSRes.getFCUBSBODY().getFCUBSERRORRESP(), CREATE_MANUAL_ROLLOVER);
 
-                estados.put(ESTADO_UPLOAD_CL_ROLLOVER, OK);
                 ERRORDETAILSType uploadRolloverError = hasError(createManualRolloverFSFSRes
                         .getFCUBSBODY().getFCUBSERRORRESP());
+                estados.put(ESTADO_UPLOAD_CL_ROLLOVER, OK);
                 if (uploadRolloverError != null)
                 {
+                    LOGGER.info("createManualRollover ERROR");
                     estados.put(ESTADO_UPLOAD_CL_ROLLOVER, RESULTADO_ESTADO_ERROR);
                     DescripcionAlertaDTO error = new DescripcionAlertaDTO();
                     error.setCodigo(uploadRolloverError.getECODE());
@@ -285,6 +294,7 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
         {
             //3-. llamado QueryTxnStatusIOS
             QUERYTXNSTATUSIOFSREQ queryTxnStatusIOFSReq = QueryTxnStatusMapper.output(request, headers);
+            LOGGER.info("Llamada FCUBSCLService metodo queryTxnStatus");
             QUERYTXNSTATUSIOFSRES querytxnstatusiofsres =
                     this.gateway.queryTxnStatusMessage(queryTxnStatusIOFSReq);
 
@@ -314,6 +324,7 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
             HashMap<String, String> estados,
             String branchCode
     ) throws DatatypeConfigurationException, ParseException {
+        LOGGER.info("Llamada FCUBSCLService metodo reverseAccount");
         REVERSEACCOUNTFSFSREQ reverseAccountFSFSReq =
                 RequestReverseAccountCoreMapper.output(headers, branchCode);
         REVERSEACCOUNTFSFSRES responseReversarCore = this.gateway.reverseAccountMessage(reverseAccountFSFSReq);
@@ -338,6 +349,7 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
             List<DescripcionAlertaDTO> alertas,
             List<DescripcionAlertaDTO> errores
     ) {
+        LOGGER.info("Llamada OBTFLCService metodo reverseBGTransaction");
         REVERSEBGTRANSACTIONFSFSREQ reverseBGTransactionReq = ReverseBGTransactionMapper.output(headers);
         REVERSEBGTRANSACTIONFSFSRES reverseBGTransactionRes =
                 this.gateway.reverseBGTransactionMessage(reverseBGTransactionReq);

@@ -14,14 +14,14 @@ import lombok.*;
 @XmlAccessorType(XmlAccessType.FIELD)
 public class ComponenteCuotasDTO {
     @XmlElement(name = "numeroCuotas")
-    @NotNull
+    @NotNull(message = "el parametro numeroCuotas no puede ser nulo")
     private String numeroCuotas;
 
     @XmlElement(name = "frecuencia")
-    @NotNull
+    @NotNull(message = "el parametro frecuencia no puede ser nulo")
     private String frecuencia;
 
     @XmlElement(name = "periodicidad")
-    @NotNull
+    @NotNull(message = "el parametro periodicidad no puede ser nulo")
     private String periodicidad;
 }

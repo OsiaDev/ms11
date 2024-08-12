@@ -8,5 +8,5 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Data
 public class IngresoAvisoCobroBGResponseDTO {
-    private IngresarAvisoCobroBGRqDTO ingresarAvisoCobroBGRq;
+    private IngresarAvisoCobroBGRqResponseDTO ingresarAvisoCobroBGRq;
 }

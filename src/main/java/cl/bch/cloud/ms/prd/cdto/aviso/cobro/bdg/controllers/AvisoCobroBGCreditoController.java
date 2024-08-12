@@ -7,6 +7,7 @@ import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.services.AvisoCobroBGCreditoServ
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import javax.xml.datatype.DatatypeConfigurationException;
@@ -37,7 +38,7 @@ public class AvisoCobroBGCreditoController {
     @PostMapping("/aviso/cobro-bdg")
     public IngresoAvisoCobroBGResponseDTO consultaAvisoCobroBGCredito(
             RequestHeaderDTO headers,
-            @RequestBody IngresoAvisoCobroBGRequestDTO request
+            @Valid @RequestBody IngresoAvisoCobroBGRequestDTO request
     ) throws DatatypeConfigurationException, ParseException {
         return this.service.consultarAvisoCobroBGCredito(request, headers);
     }

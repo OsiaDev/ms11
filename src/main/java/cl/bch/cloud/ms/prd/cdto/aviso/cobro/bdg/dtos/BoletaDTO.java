@@ -14,19 +14,19 @@ import lombok.*;
 @XmlAccessorType(XmlAccessType.FIELD)
 public class BoletaDTO {
     @XmlElement(name = "fechaAvisoCobro")
-    @NotNull
+    @NotNull(message = "el parametro fechaAvisoCobro no puede ser nulo")
     private String fechaAvisoCobro;
 
     @XmlElement(name = "montoSolicitudCobro")
-    @NotNull
+    @NotNull(message = "el parametro montoSolicitudCobro no puede ser nulo")
     private String montoSolicitudCobro;
 
     @XmlElement(name = "descripcionSolicitud")
-    @NotNull
+    @NotNull(message = "el parametro descripcionSolicitud no puede ser nulo")
     private String descripcionSolicitud;
 
     @XmlElement(name = "numeroBG")
-    @NotNull
+    @NotNull(message = "el parametro numeroBG no puede ser nulo")
     private String numeroBG;
 }
 
