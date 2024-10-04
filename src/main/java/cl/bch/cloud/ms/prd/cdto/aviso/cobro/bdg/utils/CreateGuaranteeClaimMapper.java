@@ -48,13 +48,11 @@ public final class CreateGuaranteeClaimMapper {
                 headers.getIdCanal(),
                 headers.getIdTransaccionNegocio()
         );
-        typeHeader.setBRANCH("290");
+        typeHeader.setSOURCE(headers.getIdCanal());
+        typeHeader.setBRANCH(headers.getNumeroSucursal());
         typeHeader.setMODULEID("LC");
         typeHeader.setOPERATION(HEADER_OPERATION);
         typeHeader.setDESTINATION(headers.getIdCanal());
-        typeHeader.setFUNCTIONID("LCDGCLM");
-        typeHeader.setACTION("NEW");
-        typeHeader.setMSGSTAT(MsgStatType.SUCCESS);
         final FCUBSHEADERType.ADDL.PARAM param = new FCUBSHEADERType.ADDL.PARAM();
         final FCUBSHEADERType.ADDL addl = new FCUBSHEADERType.ADDL();
         param.setNAME("SMS_ID");
