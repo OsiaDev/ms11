@@ -46,18 +46,17 @@ public class AvisoCobroBGCreditoControllerTest {
     @Test
     public void testConsultarAvisoCobroBGCreditoOK() throws DatatypeConfigurationException, ParseException {
         IngresoAvisoCobroBGRequestDTO request = new IngresoAvisoCobroBGRequestDTO();
-        RequestHeaderDTO headers = new RequestHeaderDTO();
-
         // Inicializar header
-        headers.setUsuario("mdw");
-        headers.setPathService("mdw");
-        headers.setIdTransaccionNegocio("mdw_1258_m1113154213");
-        headers.setIdCanal("testCanal");
-        headers.setInternalCode("MIDDLEWARE");
-        headers.setFechaHora("2020-10-02T21:40:00.516-03:00");
-        headers.setIdCanal("PCOMERCIAL");
-        headers.setNumeroSucursal("004");
-        headers.setPrioridad("0");
+        RequestHeaderDTO headers = RequestHeaderDTO.builder()
+                .usuario("mdw")
+                .pathService("mdw")
+                .idTransaccionNegocio("mdw_1258_m1113154213")
+                .internalCode("MIDDLEWARE")
+                .fechaHora("2020-10-02T21:40:00.516-03:00")
+                .idCanal("testCanal")
+                .numeroSucursal("004")
+                .prioridad("0")
+                .build();
 
         IngresarAvisoCobroBGRqRequestDTO ingresarAvisoCobroBGRqRequestDTO = new IngresarAvisoCobroBGRqRequestDTO();
         request.setIngresarAvisoCobroBGRq(ingresarAvisoCobroBGRqRequestDTO);
@@ -88,7 +87,17 @@ public class AvisoCobroBGCreditoControllerTest {
         // llamada webservice createGuaranteeClaim
         when(service.consultarAvisoCobroBGCredito(request, headers)).thenReturn(this.consultarAvisoCobroBGCreditoResOK());
 
-        IngresoAvisoCobroBGResponseDTO response = controller.consultaAvisoCobroBGCredito(headers, request);
+        IngresoAvisoCobroBGResponseDTO response = controller.consultaAvisoCobroBGCredito(
+                "mdw",
+                "mdw",
+                "mdw_1258_m1113154213",
+                "MIDDLEWARE",
+                "2020-10-02T21:40:00.516-03:00",
+                "testCanal",
+                "004",
+                "0",
+                request
+        );
         assertNotNull(response);
     }
 

@@ -73,6 +73,7 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
         HashMap<String, String> estados = new HashMap<>();
         estados.put(ESTADO_FLUJO_COMPLETO, RESULTADO_ESTADO_NO_OK);
         estados.put("IngresoAvisoCobroBG", "");
+
         validarAvisoCobro(request, headers, estados, alertas, errores);
         if (LOGGER.isInfoEnabled() || LOGGER.isDebugEnabled()) {
             LOGGER.info("ESTADO resultadoCreateGuaranteeClaim ===> [{}]", estados.get(ESTADO_CREATE_GUARANTEE_CLAIM));
@@ -329,7 +330,6 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
                 RequestReverseAccountCoreMapper.output(headers, branchCode);
         REVERSEACCOUNTFSFSRES responseReversarCore = this.gateway.reverseAccountMessage(reverseAccountFSFSReq);
 
-        Alerts.setAdvertenciasFCUBSCL(alertas, responseReversarCore.getFCUBSBODY().getFCUBSWARNINGRESP(), REVERSE_ACCOUNT);
         Alerts.setErroresFCUBSCL(errores, responseReversarCore.getFCUBSBODY().getFCUBSERRORRESP(), REVERSE_ACCOUNT);
 
         ERRORDETAILSType reversePaymentError = hasError(responseReversarCore.getFCUBSBODY().getFCUBSERRORRESP());
