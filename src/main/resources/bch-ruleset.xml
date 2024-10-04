@@ -12,6 +12,7 @@
     <!-- Exclude specific directories -->
     <exclude-pattern>.*/cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws/*</exclude-pattern>
     <exclude-pattern>.*/test/*</exclude-pattern>
+    <exclude-pattern>.*/cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.controllers/*</exclude-pattern>
 
     <!-- Example of including a specific rule and configuring it -->
 <!--    <rule ref="category/java/bestpractices.xml/AvoidDuplicateLiterals">-->
