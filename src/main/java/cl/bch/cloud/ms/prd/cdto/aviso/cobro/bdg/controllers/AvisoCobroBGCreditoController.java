@@ -37,6 +37,7 @@ public class AvisoCobroBGCreditoController {
             @ApiImplicitParam(name = "numeroSucursal", value = "Número de Sucursal", required = false, paramType = HEADER, dataTypeClass = String.class),
             @ApiImplicitParam(name = "prioridad", value = "Prioridad", required = false, paramType = HEADER, dataTypeClass = String.class)
     })
+    @SuppressWarnings("PMD.UseObjectForClearerAPI")
     @ApiOperation("Retorna la consulta de un aviso de transaccion")
     @PostMapping("/aviso/cobro-bdg")
     public IngresoAvisoCobroBGResponseDTO consultaAvisoCobroBGCredito(
