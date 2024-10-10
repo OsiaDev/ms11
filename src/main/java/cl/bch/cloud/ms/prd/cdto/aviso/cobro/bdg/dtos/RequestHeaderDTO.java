@@ -1,8 +1,5 @@
 package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos;
 
-import jakarta.xml.bind.annotation.XmlAccessType;
-import jakarta.xml.bind.annotation.XmlAccessorType;
-import jakarta.xml.bind.annotation.XmlElement;
 import lombok.*;
 
 @Getter
@@ -14,8 +11,8 @@ import lombok.*;
 public class RequestHeaderDTO {
     private String usuario;
     private String pathService;
-    private String internalCode;
     private String idTransaccionNegocio;
+    private String internalCode;
     private String fechaHora;
     private String idCanal;
     private String numeroSucursal;

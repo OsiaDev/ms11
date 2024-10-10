@@ -36,14 +36,13 @@ public final class ReverseBGTransactionMapper {
         final FCUBSHEADERType typeHeader = new FCUBSHEADERType();
         OBTLFCDefaultHeaders.setDefaultHeaders(
                 typeHeader,
-                headers.getIdCanal(),
-                headers.getIdTransaccionNegocio()
+                headers.getIdCanal()
         );
         typeHeader.setBRANCH("000");
         typeHeader.setMODULEID("LC");
         typeHeader.setOPERATION(HEADER_OPERATION);
         typeHeader.setDESTINATION(headers.getIdCanal());
-        typeHeader.setMSGSTAT(MsgStatType.SUCCESS);
+        typeHeader.setMSGID(headers.getIdTransaccionNegocio().concat("RVBG"));
         final FCUBSHEADERType.ADDL.PARAM param = new FCUBSHEADERType.ADDL.PARAM();
         final FCUBSHEADERType.ADDL addl = new FCUBSHEADERType.ADDL();
         addl.getPARAM().add(param);
