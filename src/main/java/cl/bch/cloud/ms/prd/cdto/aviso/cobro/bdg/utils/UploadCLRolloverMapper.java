@@ -245,6 +245,7 @@ public final class UploadCLRolloverMapper {
         );
         typeHeader.setENTITY("ENTITY_ID1");
         typeHeader.setMODULEID("CL");
+        typeHeader.setMSGID(headers.getIdTransaccionNegocio().concat("UPCLROLL"));
         return typeHeader;
     }
 }

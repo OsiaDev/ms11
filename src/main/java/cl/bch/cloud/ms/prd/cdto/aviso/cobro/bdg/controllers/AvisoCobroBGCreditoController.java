@@ -49,8 +49,8 @@ public class AvisoCobroBGCreditoController {
             @RequestHeader(value = "idCanal") String idCanal,
             @RequestHeader(value = "numeroSucursal", required = false) String numeroSucursal,
             @RequestHeader(value = "prioridad", required = false) String prioridad,
-            @Valid @RequestBody IngresoAvisoCobroBGRequestDTO request
-    ) throws DatatypeConfigurationException, ParseException {
+            @Valid @RequestBody IngresoAvisoCobroBGRequestDTO request)
+            throws DatatypeConfigurationException, ParseException {
         RequestHeaderDTO headers = RequestHeaderDTO.builder()
                 .usuario(usuario)
                 .pathService(pathService)
@@ -61,7 +61,6 @@ public class AvisoCobroBGCreditoController {
                 .numeroSucursal(numeroSucursal)
                 .prioridad(prioridad)
                 .build();
-
         LOGGER.info("HEADERS REQUEST ===> [{}]", headers.toString());
 
         return this.service.consultarAvisoCobroBGCredito(request, headers);

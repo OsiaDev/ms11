@@ -45,14 +45,14 @@ public final class CreateGuaranteeClaimMapper {
         final FCUBSHEADERType typeHeader = new FCUBSHEADERType();
         OBTLFCDefaultHeaders.setDefaultHeaders(
                 typeHeader,
-                headers.getIdCanal(),
-                headers.getIdTransaccionNegocio()
+                headers.getIdCanal()
         );
         typeHeader.setSOURCE(headers.getIdCanal());
         typeHeader.setBRANCH(headers.getNumeroSucursal());
         typeHeader.setMODULEID("LC");
         typeHeader.setOPERATION(HEADER_OPERATION);
         typeHeader.setDESTINATION(headers.getIdCanal());
+        typeHeader.setMSGID(headers.getIdTransaccionNegocio());
         final FCUBSHEADERType.ADDL.PARAM param = new FCUBSHEADERType.ADDL.PARAM();
         final FCUBSHEADERType.ADDL addl = new FCUBSHEADERType.ADDL();
         param.setNAME("SMS_ID");

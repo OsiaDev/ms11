@@ -42,11 +42,11 @@ public final class QueryTransactionsStatMapper {
         final FCUBSHEADERType typeHeader = new FCUBSHEADERType();
         OBTLFCDefaultHeaders.setDefaultHeaders(
                 typeHeader,
-                headers.getIdCanal(),
-                headers.getIdTransaccionNegocio()
+                headers.getIdCanal()
         );
         typeHeader.setBRANCH("038");
         typeHeader.setOPERATION(HEADER_OPERATION);
+        typeHeader.setMSGID(headers.getIdTransaccionNegocio().concat("QTSTAT"));
         final FCUBSHEADERType.ADDL.PARAM param = new FCUBSHEADERType.ADDL.PARAM();
         final FCUBSHEADERType.ADDL addl = new FCUBSHEADERType.ADDL();
         param.setNAME("SMS_ID");
