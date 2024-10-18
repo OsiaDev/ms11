@@ -82,7 +82,7 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
             LOGGER.info("ESTADO resultadoQueryTransactionStat ===> [{}]", estados.get(ESTADO_QUERY_TRANSACTIONS_STAT));
         }
         if (OK.equals(estados.get(ESTADO_CREATE_GUARANTEE_CLAIM)) && OK.equals(estados.get(ESTADO_QUERY_TRANSACTIONS_STAT))) {
-            final String branchCode = this.getBranchByTransactionID(headers.getIdTransaccionNegocio());
+            final String branchCode = this.getBranchByTransactionID(request.getIngresarAvisoCobroBGRq().getCredito().getNumeroCredito());
             LOGGER.info("Codigo id transaccion ==> {}", branchCode);
             if (branchCode != null) {
                 LOGGER.info("Flujo 14.7");
