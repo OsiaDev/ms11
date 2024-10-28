@@ -219,7 +219,7 @@ public final class UploadCLRolloverMapper {
                 getClcomponlinecalcIntPenal(queryOnlineCalcResponse.getFCUBSBODY().getQUERYONLINECALCFull());
 
         if (intPenalResponse.isPresent()) {
-            rollComponents1.setCOMPONENTNAME("INT_PENAL");
+            rollComponents1.setCOMPONENTNAME(INT_PENAL);
             rollComponents1.setLIQDTNAMT(onlinecalcdet.get().getAMTDUE());
         }
 
@@ -303,29 +303,26 @@ public final class UploadCLRolloverMapper {
 
     private static Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> getClcomponlinecalc(
             OnlineCalcFullType response) {
-        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> onlinecalcdet = response.getONLINECALCDET()
+        return response.getONLINECALCDET()
                 .getCLCOMPONLINECALC()
                 .stream()
                 .filter(p -> "PRINCIPAL".equalsIgnoreCase(p.getCOMPNAME())).findFirst();
-        return onlinecalcdet;
     }
 
     private static Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> getClcomponlinecalcIntPenal(
             OnlineCalcFullType response) {
-        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> onlinecalcdet = response.getONLINECALCDET()
+        return response.getONLINECALCDET()
                 .getCLCOMPONLINECALC()
                 .stream()
-                .filter(p -> "INT_PENAL".equalsIgnoreCase(p.getCOMPNAME())).findFirst();
-        return onlinecalcdet;
+                .filter(p -> INT_PENAL.equalsIgnoreCase(p.getCOMPNAME())).findFirst();
     }
 
     private static Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> getClcomponlinecalcMainInt(
             OnlineCalcFullType response) {
-        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> onlinecalcdet = response.getONLINECALCDET()
+        return response.getONLINECALCDET()
                 .getCLCOMPONLINECALC()
                 .stream()
                 .filter(p -> MAINT_INT.equalsIgnoreCase(p.getCOMPNAME())).findFirst();
-        return onlinecalcdet;
     }
 
     private static BigDecimal getAMTSETTLCLP(List<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> list) {
@@ -334,12 +331,12 @@ public final class UploadCLRolloverMapper {
         BigDecimal mat_amtdue = BigDecimal.ZERO;
         BigDecimal mat_amtvodue = BigDecimal.ZERO;
         Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> clcomponlinecalc = list.stream()
-                .filter(p -> "INT_PENAL".equalsIgnoreCase(p.getCOMPNAME())).findFirst();
+                .filter(p -> INT_PENAL.equalsIgnoreCase(p.getCOMPNAME())).findFirst();
         if (clcomponlinecalc.isPresent()) {
             int_amtdue = clcomponlinecalc.get().getAMTDUE();
         }
         Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> clcomponlinecalc2 = list.stream()
-                .filter(p -> "MAIN_INT".equalsIgnoreCase(p.getCOMPNAME())).findFirst();
+                .filter(p -> MAINT_INT.equalsIgnoreCase(p.getCOMPNAME())).findFirst();
         if (clcomponlinecalc2.isPresent()) {
             mat_amtdue = clcomponlinecalc2.get().getAMTDUE();
             mat_amtvodue = clcomponlinecalc2.get().getAMTOVDUE();
@@ -355,12 +352,12 @@ public final class UploadCLRolloverMapper {
         BigDecimal mat_amtdue = BigDecimal.ZERO;
         BigDecimal mat_amtvodue = BigDecimal.ZERO;
         Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> clcomponlinecalc = list.stream()
-                .filter(p -> "INT_PENAL".equalsIgnoreCase(p.getCOMPNAME())).findFirst();
+                .filter(p -> INT_PENAL.equalsIgnoreCase(p.getCOMPNAME())).findFirst();
         if (clcomponlinecalc.isPresent()) {
             int_amtdue = clcomponlinecalc.get().getAMTLCY();
         }
         Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> clcomponlinecalc2 = list.stream()
-                .filter(p -> "MAIN_INT".equalsIgnoreCase(p.getCOMPNAME())).findFirst();
+                .filter(p -> MAINT_INT.equalsIgnoreCase(p.getCOMPNAME())).findFirst();
         if (clcomponlinecalc2.isPresent()) {
             mat_amtdue = clcomponlinecalc2.get().getAMTDUE();
             mat_amtvodue = clcomponlinecalc2.get().getAMTOVDUE();
