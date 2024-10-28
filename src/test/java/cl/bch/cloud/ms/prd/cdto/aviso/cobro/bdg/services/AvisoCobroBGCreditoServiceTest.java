@@ -117,7 +117,7 @@ public class AvisoCobroBGCreditoServiceTest {
 		// Llamada flujo 14 post venta
 		when(msFlujoTrxID.getIsFlujoPostventa(any())).thenReturn(this.flowAccount14Response());
 		// llamada webservice queryOnlineCall
-		when(gateway.queryOnlineCalcMessage(any())).thenReturn(this.queryonlinecalciofsresOK());
+		when(gateway.queryOnlineCalcMessage(any())).thenReturn(this.queryonlinecalciofsresOKV2());
 		// llamada webservoce createManualRollover
 		when(gateway.uploadClRolloverMessage(any())).thenReturn(this.createManualRolloverFsFsResOK());
 
@@ -646,7 +646,7 @@ public class AvisoCobroBGCreditoServiceTest {
 		// Llamada flujo 14 post venta
 		when(msFlujoTrxID.getIsFlujoPostventa(any())).thenReturn(this.flowAccount14Response());
 		// llamada webservice queryOnlineCall
-		when(gateway.queryOnlineCalcMessage(any())).thenReturn(this.queryonlinecalciofsresOK());
+		when(gateway.queryOnlineCalcMessage(any())).thenReturn(this.queryonlinecalciofsresOKV3());
 		// llamada webservoce createManualRollover TIMEOUT
 		doThrow(new WebServiceIOException("Timeout", new SocketTimeoutException("Timeout"))).when(gateway).uploadClRolloverMessage(any());
 		// llamada webservice queryTxnStatus TIMEOUT
@@ -1239,7 +1239,7 @@ public class AvisoCobroBGCreditoServiceTest {
 		OnlineCalcFullType.ONLINECALCDET onlineCalcFullType = new OnlineCalcFullType.ONLINECALCDET();
 		onlineCalcFullType.setCUSTID("10000007");
 		onlineCalcFullType.setCUSTNAME("Valenzuela Marin Sofia Alicia");
-		onlineCalcFullType.setPRD("9250");
+		onlineCalcFullType.setPRD("9206");
 		onlineCalcFullType.setCCY("CLP");
 		onlineCalcFullType.setVALDT(this.stringToGregorianCalendar("2022-07-06"));
 		onlineCalcFullType.setLIMITDT(this.stringToGregorianCalendar("2022-11-07"));
@@ -1274,6 +1274,198 @@ public class AvisoCobroBGCreditoServiceTest {
 		OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC clcomponlinecalc2 =
 				new OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC();
 		clcomponlinecalc2.setCOMPNAME("INT_PENAL");
+		clcomponlinecalc2.setCOMPTYPE("H");
+		clcomponlinecalc2.setCCY("CLP");
+		clcomponlinecalc2.setAMTDUE(BigDecimal.ZERO);
+		clcomponlinecalc2.setAMTLCY(BigDecimal.ZERO);
+		clcomponlinecalc2.setAMTOVDUE(BigDecimal.ZERO);
+		clcomponlinecalc2.setADJDUE(BigDecimal.ZERO);
+		clcomponlinecalc2.setAMTNOTDUE(BigDecimal.ZERO);
+		clcomponlinecalc2.setAMTREADJUSTED(BigDecimal.ZERO);
+		clcomponlinecalc2.setAMTOVDUELCY(BigDecimal.ZERO);
+		clcomponlinecalc2.setADJDUELCY(BigDecimal.ZERO);
+		onlineCalcFullType.getCLCOMPONLINECALC().add(clcomponlinecalc2);
+		queryonlinecalcfulltype.setONLINECALCDET(onlineCalcFullType);
+		fcubsbody.setQUERYONLINECALCFull(queryonlinecalcfulltype);
+		queryonlinecalciofsres.setFCUBSBODY(fcubsbody);
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.WARNINGType warningType2 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.WARNINGType();
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.WARNINGDETAILSType warningdetailsType2 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.WARNINGDETAILSType();
+		warningdetailsType2.setWCODE("ST-SAVE-073");
+		warningdetailsType2.setWDESC("Successfully Retrieved");
+		warningType2.getWARNING().add(warningdetailsType2);
+		queryonlinecalciofsres.getFCUBSBODY().getFCUBSWARNINGRESP().add(warningType2);
+		return queryonlinecalciofsres;
+	}
+
+	private QUERYONLINECALCIOFSRES queryonlinecalciofsresOKV2 () throws DatatypeConfigurationException, ParseException {
+		QUERYONLINECALCIOFSRES queryonlinecalciofsres = new QUERYONLINECALCIOFSRES();
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType fcubsHeaderType2 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType();
+		fcubsHeaderType2.setSOURCE("PCOMERCIAL");
+		fcubsHeaderType2.setUBSCOMP(cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.UBSCOMPType.FCUBS);
+		fcubsHeaderType2.setMSGID("BTA202305120756166150668109729");
+		fcubsHeaderType2.setCORRELID("BTA202305120756166150668109729");
+		fcubsHeaderType2.setUSERID("ONLTHANOS");
+		fcubsHeaderType2.setENTITY("null");
+		fcubsHeaderType2.setBRANCH("290");
+		fcubsHeaderType2.setMODULEID("LC");
+		fcubsHeaderType2.setSERVICE("FCUBSCLService");
+		fcubsHeaderType2.setOPERATION("QueryOnlineCalc");
+		fcubsHeaderType2.setDESTINATION("PCOMERCIAL");
+		fcubsHeaderType2.setFUNCTIONID("CSDTRNST");
+		fcubsHeaderType2.setACTION("EXECUTEQUERY");
+		fcubsHeaderType2.setMSGSTAT(cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.MsgStatType.SUCCESS);
+		queryonlinecalciofsres.setFCUBSHEADER(fcubsHeaderType2);
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType.ADDL addl2 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType.ADDL();
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType.ADDL.PARAM param2 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType.ADDL.PARAM();
+		param2.setNAME("SMS_ID");
+		param2.setVALUE("tguerrerom");
+		fcubsHeaderType2.setADDL(addl2);
+		fcubsHeaderType2.getADDL().getPARAM().add(param2);
+		queryonlinecalciofsres.setFCUBSHEADER(fcubsHeaderType2);
+		QUERYONLINECALCIOFSRES.FCUBSBODY fcubsbody = new QUERYONLINECALCIOFSRES.FCUBSBODY();
+		OnlineCalcFullType queryonlinecalcfulltype = new OnlineCalcFullType();
+		queryonlinecalcfulltype.setACCNO("00492502172200217581");
+		queryonlinecalcfulltype.setBRN("004");
+		queryonlinecalcfulltype.setALTACCNO("00492502172200217581");
+		OnlineCalcFullType.ONLINECALCDET onlineCalcFullType = new OnlineCalcFullType.ONLINECALCDET();
+		onlineCalcFullType.setCUSTID("10000007");
+		onlineCalcFullType.setCUSTNAME("Valenzuela Marin Sofia Alicia");
+		onlineCalcFullType.setPRD("9207");
+		onlineCalcFullType.setCCY("CLF");
+		onlineCalcFullType.setVALDT(this.stringToGregorianCalendar("2022-07-06"));
+		onlineCalcFullType.setLIMITDT(this.stringToGregorianCalendar("2022-11-07"));
+		OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC clcomponlinecalc =
+				new OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC();
+		clcomponlinecalc.setCOMPNAME("MAIN_INT");
+		clcomponlinecalc.setCOMPTYPE("I");
+		clcomponlinecalc.setCCY("CLP");
+		clcomponlinecalc.setAMTDUE(BigDecimal.ZERO);
+		clcomponlinecalc.setAMTLCY(BigDecimal.ZERO);
+		clcomponlinecalc.setAMTOVDUE(BigDecimal.ZERO);
+		clcomponlinecalc.setADJDUE(BigDecimal.ZERO);
+		clcomponlinecalc.setAMTNOTDUE(BigDecimal.ZERO);
+		clcomponlinecalc.setAMTREADJUSTED(BigDecimal.ZERO);
+		clcomponlinecalc.setAMTOVDUELCY(BigDecimal.ZERO);
+		clcomponlinecalc.setADJDUELCY(BigDecimal.ZERO);
+		onlineCalcFullType.getCLCOMPONLINECALC().add(clcomponlinecalc);
+		OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC clcomponlinecalc1 =
+				new OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC();
+		clcomponlinecalc1.setCOMPNAME("PRINCIPAL");
+		clcomponlinecalc1.setCOMPTYPE("L");
+		clcomponlinecalc1.setCCY("CLP");
+		clcomponlinecalc1.setAMTDUE(BigDecimal.ZERO);
+		clcomponlinecalc1.setAMTLCY(BigDecimal.ZERO);
+		clcomponlinecalc1.setAMTOVDUE(BigDecimal.ZERO);
+		clcomponlinecalc1.setADJDUE(BigDecimal.ZERO);
+		clcomponlinecalc1.setAMTNOTDUE(BigDecimal.ZERO);
+		clcomponlinecalc1.setAMTREADJUSTED(BigDecimal.ZERO);
+		clcomponlinecalc1.setAMTOVDUELCY(BigDecimal.ZERO);
+		clcomponlinecalc1.setADJDUELCY(BigDecimal.ZERO);
+		onlineCalcFullType.getCLCOMPONLINECALC().add(clcomponlinecalc1);
+		OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC clcomponlinecalc2 =
+				new OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC();
+		clcomponlinecalc2.setCOMPNAME("INT_PENAL");
+		clcomponlinecalc2.setCOMPTYPE("H");
+		clcomponlinecalc2.setCCY("CLP");
+		clcomponlinecalc2.setAMTDUE(BigDecimal.ZERO);
+		clcomponlinecalc2.setAMTLCY(BigDecimal.ZERO);
+		clcomponlinecalc2.setAMTOVDUE(BigDecimal.ZERO);
+		clcomponlinecalc2.setADJDUE(BigDecimal.ZERO);
+		clcomponlinecalc2.setAMTNOTDUE(BigDecimal.ZERO);
+		clcomponlinecalc2.setAMTREADJUSTED(BigDecimal.ZERO);
+		clcomponlinecalc2.setAMTOVDUELCY(BigDecimal.ZERO);
+		clcomponlinecalc2.setADJDUELCY(BigDecimal.ZERO);
+		onlineCalcFullType.getCLCOMPONLINECALC().add(clcomponlinecalc2);
+		queryonlinecalcfulltype.setONLINECALCDET(onlineCalcFullType);
+		fcubsbody.setQUERYONLINECALCFull(queryonlinecalcfulltype);
+		queryonlinecalciofsres.setFCUBSBODY(fcubsbody);
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.WARNINGType warningType2 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.WARNINGType();
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.WARNINGDETAILSType warningdetailsType2 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.WARNINGDETAILSType();
+		warningdetailsType2.setWCODE("ST-SAVE-073");
+		warningdetailsType2.setWDESC("Successfully Retrieved");
+		warningType2.getWARNING().add(warningdetailsType2);
+		queryonlinecalciofsres.getFCUBSBODY().getFCUBSWARNINGRESP().add(warningType2);
+		return queryonlinecalciofsres;
+	}
+
+	private QUERYONLINECALCIOFSRES queryonlinecalciofsresOKV3 () throws DatatypeConfigurationException, ParseException {
+		QUERYONLINECALCIOFSRES queryonlinecalciofsres = new QUERYONLINECALCIOFSRES();
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType fcubsHeaderType2 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType();
+		fcubsHeaderType2.setSOURCE("PCOMERCIAL");
+		fcubsHeaderType2.setUBSCOMP(cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.UBSCOMPType.FCUBS);
+		fcubsHeaderType2.setMSGID("BTA202305120756166150668109729");
+		fcubsHeaderType2.setCORRELID("BTA202305120756166150668109729");
+		fcubsHeaderType2.setUSERID("ONLTHANOS");
+		fcubsHeaderType2.setENTITY("null");
+		fcubsHeaderType2.setBRANCH("290");
+		fcubsHeaderType2.setMODULEID("LC");
+		fcubsHeaderType2.setSERVICE("FCUBSCLService");
+		fcubsHeaderType2.setOPERATION("QueryOnlineCalc");
+		fcubsHeaderType2.setDESTINATION("PCOMERCIAL");
+		fcubsHeaderType2.setFUNCTIONID("CSDTRNST");
+		fcubsHeaderType2.setACTION("EXECUTEQUERY");
+		fcubsHeaderType2.setMSGSTAT(cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.MsgStatType.SUCCESS);
+		queryonlinecalciofsres.setFCUBSHEADER(fcubsHeaderType2);
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType.ADDL addl2 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType.ADDL();
+		cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType.ADDL.PARAM param2 =
+				new cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.FCUBSHEADERType.ADDL.PARAM();
+		param2.setNAME("SMS_ID");
+		param2.setVALUE("tguerrerom");
+		fcubsHeaderType2.setADDL(addl2);
+		fcubsHeaderType2.getADDL().getPARAM().add(param2);
+		queryonlinecalciofsres.setFCUBSHEADER(fcubsHeaderType2);
+		QUERYONLINECALCIOFSRES.FCUBSBODY fcubsbody = new QUERYONLINECALCIOFSRES.FCUBSBODY();
+		OnlineCalcFullType queryonlinecalcfulltype = new OnlineCalcFullType();
+		queryonlinecalcfulltype.setACCNO("00492502172200217581");
+		queryonlinecalcfulltype.setBRN("004");
+		queryonlinecalcfulltype.setALTACCNO("00492502172200217581");
+		OnlineCalcFullType.ONLINECALCDET onlineCalcFullType = new OnlineCalcFullType.ONLINECALCDET();
+		onlineCalcFullType.setCUSTID("10000007");
+		onlineCalcFullType.setCUSTNAME("Valenzuela Marin Sofia Alicia");
+		onlineCalcFullType.setPRD("9207");
+		onlineCalcFullType.setCCY("CLF");
+		onlineCalcFullType.setVALDT(this.stringToGregorianCalendar("2022-07-06"));
+		onlineCalcFullType.setLIMITDT(this.stringToGregorianCalendar("2022-11-07"));
+		OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC clcomponlinecalc =
+				new OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC();
+		clcomponlinecalc.setCOMPNAME("MAIN_FLOAT");
+		clcomponlinecalc.setCOMPTYPE("I");
+		clcomponlinecalc.setCCY("CLP");
+		clcomponlinecalc.setAMTDUE(BigDecimal.ZERO);
+		clcomponlinecalc.setAMTLCY(BigDecimal.ZERO);
+		clcomponlinecalc.setAMTOVDUE(BigDecimal.ZERO);
+		clcomponlinecalc.setADJDUE(BigDecimal.ZERO);
+		clcomponlinecalc.setAMTNOTDUE(BigDecimal.ZERO);
+		clcomponlinecalc.setAMTREADJUSTED(BigDecimal.ZERO);
+		clcomponlinecalc.setAMTOVDUELCY(BigDecimal.ZERO);
+		clcomponlinecalc.setADJDUELCY(BigDecimal.ZERO);
+		onlineCalcFullType.getCLCOMPONLINECALC().add(clcomponlinecalc);
+		OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC clcomponlinecalc1 =
+				new OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC();
+		clcomponlinecalc1.setCOMPNAME("PRINCIPAL");
+		clcomponlinecalc1.setCOMPTYPE("L");
+		clcomponlinecalc1.setCCY("CLP");
+		clcomponlinecalc1.setAMTDUE(BigDecimal.ZERO);
+		clcomponlinecalc1.setAMTLCY(BigDecimal.ZERO);
+		clcomponlinecalc1.setAMTOVDUE(BigDecimal.ZERO);
+		clcomponlinecalc1.setADJDUE(BigDecimal.ZERO);
+		clcomponlinecalc1.setAMTNOTDUE(BigDecimal.ZERO);
+		clcomponlinecalc1.setAMTREADJUSTED(BigDecimal.ZERO);
+		clcomponlinecalc1.setAMTOVDUELCY(BigDecimal.ZERO);
+		clcomponlinecalc1.setADJDUELCY(BigDecimal.ZERO);
+		onlineCalcFullType.getCLCOMPONLINECALC().add(clcomponlinecalc1);
+		OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC clcomponlinecalc2 =
+				new OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC();
+		clcomponlinecalc2.setCOMPNAME("FLOAT_PENAL");
 		clcomponlinecalc2.setCOMPTYPE("H");
 		clcomponlinecalc2.setCCY("CLP");
 		clcomponlinecalc2.setAMTDUE(BigDecimal.ZERO);
