@@ -11,6 +11,7 @@ import java.math.BigDecimal;
 import java.text.ParseException;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 public final class UploadCLRolloverMapper {
     private static final String HEADER_OPERATION = "CreateManualRollover";
@@ -46,6 +47,8 @@ public final class UploadCLRolloverMapper {
         // Converter Dates to XMLGregorianCalendar
         XMLGregorianCalendar calendarFechaOperacion =
                 Converters.stringToXMLGregorianCalendar(request.getIngresarAvisoCobroBGRq().getCredito().getFechaOperacion());
+        XMLGregorianCalendar calendarFechaVencimientoOriginal =
+                Converters.stringToXMLGregorianCalendar(request.getIngresarAvisoCobroBGRq().getCredito().getFechaVencimientoOriginal());
         XMLGregorianCalendar calendarFechaVencimientoNueva =
                 Converters.stringToXMLGregorianCalendar(request.getIngresarAvisoCobroBGRq().getCredito().getFechaVencimientoNueva());
         XMLGregorianCalendar calendarFechaPrimerVencimientoNueva =
@@ -62,7 +65,6 @@ public final class UploadCLRolloverMapper {
         typeBody.setBOOKDT(calendarFechaOperacion);
         typeBody.setVALDT(getQUERYONLINECALCIO.getVALDT());
         typeBody.setMATDT(calendarFechaVencimientoNueva);
-        typeBody.setMATDT(calendarFechaPrimerVencimientoNueva);
         typeBody.setCCY(STTLCCY);
         typeBody.setACCNO(getQUERYONLINECALCIO.getACCNO());
         typeBody.setAUTHSTATS("A");
@@ -74,7 +76,7 @@ public final class UploadCLRolloverMapper {
         typeBody.setDRACCBRN(request.getIngresarAvisoCobroBGRq().getCredito().getOficinaCuentaCorriente());
         typeBody.setCRACCBRN(request.getIngresarAvisoCobroBGRq().getCredito().getOficinaCuentaCorriente());
 
-        //Effect-Date
+        // Effect-Date
         ManualRolloverFullType.EffecDate effecDate = new ManualRolloverFullType.EffecDate();
         effecDate.setEFFDT(calendarFechaOperacion);
         ManualRolloverFullType.EffecDate.UdeVals udeVal1 = new ManualRolloverFullType.EffecDate.UdeVals();
@@ -116,42 +118,61 @@ public final class UploadCLRolloverMapper {
         effecDate.getUdeVals().addAll(udeValsList);
         typeBody.getEffecDate().add(effecDate);
 
-        //Components1 - MAINT_INT
+        // Components1 - MAINT_INT
         ManualRolloverFullType.Components components1 = new ManualRolloverFullType.Components();
         components1.setCOMPNAME(MAINT_INT);
         components1.setSPLINT(EMPTY);
         components1.setSETTLCCY(STTLCCY);
 
-        //compSch1
+        // compSch1
         ManualRolloverFullType.Components.CompSch compSch1 = new ManualRolloverFullType.Components.CompSch();
         compSch1.setUNIT(request.getIngresarAvisoCobroBGRq().getCredito().getComponenteCuotas().getPeriodicidad());
-        compSch1.setAMT(BigDecimal.ZERO);
         compSch1.setFIRSTDUEDT(calendarFechaPrimerVencimientoNueva);
         compSch1.setFREQ(new BigDecimal(request.getIngresarAvisoCobroBGRq().getCredito().getComponenteCuotas().getFrecuencia()));
         compSch1.setFORMULANAME("FRM_1");
         compSch1.setSCHTYP("P");
         compSch1.setSCHFLG("N");
-        compSch1.setCOMPOUNDDAYS(BigDecimal.ZERO);
-        compSch1.setCOMPOUNDMONTHS(BigDecimal.ZERO);
-        compSch1.setCOMPOUNDYEARS(BigDecimal.ZERO);
-        List<ManualRolloverFullType.Components.CompSch> compSches = Arrays.asList(compSch1);
+
+        // compSch1 Bullet main_int
+        ManualRolloverFullType.Components.CompSch compSch1Bullet = new ManualRolloverFullType.Components.CompSch();
+        compSch1Bullet.setUNIT("B");
+        compSch1Bullet.setFIRSTDUEDT(calendarFechaVencimientoOriginal);
+        compSch1Bullet.setFREQ(BigDecimal.ONE);
+        compSch1Bullet.setFORMULANAME("FRM_1");
+        compSch1Bullet.setSCHTYP("P");
+        compSch1Bullet.setSCHFLG("N");
+
+        List<ManualRolloverFullType.Components.CompSch> compSches = Arrays.asList(compSch1,compSch1Bullet);
         components1.getCompSch().addAll(compSches);
         typeBody.getComponents().add(components1);
 
-        //Components2 - PRINCIPAL
+        // Components1 - FIN
+
+        //obtener CLCOMP_ONLINE_CALC principal
+        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> onlinecalcdet = getClcomponlinecalc(
+                queryOnlineCalcResponse.getFCUBSBODY().getQUERYONLINECALCFull()
+        );
+
+        // Components2 - PRINCIPAL
         ManualRolloverFullType.Components components2 = new ManualRolloverFullType.Components();
         components2.setCOMPNAME("PRINCIPAL");
         components2.setSPLINT(EMPTY);
         components2.setSETTLCCY(STTLCCY);
-        //compSch2
+
+        // compSch2
         ManualRolloverFullType.Components.CompSch compSch2 = new ManualRolloverFullType.Components.CompSch();
         compSch2.setUNIT("D");
+
+        onlinecalcdet.ifPresent(clcomponlinecalc -> compSch2.setAMT(clcomponlinecalc.getAMTDUE().add(clcomponlinecalc.
+                getAMTOVDUE().add(clcomponlinecalc.getAMTNOTDUE()))));
+
         compSch2.setFIRSTDUEDT(calendarFechaOperacion);
         compSch2.setFREQ(BigDecimal.ONE);
         compSch2.setNOOFSCH(BigDecimal.ONE);
         compSch2.setSCHTYP("D");
         compSch2.setSCHFLG("N");
-        //compSch3
+
+        // compSch3
         ManualRolloverFullType.Components.CompSch compSch3 = new ManualRolloverFullType.Components.CompSch();
         compSch3.setUNIT("B");
         compSch3.setFIRSTDUEDT(calendarFechaVencimientoNueva);
@@ -160,16 +181,14 @@ public final class UploadCLRolloverMapper {
         compSch3.setSCHTYP("P");
         compSch3.setSCHFLG("N");
 
-        compSch3.setEMIAMT(BigDecimal.ZERO);
-        compSch3.setCOMPOUNDDAYS(BigDecimal.ZERO);
-        compSch3.setCOMPOUNDMONTHS(BigDecimal.ZERO);
-        compSch3.setCOMPOUNDYEARS(BigDecimal.ZERO);
+        onlinecalcdet.ifPresent(clcomponlinecalc -> compSch3.setAMT(clcomponlinecalc.getAMTDUE().add(clcomponlinecalc.
+                getAMTOVDUE().add(clcomponlinecalc.getAMTNOTDUE()))));
 
         List<ManualRolloverFullType.Components.CompSch> compSches2 = Arrays.asList(compSch2, compSch3);
         components2.getCompSch().addAll(compSches2);
         typeBody.getComponents().add(components2);
 
-        //ChgComp
+        // ChgComp
         ManualRolloverFullType.ChgComp chgComp = new ManualRolloverFullType.ChgComp();
         chgComp.setDRPAYMODE(PAYMTMODE);
         chgComp.setCRPAYMODE(PAYMTMODE);
@@ -178,45 +197,78 @@ public final class UploadCLRolloverMapper {
         chgComp.setDRPRODAC(request.getIngresarAvisoCobroBGRq().getCredito().getCuentaCorriente());
         chgComp.setCRPRODAC(request.getIngresarAvisoCobroBGRq().getCredito().getCuentaCorriente());
         chgComp.setCOMPCHGCCY(EMPTY);
+
         ManualRolloverFullType.ChgComp.ChgSch chgSch = new ManualRolloverFullType.ChgComp.ChgSch();
-        chgSch.setGRACEDAYS(BigDecimal.ZERO);
         chgSch.setCAPITALIZED(EMPTY);
-        ManualRolloverFullType.ChgComp.ChgDtls chgDtls = new ManualRolloverFullType.ChgComp.ChgDtls();
-        chgDtls.setCOMPNAME("NOTARIO");
         chgComp.getChgSch().add(chgSch);
         typeBody.getChgComp().add(chgComp);
 
-        //AccountRoll
+        // AccountRoll
         ManualRolloverFullType.AccountRoll accountRoll = new ManualRolloverFullType.AccountRoll();
         accountRoll.setEXECUTIONDATE(calendarFechaOperacion);
         accountRoll.setVALUEDATE(calendarFechaOperacion);
+        accountRoll.setPRODUCTCODE(getQUERYONLINECALCIO.getPRD());
+        accountRoll.setCUSTOMERID(getQUERYONLINECALCIO.getCUSTID());
         accountRoll.setCURRENCY(STTLCCY);
 
-        //RollComponents
+        // RollComponents
         ManualRolloverFullType.AccountRoll.RollComponents rollComponents1 =
                 new ManualRolloverFullType.AccountRoll.RollComponents();
+
+        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> intPenalResponse =
+                getClcomponlinecalcIntPenal(queryOnlineCalcResponse.getFCUBSBODY().getQUERYONLINECALCFull());
+
+        if (intPenalResponse.isPresent()) {
+            rollComponents1.setCOMPONENTNAME("INT_PENAL");
+            rollComponents1.setLIQDTNAMT(onlinecalcdet.get().getAMTDUE());
+        }
+
         rollComponents1.setCOMPONENTNAME(INT_PENAL);
         rollComponents1.setAMOUNTROLL(BigDecimal.ZERO);
         rollComponents1.setAMOUNTTOWAIVE(BigDecimal.ZERO);
+
         ManualRolloverFullType.AccountRoll.RollComponents rollComponents2 =
                 new ManualRolloverFullType.AccountRoll.RollComponents();
+
         rollComponents2.setCOMPONENTNAME(MAINT_INT);
         rollComponents2.setLIQDTNAMT(getLIQDTNAMT());
-        rollComponents2.setAMOUNTROLL(BigDecimal.ZERO);
-        rollComponents2.setAMOUNTTOWAIVE(BigDecimal.ZERO);
+
+        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> mainIntResponse =
+                getClcomponlinecalcMainInt(queryOnlineCalcResponse.getFCUBSBODY().getQUERYONLINECALCFull());
+
+        mainIntResponse.ifPresent(clcomponlinecalc -> rollComponents2.setLIQDTNAMT(clcomponlinecalc.getAMTDUE()));
+
+        // Se condiciona IMP_NORM si es TO es 9206 - posible vuelta atras de fix
+        ManualRolloverFullType.AccountRoll.RollComponents rollComponents3 =
+                new ManualRolloverFullType.AccountRoll.RollComponents();
+
+        if("9206".equals(queryOnlineCalcResponse.getFCUBSBODY().getQUERYONLINECALCFull().getONLINECALCDET().getPRD())) {
+            rollComponents3.setCOMPONENTNAME("IMP_NORM");
+            rollComponents3.setAMOUNTOUTSTANDING(BigDecimal.ZERO);
+        }
+
         List<ManualRolloverFullType.AccountRoll.RollComponents> rollComponentsList =
-                Arrays.asList(rollComponents1, rollComponents2);
+                Arrays.asList(rollComponents1, rollComponents2, rollComponents3);
         accountRoll.getRollComponents().addAll(rollComponentsList);
         typeBody.setAccountRoll(accountRoll);
 
-        //DrollSettlements
+        // DrollSettlements
         ManualRolloverFullType.AccountRoll.DrollSettlements drollSettlements =
                 new ManualRolloverFullType.AccountRoll.DrollSettlements();
+
         drollSettlements.setPAYMENTMODE(PAYMTMODE);
         drollSettlements.setSTTLCCY(STTLCCY);
         drollSettlements.setEXCHANGERATE(BigDecimal.ONE);
+
+        if ("CLF".equalsIgnoreCase(getQUERYONLINECALCIO.getCCY())) {
+            drollSettlements.setAMTSETTL(getAMTSETTLCLF(getQUERYONLINECALCIO.getCLCOMPONLINECALC()));
+        } else {
+            drollSettlements.setAMTSETTL(getAMTSETTLCLP(getQUERYONLINECALCIO.getCLCOMPONLINECALC()));
+        }
+
         drollSettlements.setSTTLBRN(request.getIngresarAvisoCobroBGRq().getCredito().getOficinaCuentaCorriente());
         drollSettlements.setSTTLACC(request.getIngresarAvisoCobroBGRq().getCredito().getCuentaCorriente());
+
         typeBody.getAccountRoll().getDrollSettlements().add(drollSettlements);
 
         body.setAccountMasterFull(typeBody);
@@ -247,5 +299,74 @@ public final class UploadCLRolloverMapper {
         typeHeader.setMODULEID("CL");
         typeHeader.setMSGID(headers.getIdTransaccionNegocio().concat("UPCLROLL"));
         return typeHeader;
+    }
+
+    private static Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> getClcomponlinecalc(
+            OnlineCalcFullType response) {
+        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> onlinecalcdet = response.getONLINECALCDET()
+                .getCLCOMPONLINECALC()
+                .stream()
+                .filter(p -> "PRINCIPAL".equalsIgnoreCase(p.getCOMPNAME())).findFirst();
+        return onlinecalcdet;
+    }
+
+    private static Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> getClcomponlinecalcIntPenal(
+            OnlineCalcFullType response) {
+        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> onlinecalcdet = response.getONLINECALCDET()
+                .getCLCOMPONLINECALC()
+                .stream()
+                .filter(p -> "INT_PENAL".equalsIgnoreCase(p.getCOMPNAME())).findFirst();
+        return onlinecalcdet;
+    }
+
+    private static Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> getClcomponlinecalcMainInt(
+            OnlineCalcFullType response) {
+        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> onlinecalcdet = response.getONLINECALCDET()
+                .getCLCOMPONLINECALC()
+                .stream()
+                .filter(p -> MAINT_INT.equalsIgnoreCase(p.getCOMPNAME())).findFirst();
+        return onlinecalcdet;
+    }
+
+    private static BigDecimal getAMTSETTLCLP(List<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> list) {
+        BigDecimal result;
+        BigDecimal int_amtdue = BigDecimal.ZERO;
+        BigDecimal mat_amtdue = BigDecimal.ZERO;
+        BigDecimal mat_amtvodue = BigDecimal.ZERO;
+        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> clcomponlinecalc = list.stream()
+                .filter(p -> "INT_PENAL".equalsIgnoreCase(p.getCOMPNAME())).findFirst();
+        if (clcomponlinecalc.isPresent()) {
+            int_amtdue = clcomponlinecalc.get().getAMTDUE();
+        }
+        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> clcomponlinecalc2 = list.stream()
+                .filter(p -> "MAIN_INT".equalsIgnoreCase(p.getCOMPNAME())).findFirst();
+        if (clcomponlinecalc2.isPresent()) {
+            mat_amtdue = clcomponlinecalc2.get().getAMTDUE();
+            mat_amtvodue = clcomponlinecalc2.get().getAMTOVDUE();
+        }
+        List<BigDecimal> values = Arrays.asList(int_amtdue, mat_amtdue, mat_amtvodue);
+        result = values.stream().reduce(BigDecimal.ZERO, BigDecimal::add);
+        return result;
+    }
+
+    private static BigDecimal getAMTSETTLCLF(List<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> list) {
+        BigDecimal result;
+        BigDecimal int_amtdue = BigDecimal.ZERO;
+        BigDecimal mat_amtdue = BigDecimal.ZERO;
+        BigDecimal mat_amtvodue = BigDecimal.ZERO;
+        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> clcomponlinecalc = list.stream()
+                .filter(p -> "INT_PENAL".equalsIgnoreCase(p.getCOMPNAME())).findFirst();
+        if (clcomponlinecalc.isPresent()) {
+            int_amtdue = clcomponlinecalc.get().getAMTLCY();
+        }
+        Optional<OnlineCalcFullType.ONLINECALCDET.CLCOMPONLINECALC> clcomponlinecalc2 = list.stream()
+                .filter(p -> "MAIN_INT".equalsIgnoreCase(p.getCOMPNAME())).findFirst();
+        if (clcomponlinecalc2.isPresent()) {
+            mat_amtdue = clcomponlinecalc2.get().getAMTDUE();
+            mat_amtvodue = clcomponlinecalc2.get().getAMTOVDUE();
+        }
+        List<BigDecimal> values = Arrays.asList(int_amtdue, mat_amtdue, mat_amtvodue);
+        result = values.stream().reduce(BigDecimal.ZERO, BigDecimal::add);
+        return result;
     }
 }
