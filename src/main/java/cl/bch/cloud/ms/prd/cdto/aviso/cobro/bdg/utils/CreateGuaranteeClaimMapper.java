@@ -1,6 +1,5 @@
 package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.utils;
 
-import cl.bch.cloud.ms.core.creditos.utils.DateUtils;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.IngresoAvisoCobroBGRequestDTO;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.RequestHeaderDTO;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.*;
@@ -27,12 +26,13 @@ public final class CreateGuaranteeClaimMapper {
         return output;
     }
 
-    private static CREATEGUARANTEECLAIMFSFSREQ.FCUBSBODY mapBody(IngresoAvisoCobroBGRequestDTO request) {
+    private static CREATEGUARANTEECLAIMFSFSREQ.FCUBSBODY mapBody(IngresoAvisoCobroBGRequestDTO request)
+            throws DatatypeConfigurationException, ParseException {
         final CREATEGUARANTEECLAIMFSFSREQ.FCUBSBODY body =
                 new CREATEGUARANTEECLAIMFSFSREQ.FCUBSBODY();
         final GuaranteeClaimFullType typeBody = new GuaranteeClaimFullType();
-        final XMLGregorianCalendar calendar = DateUtils.parseToXMLDate(request.getIngresarAvisoCobroBGRq().getBoleta().getFechaAvisoCobro(),
-                DateUtils.FORMAT_YEAR_MONTH_DAY_DASH);
+        XMLGregorianCalendar calendar =
+                Converters.stringToXMLGregorianCalendar(request.getIngresarAvisoCobroBGRq().getBoleta().getFechaAvisoCobro());
         typeBody.setCLAIMDT(calendar);
         typeBody.setCLAIMAMT(new BigDecimal(request.getIngresarAvisoCobroBGRq().getBoleta().getMontoSolicitudCobro()));
         typeBody.setREMRKS(request.getIngresarAvisoCobroBGRq().getBoleta().getDescripcionSolicitud());
