@@ -1,12 +1,12 @@
 package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.utils;
 
-import cl.bch.cloud.ms.core.creditos.utils.DateUtils;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.DefaultHeaderDTO;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.IngresoAvisoCobroBGRequestDTO;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.dtos.RequestHeaderDTO;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.*;
 
 import javax.xml.datatype.DatatypeConfigurationException;
+import javax.xml.datatype.XMLGregorianCalendar;
 import java.text.ParseException;
 
 public final class QueryOnlineCallMapper {
@@ -33,16 +33,20 @@ public final class QueryOnlineCallMapper {
     private static QUERYONLINECALCIOFSREQ.FCUBSBODY mapBody(
             IngresoAvisoCobroBGRequestDTO request,
             final ObjectFactory factory
-    ) {
+    ) throws DatatypeConfigurationException, ParseException {
         final QUERYONLINECALCIOFSREQ.FCUBSBODY bodyCore =
                 factory.createQUERYONLINECALCIOFSREQFCUBSBODY();
         final OnlineCalcQueryIOType queryType = factory.createOnlineCalcQueryIOType();
         bodyCore.setQUERYONLINECALCIO(queryType);
         queryType.setALTACCNO(request.getIngresarAvisoCobroBGRq().getCredito().getNumeroCredito());
-        queryType.setVALDT(DateUtils.parseToXMLDate(request.getIngresarAvisoCobroBGRq().getCredito().getFechaOperacion(),
-                DateUtils.FORMAT_YEAR_MONTH_DAY_DASH));
-        queryType.setLIMITDT(DateUtils.parseToXMLDate(request.getIngresarAvisoCobroBGRq().getCredito().getFechaVencimientoOriginal(),
-                DateUtils.FORMAT_YEAR_MONTH_DAY_DASH));
+
+        XMLGregorianCalendar calendarFechaOperacion =
+                Converters.stringToXMLGregorianCalendar(request.getIngresarAvisoCobroBGRq().getCredito().getFechaOperacion());
+        XMLGregorianCalendar calendarFechaVencimientoOriginal =
+                Converters.stringToXMLGregorianCalendar(request.getIngresarAvisoCobroBGRq().getCredito().getFechaVencimientoOriginal());
+
+        queryType.setVALDT(calendarFechaOperacion);
+        queryType.setLIMITDT(calendarFechaVencimientoOriginal);
         queryType.setPREPMNTFLG(PREPMNTFLG);
         return bodyCore;
     }
