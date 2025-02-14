@@ -107,12 +107,22 @@ public final class UploadCLRolloverMapper {
         udeVal5.setCODEUSAGE("N");
         ManualRolloverFullType.EffecDate.UdeVals udeVal6 = new ManualRolloverFullType.EffecDate.UdeVals();
         udeVal6.setUDEID("TAX_PURPOSE");
-        udeVal6.setUDEVAL(BigDecimal.ZERO);
-        udeVal6.setRESOLVEDVAL(BigDecimal.ZERO);
+        if(getQUERYONLINECALCIO.getPRD().equals("9206") || getQUERYONLINECALCIO.getPRD().equals("9220")){
+            udeVal6.setUDEVAL(new BigDecimal(1));
+            udeVal6.setRESOLVEDVAL(new BigDecimal(1));
+        }else{
+            udeVal6.setUDEVAL(BigDecimal.ZERO);
+            udeVal6.setRESOLVEDVAL(BigDecimal.ZERO);
+        }
         ManualRolloverFullType.EffecDate.UdeVals udeVal7 = new ManualRolloverFullType.EffecDate.UdeVals();
         udeVal7.setUDEID("TAX_RATE");
-        udeVal7.setUDEVAL(BigDecimal.ZERO);
-        udeVal7.setRESOLVEDVAL(BigDecimal.ZERO);
+        if(getQUERYONLINECALCIO.getPRD().equals("9206") || getQUERYONLINECALCIO.getPRD().equals("9220")){
+            udeVal6.setUDEVAL(BigDecimal.valueOf(0.8));
+            udeVal7.setRESOLVEDVAL(BigDecimal.valueOf(0.8));
+        }else{
+            udeVal6.setUDEVAL(BigDecimal.ZERO);
+            udeVal7.setRESOLVEDVAL(BigDecimal.ZERO);
+        }
         List<ManualRolloverFullType.EffecDate.UdeVals> udeValsList =
                 Arrays.asList(udeVal1, udeVal2, udeVal3, udeVal4, udeVal5, udeVal6, udeVal7);
         effecDate.getUdeVals().addAll(udeValsList);
