@@ -20,7 +20,7 @@ public final class UploadCLRolloverMapper {
     private static final String INTEREST_RATE = "INTEREST_RATE";
     public static final String MAINT_INT = "MAIN_INT";
     public static final String INT_PENAL = "INT_PENAL";
-    public static final String EMPTY = "";
+    public static final String EMPTY = "";//vacio
 
     private UploadCLRolloverMapper() {
         throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
