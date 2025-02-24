@@ -107,7 +107,7 @@ public final class UploadCLRolloverMapper {
         udeVal5.setCODEUSAGE("N");
         ManualRolloverFullType.EffecDate.UdeVals udeVal6 = new ManualRolloverFullType.EffecDate.UdeVals();
         udeVal6.setUDEID("TAX_PURPOSE");
-        if("9206".equals(getQUERYONLINECALCIO.getPRD()) || "9220".equals(getQUERYONLINECALCIO.getPRD()){
+        if("9206".equals(getQUERYONLINECALCIO.getPRD()) || "9220".equals(getQUERYONLINECALCIO.getPRD())){
             udeVal6.setUDEVAL(BigDecimal.ONE);
             udeVal6.setRESOLVEDVAL(BigDecimal.ONE);
         }else{
@@ -116,7 +116,7 @@ public final class UploadCLRolloverMapper {
         }
         ManualRolloverFullType.EffecDate.UdeVals udeVal7 = new ManualRolloverFullType.EffecDate.UdeVals();
         udeVal7.setUDEID("TAX_RATE");
-        if("9206".equals(getQUERYONLINECALCIO.getPRD()) ||"9220".equals( getQUERYONLINECALCIO.getPRD()){
+        if("9206".equals(getQUERYONLINECALCIO.getPRD()) ||"9220".equals( getQUERYONLINECALCIO.getPRD())){
             udeVal6.setUDEVAL(BigDecimal.valueOf(0.8));
             udeVal7.setRESOLVEDVAL(BigDecimal.valueOf(0.8));
         }else{
