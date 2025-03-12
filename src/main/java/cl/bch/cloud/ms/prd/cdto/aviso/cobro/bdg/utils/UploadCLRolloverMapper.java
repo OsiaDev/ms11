@@ -21,6 +21,8 @@ public final class UploadCLRolloverMapper {
     public static final String MAINT_INT = "MAIN_INT";
     public static final String INT_PENAL = "INT_PENAL";
     public static final String EMPTY = "";
+    public static final String QUERY_ONLINE_CALC_VAL1 = "9206";
+    public static final String QUERY_ONLINE_CALC_VAL2 = "9220";
 
     private UploadCLRolloverMapper() {
         throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
@@ -107,19 +109,19 @@ public final class UploadCLRolloverMapper {
         udeVal5.setCODEUSAGE("N");
         ManualRolloverFullType.EffecDate.UdeVals udeVal6 = new ManualRolloverFullType.EffecDate.UdeVals();
         udeVal6.setUDEID("TAX_PURPOSE");
-        if("9206".equals(getQUERYONLINECALCIO.getPRD()) || "9220".equals(getQUERYONLINECALCIO.getPRD())){
+        if (QUERY_ONLINE_CALC_VAL1.equals(getQUERYONLINECALCIO.getPRD()) || QUERY_ONLINE_CALC_VAL2.equals(getQUERYONLINECALCIO.getPRD())) {
             udeVal6.setUDEVAL(BigDecimal.ONE);
             udeVal6.setRESOLVEDVAL(BigDecimal.ONE);
-        }else{
+        } else {
             udeVal6.setUDEVAL(BigDecimal.ZERO);
             udeVal6.setRESOLVEDVAL(BigDecimal.ZERO);
         }
         ManualRolloverFullType.EffecDate.UdeVals udeVal7 = new ManualRolloverFullType.EffecDate.UdeVals();
         udeVal7.setUDEID("TAX_RATE");
-        if("9206".equals(getQUERYONLINECALCIO.getPRD()) ||"9220".equals( getQUERYONLINECALCIO.getPRD())){
+        if (QUERY_ONLINE_CALC_VAL1.equals(getQUERYONLINECALCIO.getPRD()) || QUERY_ONLINE_CALC_VAL2.equals(getQUERYONLINECALCIO.getPRD())) {
             udeVal6.setUDEVAL(BigDecimal.valueOf(0.8));
             udeVal7.setRESOLVEDVAL(BigDecimal.valueOf(0.8));
-        }else{
+        } else {
             udeVal6.setUDEVAL(BigDecimal.ZERO);
             udeVal7.setRESOLVEDVAL(BigDecimal.ZERO);
         }

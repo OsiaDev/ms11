@@ -44,4 +44,13 @@ public class NewCoreIntegrationConfig {
     public DirectChannel reverseBgTransactionChannel() {
         return new DirectChannel();
     }
+
+    @Bean("renovarCreditoChannel")
+    public  DirectChannel renovarCreditoChannel() {
+        return new DirectChannel();
+    }
+    @Bean("reversarRenovacionChannel")
+    public DirectChannel reversarRenovacionChannel() {
+        return new DirectChannel();
+    }
 }

@@ -10,12 +10,17 @@ import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.*;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.ERRORDETAILSType;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.ERRORType;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.*;
+import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.RenovacionCreditoService.creditos.renovacioncredito.renovarcreditorq.mpi.RenovarCreditoRq;
+import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.RenovacionCreditoService.creditos.renovacioncredito.renovarcreditors.mpi.RenovarCreditoRs;
+import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.RenovacionCreditoService.creditos.renovacioncredito.reversarrenovacionrq.mpi.ReversarRenovacionRq;
+import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.RenovacionCreditoService.creditos.renovacioncredito.reversarrenovacionrs.mpi.ReversarRenovacionRs;
 import org.apache.commons.lang3.NotImplementedException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Service;
+import org.springframework.web.servlet.View;
 import org.springframework.ws.client.WebServiceIOException;
 
 import javax.xml.datatype.DatatypeConfigurationException;
@@ -41,6 +46,8 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
     private final static String ESTADO_REVERSE_BG_BOLETA = "resultadoReverseBGTRansaction";
     private final static String ESTADO_QUERY_TRANSACTIONS_STAT = "resultadoQueryTransactionsStat";
     private final static String ESTADO_QUERY_ONLINE_CALC = "resultadoQueryOnlineCalc";
+    private final static String ESTADO_RENOVACION_CRED = "resultadoRenovarCredito";
+    private final static String ESTADO_REVERSA_RENOV = "resultadoReversarRenovacion";
     private final static String ESTADO_UPLOAD_CL_ROLLOVER = "resultadoUploadClRollover";
     private final static String ESTADO_CONSULTA_CORE = "resultadoConsultaEstadoCore";
     private final static String RESULTADO_ESTADO_NO_OK = "NOOK";
@@ -50,16 +57,18 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
     private final Environment env;
     private final IFlujoVentaPostVentaFeignClient msFlujoTrxID;
     private final InternalIntegrationGatewayService gateway;
+    private final View error;
 
     @Autowired
     public AvisoCobroBGCreditoServiceImpl(
             Environment env,
             IFlujoVentaPostVentaFeignClient msFlujoTrxID,
-            InternalIntegrationGatewayService gateway
-    ) {
+            InternalIntegrationGatewayService gateway,
+            View error) {
         this.env = env;
         this.msFlujoTrxID = msFlujoTrxID;
         this.gateway = gateway;
+        this.error = error;
     }
 
     @Override
@@ -96,7 +105,7 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
             } else {
                 LOGGER.info("Flujo 6.6");
                 // 66
-                return responseAvisoCobroBG66(request, headers);
+                return responseAvisoCobroBG66(request, headers, estados, alertas, errores);
             }
         } else {
             callReverseBgTransaction(headers, estados, alertas, errores);
@@ -266,12 +275,75 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
 
     private IngresoAvisoCobroBGResponseDTO responseAvisoCobroBG66(
             IngresoAvisoCobroBGRequestDTO request,
-            RequestHeaderDTO headers
-    )
+            RequestHeaderDTO headers,
+            HashMap<String, String> estados,
+            List<DescripcionAlertaDTO> alertas,
+            List<DescripcionAlertaDTO> errores
+    ) throws DatatypeConfigurationException, ParseException
     {
         LOGGER.info("ESTADO resultadoCreateGuaranteeClaim ===> [{}] [{}]", request, headers);
         // Llamar bus
-        throw new NotImplementedException("Error Flujo 6.6, NOT IMPLEMENTED EXCEPTION");
+        estados.put(ESTADO_FLUJO_COMPLETO, RESULTADO_ESTADO_NO_OK);
+        estados.put("IngresoAvisoCobroBG66", "");
+        estados.put(ESTADO_RENOVACION_CRED, RESULTADO_ESTADO_NO_OK);
+        //1-. Se llama a servicio renovarCredito
+        try {
+            RenovarCreditoRq requestCore = RenovacionCreditoMapper.output(request, headers,
+                    headers.getUsuario());
+
+            LOGGER.info("Llamada FCUBSCLService metodo queryOnlineCalc");
+            RenovarCreditoRs renovacionResponse = this.gateway.renovarCreditoMessage(requestCore);
+
+            //Valida codigo de respuesta
+            if (OK.equals(renovacionResponse.getCodigoRespuesta()) || SUCCESS.equals(renovacionResponse.getCodigoRespuesta())) {
+                estados.put(ESTADO_FLUJO_COMPLETO, OK);
+            } else {
+                estados.put(ESTADO_FLUJO_COMPLETO, RESULTADO_ESTADO_ERROR);
+                this.callReverseBgTransaction( headers, estados, alertas, errores);
+            }
+
+        } catch (WebServiceIOException we) {
+            LOGGER.error("caida de servicio renovacionCredito", we);
+            estados.put(ESTADO_RENOVACION_CRED, RESULTADO_ESTADO_ERROR);
+            if (we.getCause() instanceof SocketTimeoutException)
+            {
+                estados.put(ESTADO_RENOVACION_CRED, "TIMEOUT");
+                this.callReversaRenovarCredito(request, headers, estados, alertas, errores);
+            }
+        }
+
+        //Prepara respuesta final OK
+        return OutputResponseMapper.output(
+                estados.get(ESTADO_FLUJO_COMPLETO),
+                null,
+                request,
+                alertas,
+                errores
+        );
+    }
+
+    private void callReversaRenovarCredito(
+            IngresoAvisoCobroBGRequestDTO request,
+            RequestHeaderDTO headers,
+            HashMap<String, String> estados,
+            List<DescripcionAlertaDTO> alertas,
+            List<DescripcionAlertaDTO> errores
+    ) {
+        LOGGER.info("Llamada al metodo reversarRenovacion");
+        estados.put(ESTADO_REVERSA_RENOV, RESULTADO_ESTADO_NO_OK);
+        ReversarRenovacionRq requestCore = ReversarRenovacionCreditoMapper.output(request, headers,
+                headers.getUsuario());
+
+        ReversarRenovacionRs reverseRes = this.gateway.reversarRenovacionMessage(requestCore);
+
+        if (OK.equals(reverseRes.getCodigoRespuesta()) || SUCCESS.equals(reverseRes.getCodigoRespuesta())) {
+            LOGGER.info("reversarRenovacion OK");
+            estados.put(ESTADO_REVERSA_RENOV, OK);
+            this.callReverseBgTransaction(headers, estados, alertas, errores);
+        } else {
+            LOGGER.info("reversarRenovacion ERROR");
+            estados.put(ESTADO_FLUJO_COMPLETO, RESULTADO_ESTADO_ERROR);
+        }
     }
 
     private String getBranchByTransactionID(String idTransaccion) {

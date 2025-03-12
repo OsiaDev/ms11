@@ -196,4 +196,27 @@ public class CoreSoapClientConfiguration {
                 marshaller
         );
     }
+
+    @Bean(name = "webServiceOutboundGatewayRenovarCredito")
+    @ServiceActivator(inputChannel = "renovarCreditoChannel")
+    public MarshallingWebServiceOutboundGateway webServiceOutboundGatewayRenovarCredito(
+            @Qualifier(MARSHALLER_CORE) Jaxb2Marshaller marshaller
+    ) {
+        return new MarshallingWebServiceOutboundGateway(
+                env.getProperty("properties.soap.service.RenovacionCredito.url"),
+                marshaller
+        );
+    }
+
+    @Bean(name = "webServiceOutboundGatewayReversarRenovacion")
+    @ServiceActivator(inputChannel = "reversarRenovacionChannel")
+    public MarshallingWebServiceOutboundGateway webServiceOutboundGatewayReversarRenovacion(
+            @Qualifier(MARSHALLER_CORE) Jaxb2Marshaller marshaller
+    ) {
+        return new MarshallingWebServiceOutboundGateway(
+                env.getProperty("properties.soap.service.RenovacionCredito.url"),
+                marshaller
+        );
+    }
+
 }

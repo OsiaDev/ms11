@@ -2,6 +2,10 @@ package cl.bch.cloud.ms.prd.cdto.aviso.cobro.bdg.services;
 
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.FCUBSCLService.*;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.*;
+import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.RenovacionCreditoService.creditos.renovacioncredito.renovarcreditorq.mpi.RenovarCreditoRq;
+import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.RenovacionCreditoService.creditos.renovacioncredito.renovarcreditors.mpi.RenovarCreditoRs;
+import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.RenovacionCreditoService.creditos.renovacioncredito.reversarrenovacionrq.mpi.ReversarRenovacionRq;
+import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.RenovacionCreditoService.creditos.renovacioncredito.reversarrenovacionrs.mpi.ReversarRenovacionRs;
 import org.springframework.integration.annotation.Gateway;
 import org.springframework.integration.annotation.MessagingGateway;
 
@@ -34,4 +38,12 @@ public interface InternalIntegrationGatewayService {
     @Gateway(requestChannel = "reverseBgTransactionChannel")
     REVERSEBGTRANSACTIONFSFSRES
     reverseBGTransactionMessage(REVERSEBGTRANSACTIONFSFSREQ request);
+
+    @Gateway(requestChannel = "renovarCreditoChannel")
+    RenovarCreditoRs renovarCreditoMessage(RenovarCreditoRq request);
+
+    @Gateway(requestChannel = "reversarRenovacionChannel")
+    ReversarRenovacionRs reversarRenovacionMessage(ReversarRenovacionRq request);
+
+
 }
