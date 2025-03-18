@@ -56,18 +56,18 @@
         </sonar.exclusions>
     </properties>
 
-   <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.0.11</version>
-        <relativePath/>
-    </parent>
+<!--    <parent>-->
+<!--        <groupId>org.springframework.boot</groupId>-->
+<!--        <artifactId>spring-boot-starter-parent</artifactId>-->
+<!--        <version>3.0.11</version>-->
+<!--        <relativePath/>-->
+<!--    </parent>-->
 
-    <!-- <parent>
+    <parent>
         <groupId>cl.bch.cloud</groupId>
         <artifactId>bch-ms-parent</artifactId>
         <version>1.0.8</version>
-    </parent> -->
+    </parent>
 
     <repositories>
         <repository>
