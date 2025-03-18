@@ -6,7 +6,7 @@ timezone:
 
 spring:
   application:
-    name: ms-prd-cdto-aviso-cobro-bdg
+    name: ms-prd-cdto-aviso-cobro-bdg-1.0
   cloud:
     openfeign:
       micrometer:
@@ -47,10 +47,10 @@ springdoc:
 management:
   health:
     kubernetes:
-      enabled: false
+      enabled: true
   info:
     kubernetes:
-      enabled: false
+      enabled: true
   tracing:
     sampling:
       probability: 1.0
@@ -81,7 +81,7 @@ logging:
   pattern:
     level: '%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]'
   level:
-    root: DEBUG
+    root: INFO
     io:
       micrometer:
         dynatrace: OFF
