@@ -16,7 +16,7 @@ import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.MsgStatType;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.UBSCOMPType;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.WARNINGDETAILSType;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.WARNINGType;
-import org.apache.commons.lang3.NotImplementedException;
+import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.RenovacionCreditoService.creditos.renovacioncredito.renovarcreditors.mpi.RenovarCreditoRs;
 import org.junit.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -67,6 +67,8 @@ public class AvisoCobroBGCreditoServiceTest {
 
 	@InjectMocks
 	private AvisoCobroBGCreditoServiceImpl avisoCobroBGCreditoService;
+
+	private final static String SUCCESS = "SUCCESS";
 
 	@Test
 	public void testConsultarAvisoCobroBGCreditoOK() throws DatatypeConfigurationException, ParseException {
@@ -126,7 +128,7 @@ public class AvisoCobroBGCreditoServiceTest {
 	}
 
     @Test
-	public void testConsultarAvisoCobroBGCreditoERROR66() throws DatatypeConfigurationException, ParseException {
+	public void testConsultarAvisoCobroBGCreditoFlow66Ok() throws DatatypeConfigurationException, ParseException {
         IngresoAvisoCobroBGRequestDTO request = new IngresoAvisoCobroBGRequestDTO();
         RequestHeaderDTO headers = new RequestHeaderDTO();
 
@@ -173,13 +175,11 @@ public class AvisoCobroBGCreditoServiceTest {
 		when(gateway.queryTransactionStatMessage(any())).thenReturn(this.queryTransactionStatioFsResOK());
 		// Llamada flujo 14 post venta
 		when(msFlujoTrxID.getIsFlujoPostventa(any())).thenReturn(this.flowAccount66Response());
+		// llamada webservice renovarCredito
+		when(gateway.renovarCreditoMessage(any())).thenReturn(this.renovarCreditoRs());
 
-		NotImplementedException thrown = assertThrows(
-				NotImplementedException.class,
-				() -> avisoCobroBGCreditoService.consultarAvisoCobroBGCredito(request, headers),
-				"Expected responseAvisoCobroBG66() to throw, but it didn't"
-		);
-		assertEquals("Error Flujo 6.6, NOT IMPLEMENTED EXCEPTION", thrown.getMessage());
+		IngresoAvisoCobroBGResponseDTO response = avisoCobroBGCreditoService.consultarAvisoCobroBGCredito(request, headers);
+		assertNotNull(response);
 	}
 
 	@Test
@@ -2469,6 +2469,12 @@ public class AvisoCobroBGCreditoServiceTest {
 		warningdetailsType.setWDESC("Settlement instruction maintenance is not available");
 		warningType.getWARNING().add(warningdetailsType);
 		return querytxnstatusiofsres;
+	}
+
+	private RenovarCreditoRs renovarCreditoRs() {
+		RenovarCreditoRs renovacionResponse = new RenovarCreditoRs();
+		renovacionResponse.setCodigoRespuesta(SUCCESS);
+		return renovacionResponse;
 	}
 
 	private XMLGregorianCalendar stringToGregorianCalendar(String fecha) throws DatatypeConfigurationException, ParseException {
