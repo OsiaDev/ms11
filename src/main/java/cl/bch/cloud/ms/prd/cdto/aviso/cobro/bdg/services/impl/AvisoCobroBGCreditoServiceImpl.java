@@ -14,7 +14,6 @@ import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.RenovacionCreditoService.creditos
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.RenovacionCreditoService.creditos.renovacioncredito.renovarcreditors.mpi.RenovarCreditoRs;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.RenovacionCreditoService.creditos.renovacioncredito.reversarrenovacionrq.mpi.ReversarRenovacionRq;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.RenovacionCreditoService.creditos.renovacioncredito.reversarrenovacionrs.mpi.ReversarRenovacionRs;
-import org.apache.commons.lang3.NotImplementedException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -57,7 +56,6 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
     private final Environment env;
     private final IFlujoVentaPostVentaFeignClient msFlujoTrxID;
     private final InternalIntegrationGatewayService gateway;
-    private final View error;
 
     @Autowired
     public AvisoCobroBGCreditoServiceImpl(
@@ -68,7 +66,7 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
         this.env = env;
         this.msFlujoTrxID = msFlujoTrxID;
         this.gateway = gateway;
-        this.error = error;
+        LOGGER.info(String.format("Error value: %s", error));
     }
 
     @Override

@@ -11,7 +11,6 @@ import javax.xml.datatype.XMLGregorianCalendar;
 import java.text.ParseException;
 
 public final class RenovacionCreditoMapper {
-    private static final String HEADER_OPERATION = "RenovacionCredito";
 
     private RenovacionCreditoMapper() {
         throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
