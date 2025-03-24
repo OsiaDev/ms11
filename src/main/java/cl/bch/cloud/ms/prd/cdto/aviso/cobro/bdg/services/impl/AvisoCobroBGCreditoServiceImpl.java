@@ -329,8 +329,7 @@ public class AvisoCobroBGCreditoServiceImpl implements AvisoCobroBGCreditoServic
     ) {
         LOGGER.info("Llamada al metodo reversarRenovacion");
         estados.put(ESTADO_REVERSA_RENOV, RESULTADO_ESTADO_NO_OK);
-        ReversarRenovacionRq requestCore = ReversarRenovacionCreditoMapper.output(request, headers,
-                headers.getUsuario());
+        ReversarRenovacionRq requestCore = ReversarRenovacionCreditoMapper.output(request);
 
         ReversarRenovacionRs reverseRes = this.gateway.reversarRenovacionMessage(requestCore);
 
