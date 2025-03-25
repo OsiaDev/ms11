@@ -17,6 +17,7 @@ import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.UBSCOMPType;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.WARNINGDETAILSType;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.OBTFLCService.WARNINGType;
 import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.RenovacionCreditoService.creditos.renovacioncredito.renovarcreditors.mpi.RenovarCreditoRs;
+import cl.bch.cloud.ms.prd.cdto.aviso.cobro.ws.RenovacionCreditoService.creditos.renovacioncredito.reversarrenovacionrs.mpi.ReversarRenovacionRs;
 import org.junit.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -46,6 +47,8 @@ import java.util.GregorianCalendar;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @RunWith(SpringJUnit4ClassRunner.class)
@@ -69,6 +72,7 @@ public class AvisoCobroBGCreditoServiceTest {
 	private AvisoCobroBGCreditoServiceImpl avisoCobroBGCreditoService;
 
 	private final static String SUCCESS = "SUCCESS";
+	private final static String RESULTADO_ESTADO_ERROR = "ERROR";
 
 	@Test
 	public void testConsultarAvisoCobroBGCreditoOK() throws DatatypeConfigurationException, ParseException {
@@ -346,6 +350,127 @@ public class AvisoCobroBGCreditoServiceTest {
 
 		IngresoAvisoCobroBGResponseDTO response = avisoCobroBGCreditoService.consultarAvisoCobroBGCredito(request, headers);
 		assertNotNull(response);
+	}
+
+	@Test
+	public void testConsultarAvisoCobroBGCreditoFlow66Error() throws DatatypeConfigurationException, ParseException {
+		IngresoAvisoCobroBGRequestDTO request = new IngresoAvisoCobroBGRequestDTO();
+		RequestHeaderDTO headers = new RequestHeaderDTO();
+
+		// Inicializar header
+		headers.setUsuario("mdw");
+		headers.setPathService("mdw");
+		headers.setIdTransaccionNegocio("mdw_1258_m1113154213");
+		headers.setIdCanal("testCanal");
+		headers.setInternalCode("MIDDLEWARE");
+		headers.setFechaHora("2020-10-02T21:40:00.516-03:00");
+		headers.setIdCanal("PCOMERCIAL");
+		headers.setNumeroSucursal("004");
+		headers.setPrioridad("0");
+
+		IngresarAvisoCobroBGRqRequestDTO ingresarAvisoCobroBGRqRequestDTO = new IngresarAvisoCobroBGRqRequestDTO();
+		request.setIngresarAvisoCobroBGRq(ingresarAvisoCobroBGRqRequestDTO);
+
+		// Inicializar request
+		BoletaDTO boleta = new BoletaDTO();
+		boleta.setDescripcionSolicitud("Cliente instruye por carta proceder al cobro de la BDG N504415-6 uf.5104,52 con abono a cta.cte.000-18400-04");
+		boleta.setNumeroBG("00038201985044156");
+		boleta.setFechaAvisoCobro("2023-05-12");
+		boleta.setMontoSolicitudCobro("5104.52");
+		request.getIngresarAvisoCobroBGRq().setBoleta(boleta);
+
+		CreditoDTO credito = new CreditoDTO();
+		credito.setNumeroCredito("000001");
+		credito.setFechaOperacion("2023-05-12");
+		credito.setSucursalOperacion("001");
+		credito.setFechaVencimientoOriginal("2023-05-12");
+		credito.setFechaVencimientoNueva("2023-05-12");
+		credito.setFechaPrimerVencimientoNueva("2023-05-12");
+		credito.setValorTasa("1000");
+		ComponenteCuotasDTO componenteCuotas = new ComponenteCuotasDTO();
+		componenteCuotas.setNumeroCuotas("1");
+		componenteCuotas.setFrecuencia("1");
+		componenteCuotas.setPeriodicidad("M");
+		credito.setComponenteCuotas(componenteCuotas);
+		request.getIngresarAvisoCobroBGRq().setCredito(credito);
+
+		// llamada webservice createGuaranteeClaim
+		when(gateway.createGuaranteeClaimMessage(any())).thenReturn(this.createGuaranteeClaimFsFsResOK());
+		// llamada webservice queryTransactionStat
+		when(gateway.queryTransactionStatMessage(any())).thenReturn(this.queryTransactionStatioFsResOK());
+		// Llamada flujo 14 post venta
+		when(msFlujoTrxID.getIsFlujoPostventa(any())).thenReturn(this.flowAccount66Response());
+		// llamada webservice renovarCredito
+		when(gateway.renovarCreditoMessage(any())).thenReturn(this.renovarCreditoRsError());
+		// llamada webservice renovarCredito
+		when(gateway.renovarCreditoMessage(any())).thenReturn(this.renovarCreditoRsError());
+		// llamada webservice reverseBGTransaction
+		when(gateway.reverseBGTransactionMessage(any())).thenReturn(this.reverseBgTransactionFsFsResOK());
+
+		IngresoAvisoCobroBGResponseDTO response = avisoCobroBGCreditoService.consultarAvisoCobroBGCredito(request, headers);
+		assertNotNull(response);
+		verify(gateway, times(1)).reverseBGTransactionMessage(any());
+	}
+
+	@Test
+	public void testConsultarAvisoCobroBGCreditoFlow66TimoutException() throws DatatypeConfigurationException, ParseException {
+		IngresoAvisoCobroBGRequestDTO request = new IngresoAvisoCobroBGRequestDTO();
+		RequestHeaderDTO headers = new RequestHeaderDTO();
+
+		// Inicializar header
+		headers.setUsuario("mdw");
+		headers.setPathService("mdw");
+		headers.setIdTransaccionNegocio("mdw_1258_m1113154213");
+		headers.setIdCanal("testCanal");
+		headers.setInternalCode("MIDDLEWARE");
+		headers.setFechaHora("2020-10-02T21:40:00.516-03:00");
+		headers.setIdCanal("PCOMERCIAL");
+		headers.setNumeroSucursal("004");
+		headers.setPrioridad("0");
+
+		IngresarAvisoCobroBGRqRequestDTO ingresarAvisoCobroBGRqRequestDTO = new IngresarAvisoCobroBGRqRequestDTO();
+		request.setIngresarAvisoCobroBGRq(ingresarAvisoCobroBGRqRequestDTO);
+
+		// Inicializar request
+		BoletaDTO boleta = new BoletaDTO();
+		boleta.setDescripcionSolicitud("Cliente instruye por carta proceder al cobro de la BDG N504415-6 uf.5104,52 con abono a cta.cte.000-18400-04");
+		boleta.setNumeroBG("00038201985044156");
+		boleta.setFechaAvisoCobro("2023-05-12");
+		boleta.setMontoSolicitudCobro("5104.52");
+		request.getIngresarAvisoCobroBGRq().setBoleta(boleta);
+
+		CreditoDTO credito = new CreditoDTO();
+		credito.setNumeroCredito("000001");
+		credito.setFechaOperacion("2023-05-12");
+		credito.setSucursalOperacion("001");
+		credito.setFechaVencimientoOriginal("2023-05-12");
+		credito.setFechaVencimientoNueva("2023-05-12");
+		credito.setFechaPrimerVencimientoNueva("2023-05-12");
+		credito.setValorTasa("1000");
+		ComponenteCuotasDTO componenteCuotas = new ComponenteCuotasDTO();
+		componenteCuotas.setNumeroCuotas("1");
+		componenteCuotas.setFrecuencia("1");
+		componenteCuotas.setPeriodicidad("M");
+		credito.setComponenteCuotas(componenteCuotas);
+		request.getIngresarAvisoCobroBGRq().setCredito(credito);
+
+		// llamada webservice createGuaranteeClaim
+		when(gateway.createGuaranteeClaimMessage(any())).thenReturn(this.createGuaranteeClaimFsFsResOK());
+		// llamada webservice queryTransactionStat
+		when(gateway.queryTransactionStatMessage(any())).thenReturn(this.queryTransactionStatioFsResOK());
+		// Llamada flujo 14 post venta
+		when(msFlujoTrxID.getIsFlujoPostventa(any())).thenReturn(this.flowAccount66Response());
+		// llamada webservice renovarCredito TIMEOUT
+		doThrow(new WebServiceIOException("Timeout", new SocketTimeoutException("Timeout"))).when(gateway).renovarCreditoMessage(any());
+		// llamada webservice reversarRenovacion
+		when(gateway.reversarRenovacionMessage(any())).thenReturn(this.reversarRenovacionRs());
+		// llamada webservice reverseBGTransaction
+		when(gateway.reverseBGTransactionMessage(any())).thenReturn(this.reverseBgTransactionFsFsResOK());
+
+		IngresoAvisoCobroBGResponseDTO response = avisoCobroBGCreditoService.consultarAvisoCobroBGCredito(request, headers);
+		assertNotNull(response);
+		verify(gateway, times(1)).reversarRenovacionMessage(any());
+		verify(gateway, times(1)).reverseBGTransactionMessage(any());
 	}
 
 	@Test
@@ -2474,6 +2599,18 @@ public class AvisoCobroBGCreditoServiceTest {
 	private RenovarCreditoRs renovarCreditoRs() {
 		RenovarCreditoRs renovacionResponse = new RenovarCreditoRs();
 		renovacionResponse.setCodigoRespuesta(SUCCESS);
+		return renovacionResponse;
+	}
+
+	private ReversarRenovacionRs reversarRenovacionRs() {
+		ReversarRenovacionRs renovacionResponse = new ReversarRenovacionRs();
+		renovacionResponse.setCodigoRespuesta(SUCCESS);
+		return renovacionResponse;
+	}
+
+	private RenovarCreditoRs renovarCreditoRsError() {
+		RenovarCreditoRs renovacionResponse = new RenovarCreditoRs();
+		renovacionResponse.setCodigoRespuesta(RESULTADO_ESTADO_ERROR);
 		return renovacionResponse;
 	}
 
